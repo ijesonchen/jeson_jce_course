@@ -1,0 +1,46 @@
+Junior Computer Engineering 许可证
+
+Copyright (c) 2026 Junior Computer Engineering contributors
+
+本项目采用拆分许可证：
+
+1. 课程内容和文档使用 Creative Commons Attribution-ShareAlike 4.0
+   International License（CC BY-SA 4.0）授权。
+
+   除非文件另有说明，这包括 Markdown 课程材料、Journey / Mission / Lesson
+   文本、图示、教学解释、review summary、workflow 文档和其他非代码文档。
+
+   许可证正文：https://creativecommons.org/licenses/by-sa/4.0/legalcode
+   易读摘要：https://creativecommons.org/licenses/by-sa/4.0/
+
+2. 源代码、sketch、脚本和可执行示例使用 MIT License 授权。
+
+   除非文件另有说明，这包括 Arduino / ESP32 sketch、Python 检查脚本、
+   shell 脚本、PowerShell 脚本和代码片段。
+
+提交到本项目的贡献按对应许可证接受：文档类贡献使用 CC BY-SA 4.0，
+代码 / 脚本类贡献使用 MIT。
+
+第三方工具、库、开发板和 API 仍遵循其自身许可证。非完整依赖和归属说明见
+`THIRD_PARTY_NOTICES.md`。
+
+MIT License
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of the source code, sketches, scripts, and executable examples in this project
+and associated documentation files (the "Software"), to deal in the Software
+without restriction, including without limitation the rights to use, copy,
+modify, merge, publish, distribute, sublicense, and/or sell copies of the
+Software, and to permit persons to whom the Software is furnished to do so,
+subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

@@ -1,0 +1,33 @@
+# Public export allowlist for v0.5-open-pilot.
+# Blank lines and lines starting with # are ignored.
+# Use "source => destination" to export a public-safe source file under a
+# conventional public path.
+
+README.md
+LICENSE
+THIRD_PARTY_NOTICES.md
+OPEN_PILOT.md
+PILOT_USE_GUIDE.md
+FEEDBACK.md
+CONTRIBUTING.md
+PUBLIC_CHANGELOG.md => CHANGELOG.md
+DOCUMENTATION_MAP.md
+PROJECT_CONTEXT.md
+PUBLIC_COURSE_STATUS.md => COURSE_STATUS.md
+PUBLIC_AGENTS.md => AGENTS.md
+
+docs/
+journeys/
+missions/
+lessons/
+references/teacher-artifacts/
+trial-packages/v0.5-open-pilot/README.md
+
+reviews/README.md
+reviews/PUBLIC_REVIEW_INDEX.md => reviews/REVIEW_LOG.md
+
+workflow/README.md
+workflow/Authoring-Guide.md
+workflow/PUBLIC_PROJECT_WORKFLOW.md => workflow/PROJECT_WORKFLOW.md
+workflow/public-export-manifest.txt
+workflow/checks/docs-check.py
