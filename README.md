@@ -14,7 +14,7 @@ Build Engineers, Not Tool Users.
 | --- | --- |
 | 当前版本 | `v0.5-ready-for-pilot` |
 | 当前阶段 | Ready for pilot |
-| 公开反馈版 | `v0.5-open-pilot`，面向 GitHub clean snapshot |
+| 公开反馈版 | `v0.5-open-pilot`，已通过 GitHub clean snapshot 公开 |
 | 许可证 | 课程文档 `CC BY-SA 4.0`；代码、sketch、脚本 `MIT` |
 | 课程正文 | J1-J5 主线 Lesson 与 exploration Mission 已完成 |
 | 已完成范围 | Foundation 课程正文已补齐 |
@@ -59,4 +59,4 @@ GitHub Issues 是默认反馈入口；PR 可以作为 proposal。被接受的 PR
 
 本课程由 Human 和 Agent 交互协作完成。Human 负责阶段 gate、范围变化、Frozen Decisions、release identity 和 Pilot use 批准；Agent 负责在限定范围内执行 Author → Review → Revise → Check、维护 summary 和状态留痕。
 
-任何从 `Ready for pilot` 进入实际 `Pilot use`、执行 GitHub 发布 / tag、或更改许可证 / 贡献条款的动作，都必须由 Human 明确批准。
+任何从 `Ready for pilot` 进入实际 `Pilot use`、执行后续 GitHub 同步 / tag、或更改许可证 / 贡献条款的动作，都必须由 Human 明确批准。

@@ -7,6 +7,7 @@
 | 公开版本 | `v0.5-open-pilot` |
 | 当前阶段 | Ready for pilot / Open Pilot 公开反馈 |
 | 发布方式 | GitHub public repo，使用 clean snapshot，不同步内部 Git 历史 |
+| 发布状态 | 已通过 GitHub clean snapshot 公开；后续同步继续使用 public snapshot 流程 |
 | 许可证 | 课程文档 / 教学内容 `CC BY-SA 4.0`；代码 / sketch / scripts `MIT` |
 | 反馈方式 | GitHub Issues 为默认入口；PR 可以作为 proposal |
 | 试用材料 | `PILOT_USE_GUIDE.md`、`docs/05-Teacher-Trial-Guide.md`、`trial-packages/v0.5-open-pilot/README.md` |
@@ -48,7 +49,7 @@ Open Pilot 不是推广，也不是继续扩写课程正文。它的目标是公
 
 ## 发布与同步检查
 
-执行 GitHub 发布、tag 或后续同步前，Maintainer 需要确认：
+首次 GitHub clean snapshot 已发布。后续同步或 tag 前，Maintainer 需要确认：
 
 - `LICENSE` 和 `THIRD_PARTY_NOTICES.md` 已进入 public snapshot。
 - `workflow/public-export-manifest.txt` 只包含公开范围。
