@@ -1,6 +1,6 @@
-# J5-M5 Final Foundation Project
+# J5-M5 Final Foundation Project（基础卷最终项目）
 
-## Mission Identity
+## Mission Identity（任务身份）
 
 `J5-M5 Final Foundation Project` 属于 J5 System，是 Foundation 的收束项目。学生需要设计并说明一个小型完整系统：它能感知环境，按规则处理信息，产生物理或可见反馈，并能被模型解释和调试。
 
@@ -10,7 +10,7 @@
 
 本 Mission 不以作品规模取胜。最终项目可以很小，但必须有清楚的系统关系、预测记录、模型产物、硬件取舍和调试路径。
 
-## Summary
+## Summary（总结）
 
 - 默认路径：学生在 ESP32 的已验证路径内完成一个小型完整系统，不现场尝试全新平台。
 - 课前必查：项目问题是否足够小、硬件选择表是否完整、每项目是否只有 1 种输入和 1 种主要输出、调试证据是否可观察。
@@ -18,13 +18,13 @@
 - 最大风险：最终项目变成自由堆料，一次性加入新传感器、网页、蜂鸣器、舵机、Raspberry Pi 或云服务。
 - Challenge 倾向：删减、解释取舍、定位故障证据；只有模型更清楚时才允许加功能。
 
-## Mission Role in Journey
+## Mission Role in Journey（任务在 Journey 中的作用）
 
 J5-M5 收束 J1 到 J5：输出、输入、转换、通信、系统反馈都要回到一个可解释项目中。它不是新增平台教学，而是让学生证明自己能用模型组织复杂性。
 
 本 Mission 新增的唯一主要工程关系是：学生需要在多个可行方案之间做取舍，并说明为什么当前硬件和规则已经足够表达系统关系。
 
-## Experiment Definition
+## Experiment Definition（实验定义）
 
 默认实验不是统一作品，而是一个受约束的最终项目规格。学生从一个真实但小的问题出发，选择一个输入、一个主要规则 / 状态、一个输出或显示反馈，并准备一条可观察的调试证据。
 
@@ -38,7 +38,7 @@ J5-M5 收束 J1 到 J5：输出、输入、转换、通信、系统反馈都要�
 
 最终项目不应一次性堆叠多个新硬件、新平台和新通信方式。若项目想使用 Raspberry Pi、摄像头、Linux 服务或完整计算机系统内容，必须先由 Human 明确确认，并通过单独 Hardware Review；本 Mission 当前不进入 Raspberry Pi、Linux 服务或相关课堂正文。
 
-## HW Kit / Hardware Contract
+## HW Kit / Hardware Contract（硬件套件 / 硬件契约）
 
 本 Mission 根据项目问题引用 `docs/03-Hardware-Kit.md` 中的 ESP32 微控制器包、课堂 PC / 通用计算设备和基础元件组。Raspberry Pi 扩展包只作为人工确认后的扩展选项，不作为默认项目基线。
 
@@ -76,7 +76,7 @@ J5-M5 收束 J1 到 J5：输出、输入、转换、通信、系统反馈都要�
 
 本 Mission 明确不引入高压或大功率执行器、复杂机械结构、云服务、公网部署、用户账号系统、数据库、机器学习训练流程、生产级可靠性要求或 Raspberry Pi、Linux 服务或相关课堂正文。
 
-## System Model
+## System Model（系统模型）
 
 本 Mission 的主模型是：
 
@@ -96,13 +96,13 @@ Debug Plan
 Design Trade-off
 ```
 
-## Learning Boundaries
+## Learning Boundaries（学习边界）
 
 本 Mission 只要求学生完成可解释的小型完整系统，不要求作品复杂、外观完整或平台先进。项目应优先使用已经在 J1–J5 出现过的输入、输出、规则、消息或显示方式。
 
 本 Mission 不把最终项目变成自由堆料、竞赛作品、Linux 课程、云平台课程或 AI 项目。复杂功能只有在能明确增强系统模型时才可作为扩展。
 
-## Observable Evidence
+## Observable Evidence（可观察证据）
 
 | 证据 | 说明 |
 | --- | --- |
@@ -121,7 +121,7 @@ Design Trade-off
 | Transform / State |  |  |  |  |
 | Output / Feedback |  |  |  |  |
 
-## Expected Outcomes
+## Expected Outcomes（预期产出）
 
 完成本 Mission 后，学生应能：
 
@@ -132,7 +132,7 @@ Design Trade-off
 - 说明至少一个设计取舍，例如为什么不加入某个更复杂器材。
 - 把项目从“作品”解释成“可观察、可调试、可改进的系统”。
 
-## Assessment Signals
+## Assessment Signals（评估信号）
 
 | 能力 | 可观察表现 | 证据 |
 | --- | --- | --- |
@@ -143,7 +143,7 @@ Design Trade-off
 | Transfer | 能说明同一模型可迁移到另一个输入或输出 | 改造说明 |
 | Reflect | 能说明硬件和功能取舍 | 设计取舍表 |
 
-## Lesson Decomposition
+## Lesson Decomposition（课时拆解）
 
 本 Mission 已展开为四节 Lesson。四节 Lesson 仍保持受约束最终项目路径，不进入 Raspberry Pi、Linux 服务、网页、云服务、AI 或相关课堂正文。
 
@@ -154,33 +154,33 @@ Design Trade-off
 | L3 Build Evidence for Debugging | 失败时哪一段可观察 | 调试计划 | 不追求作品外观或生产稳定性 |
 | L4 Explain Trade-offs and Make One Small Iteration | 固定系统后，哪一个删减或小改动让模型更清楚 | 完整系统说明与取舍表 | 不扩写成云服务、AI、Raspberry Pi 或 Linux 项目 |
 
-## Learning Flow Skeleton
+## Learning Flow Skeleton（学习流程骨架）
 
-### Question
+### Question（问题）
 
 我想让系统在什么情况下帮助人做出反应。
 
-### Predict
+### Predict（预测）
 
 学生在搭建或修改前预测：输入变化会怎样影响系统行为，规则改变后输出会怎样变化，哪一段最可能出错，如果要降低复杂度应该先删掉哪一部分。
 
-### Observe
+### Observe（观察）
 
 学生观察输入是否被读到、转换规则是否按预期工作、输出是否可见 / 可听 / 可读、反馈是否帮助人理解系统状态。
 
-### Experiment
+### Experiment（实验）
 
 每次只改变一个变量：固定问题后，先选一个输入和一个主要输出模板；搭建后只修改一个规则、删除一个不必要部件，或增加一个调试证据。不要同时替换输入、规则、输出和通信方式。
 
-### Model
+### Model（建模）
 
 学生至少产出一份完整系统说明、一张完整系统图、一份调试计划和一张设计取舍表。
 
-### Challenge
+### Challenge（挑战）
 
 可选挑战优先选择删减、解释或定位类任务：删除一个不必要元件并说明系统是否仍然可解释，解释一个硬件取舍，或给系统增加一个“失败时可定位”的证据。只有在系统图更清楚时，才允许把同一模型迁移到不同输入或输出。
 
-## Extensions and Non-goals
+## Extensions and Non-goals（扩展与非目标）
 
 后续可以在 Human 明确确认并通过单独 Hardware Review 后，把某些项目迁移到 Raspberry Pi，用来展示文件、进程、摄像头、服务或完整计算机组织。但这属于后续扩展，不进入当前 J5 Mission 正文 Lesson，也不得作为 v0.5 默认项目路径。
 

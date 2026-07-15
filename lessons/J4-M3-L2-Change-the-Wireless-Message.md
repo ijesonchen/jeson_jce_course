@@ -1,6 +1,6 @@
-# J4-M3-L2 Change the Wireless Message
+# J4-M3-L2 Change the Wireless Message（改变无线消息）
 
-## Lesson Brief
+## Lesson Brief（课时简报）
 
 | 项目 | 内容 |
 | --- | --- |
@@ -11,9 +11,9 @@
 | 硬件基线 | 见 `../docs/03-Hardware-Kit.md` |
 | ESP32 Arduino IDE 入门 | 见 `../docs/04-ESP32-Arduino-IDE-Quickstart.md` |
 
-## 实验配置与预配置
+## Experiment Setup and Preconfiguration（实验配置与预配置）
 
-### 教学目标
+### Teaching Goals（教学目标）
 
 完成本节后，学生应能：
 
@@ -23,7 +23,7 @@
 4. 完成 `发送端消息 → 无线连接 → 接收端收到 → 接收端解释` 对照表。
 5. 当修改后接收端结果不符合预期时，先检查是否上传到发送端、发送端日志和接收端日志，而不是改无线配置。
 
-### 课前准备与备用
+### Pre-class Prep and Fallback（课前准备与备用方案）
 
 - 复用 `J4-M3-L1` 的两块 ESP32、USB 独立供电、角色标签和教师预配置 ESP-NOW 本地无线示例。教师 artifact 仍以 `../references/teacher-artifacts/J4-M3-ESP-NOW-Log-Contract.md` 为准。
 - 教师课前上传发送端和接收端程序，确认基准消息 `STATE:ON` 能被接收端收到并解释。
@@ -33,7 +33,7 @@
 - 本节不新增按钮、LED、传感器、网页、云服务、Raspberry Pi 或第三块设备。
 - 本节不比较无线协议，不讲网络配置，不把课堂 PC 作为学生需要建模的通用计算设备。
 
-### 固定实验配置
+### Fixed Experiment Setup（固定实验配置）
 
 | 项目 | 固定选择 |
 | --- | --- |
@@ -58,7 +58,7 @@ flowchart LR
 
 接收端只用日志表达解释结果，不使用 LED 作为默认输出。这样本节的唯一变量就是消息内容。
 
-### 器材与备用
+### Parts and Fallback（器材与备用方案）
 
 | 器材 / 工具 | 数量 | 用途 |
 | --- | --- | --- |
@@ -68,7 +68,7 @@ flowchart LR
 | 课堂 PC / Arduino IDE | 每组或教师演示 1 台 | 上传发送端程序、观察 Serial Monitor |
 | 消息格式记录表 | 每名学生 1 张 | 记录发送、接收和解释 |
 
-### 安全与课堂管理
+### Safety and Classroom Management（安全与课堂管理）
 
 - 两块 ESP32 只使用 USB 供电，不连接外部电源或电池盒。
 - 学生不连接两块 ESP32 的电源脚，也不新增 TX/RX/GND 数据线。
@@ -78,7 +78,7 @@ flowchart LR
 - 教师确认上传端口，避免把发送端程序误传到接收端。
 - 沿用 L1 的双日志观察协议：判断前至少记录同一轮的 `SENT:seq=N`、`CONNECTION:... seq=N`、`RECEIVED:seq=N` 和 `INTERPRET:seq=N` 证据。
 
-### 课堂结构
+### Classroom Structure（课堂结构）
 
 | 阶段 | 时间 | 目的 |
 | --- | --- | --- |
@@ -89,15 +89,15 @@ flowchart LR
 | 建模与调试 | 15 分钟 | 完成发送 / 接收 / 解释对照表 |
 | 总结 | 10 分钟 | 说明连接不变时，消息内容如何改变接收端解释 |
 
-## 课堂实验流程
+## Classroom Lab Flow（课堂实验流程）
 
-### 本节问题
+### This Lesson's Question（本节问题）
 
 今天要回答的问题是：`无线连接保持不变时，消息内容改变会怎样影响接收端解释？`
 
 上一节我们确认两块 ESP32 可以通过教师预配置的本地无线示例交换 `STATE:ON`。今天不改变连接方式，不新增外接元件，也不修改接收端规则。我们只改变发送端发出的消息内容，观察接收端日志和解释结果怎样变化。
 
-### 固定消息路径
+### Fixed Message Path（固定消息路径）
 
 本节模型是：
 
@@ -111,7 +111,7 @@ flowchart LR
 messageText → SENT:seq=N ... → CONNECTION:READY seq=N → RECEIVED:seq=N ... → INTERPRET:seq=N ...
 ```
 
-### 微知识：消息内容和连接状态不是一回事
+### Micro Knowledge（微知识：消息内容和连接状态不是一回事）
 
 它在本节课中的作用：帮助你把“消息变了”和“无线坏了”分开判断。
 
@@ -119,7 +119,7 @@ messageText → SENT:seq=N ... → CONNECTION:READY seq=N → RECEIVED:seq=N ...
 
 本节不展开：无线协议、地址、可靠传输、加密、网络配置、复杂解析器。
 
-### 任务一：复现基准消息
+### Task 1（任务一：复现基准消息）
 
 先用基准程序观察 `STATE:ON`。
 
@@ -157,7 +157,7 @@ INTERPRET:seq=1 STATE_IS_ON
 
 只有基准消息正常，才进入下一步修改。
 
-### 任务二：预测 `STATE:OFF`
+### Task 2（任务二：预测`STATE:OFF` Message）
 
 接收端已经预配置了两条有效解释规则：
 
@@ -174,7 +174,7 @@ INTERPRET:seq=1 STATE_IS_ON
 
 请注意：我们预测的是同一条消息从发送端到接收端后的证据，不是预测无线协议内部发生了什么。
 
-### 任务三：只修改发送端消息
+### Task 3（任务三：只修改发送端消息）
 
 现在只修改发送端这一行：
 
@@ -205,7 +205,7 @@ String messageText = "STATE:OFF";
 
 如果接收端仍然显示上一轮消息，先确认自己看到的是新一轮日志，再确认是否上传到了发送端。
 
-### 任务四：完成无线消息格式表
+### Task 4（任务四：完成无线消息格式表）
 
 把本节的两条有效消息写成一张表：
 
@@ -220,7 +220,7 @@ String messageText = "STATE:OFF";
 - 哪一部分改变了接收端解释？
 - 如果连接状态是正常的，为什么接收端解释还可能不同？
 
-### 任务五：区分连接问题和内容问题
+### Task 5（任务五：区分连接问题和内容问题）
 
 请看下面两种现象，判断它们更像哪一类问题：
 
@@ -232,7 +232,7 @@ String messageText = "STATE:OFF";
 
 本节的重点不是把故障全部修完，而是先判断：变量到底是消息内容，还是连接状态。
 
-### 建模
+### Model（建模）
 
 请补完整本节模型：
 
@@ -257,7 +257,7 @@ String messageText = "STATE:OFF";
 
 今天的关键不是写更多无线代码，而是看清楚：消息内容变了，接收端解释也会变。
 
-### 调试
+### Debug（调试）
 
 如果修改后接收端结果不符合预期，按下面顺序检查：
 
@@ -274,7 +274,7 @@ String messageText = "STATE:OFF";
 
 每次只改一处。不要同时改消息、接收端规则和无线设置。
 
-### 小挑战
+### Challenge（挑战）
 
 按课堂进度选择一个，不要求全部完成。
 
@@ -284,7 +284,7 @@ String messageText = "STATE:OFF";
 
 挑战不新增按钮、LED、网页、云服务或第三块设备。
 
-### 总结
+### Summary（总结）
 
 请完成三句话：
 
@@ -300,7 +300,7 @@ String messageText = "STATE:OFF";
 
 无线连接正常时，真正改变接收端解释的是消息内容。通信系统不只要“连上”，还要发出双方约定好的消息。
 
-## 评估信号
+## Assessment Signals（评估信号）
 
 本节通过的信号：
 
@@ -311,7 +311,7 @@ String messageText = "STATE:OFF";
 - 学生能区分“接收端没收到新消息”和“接收端收到不同内容”。
 - 学生能画出 `发送端消息 → 无线连接 → 接收端收到 → 接收端解释`。
 
-## 不讲什么
+## What Not To Teach（不教学内容）
 
 本节不讲：
 

@@ -1,6 +1,6 @@
-# J1-M1-L1 Make Light Visible
+# J1-M1-L1 Make Light Visible（让灯变得可见）
 
-## Lesson Brief
+## Lesson Brief（课时简报）
 
 | 项目 | 内容 |
 | --- | --- |
@@ -11,9 +11,9 @@
 | 硬件基线 | 见 `../docs/03-Hardware-Kit.md` |
 | ESP32 Arduino IDE 入门 | 见 `../docs/04-ESP32-Arduino-IDE-Quickstart.md` |
 
-## 实验配置与预配置
+## Experiment Setup and Preconfiguration（实验配置与预配置）
 
-### 教学目标
+### Teaching Goals（教学目标）
 
 完成本节后，学生应能：
 
@@ -23,7 +23,7 @@
 4. 画出 `Program Rule → ESP32 GPIO → LED → Visible Light`。
 5. 当 LED 不亮时，沿输出链路做初步检查。
 
-### 课前准备与备用
+### Pre-class Prep and Fallback（课前准备与备用方案）
 
 - 确认 Arduino IDE、开发板驱动和示例工程可用。
 - 如果不熟悉 Arduino IDE，先按 `../docs/04-ESP32-Arduino-IDE-Quickstart.md` 完成安装、选板、选端口和上传测试。
@@ -31,7 +31,7 @@
 - 准备备用 LED、电阻、跳线和 1–2 块备用 ESP32。
 - 本节只使用 USB 给 ESP32 供电，不使用独立电池、电源模块或高电压供电。
 
-### 实验配置
+### Experiment Setup（实验配置）
 
 | 项目 | 固定选择 |
 | --- | --- |
@@ -45,7 +45,7 @@
 
 LED 正极通常是长脚，负极通常是短脚；如果元件已剪脚或标记不清，以教师标记为准。
 
-### 器材与备用
+### Parts and Fallback（器材与备用方案）
 
 | 器材 | 数量 | 用途 |
 | --- | --- | --- |
@@ -56,7 +56,7 @@ LED 正极通常是长脚，负极通常是短脚；如果元件已剪脚或标�
 | 备用跳线 | 每班备用 5–10 个 | 处理接触不良 |
 | 备用 ESP32 板 | 1–2 块 | 处理开发板故障 |
 
-### 课堂结构
+### Classroom Structure（课堂结构）
 
 | 阶段 | 时间 | 目的 |
 | --- | --- | --- |
@@ -67,15 +67,15 @@ LED 正极通常是长脚，负极通常是短脚；如果元件已剪脚或标�
 | 建模与调试 | 25 分钟 | 画输出链路图，处理灯不亮 |
 | 总结与小挑战 | 10 分钟 | 用自己的话解释模型 |
 
-## 课堂实验流程
+## Classroom Lab Flow（课堂实验流程）
 
-### 本节问题
+### This Lesson's Question（本节问题）
 
 今天要回答的问题是：`程序怎样让一盏灯亮起来？`
 
 先不要急着记很多新词。先观察：灯亮起来，一定有某种路径，也一定有某种控制。
 
-### 前置观察：看开关怎样控制灯
+### Pre-observation（前置观察：看开关怎样控制灯）
 
 先看教师演示的前置观察。它不是今天的最终目标，只是帮助你先看见连接路径。
 
@@ -99,11 +99,11 @@ Teacher-safe Power / 教师预制安全电源 → Switch → Resistor → LED �
 | 开关断开 |  |  |
 | 教师演示 LED 方向反了 |  |  |
 
-### 微知识：LED 有方向
+### Micro Knowledge（微知识：LED 有方向）
 
 LED 像一扇只能朝一个方向打开的小门。方向接对时灯会亮，方向接反时灯不会亮。你现在只需要知道 LED 有方向，接线时注意长脚、短脚或教师标记。
 
-### 任务二：让程序控制灯
+### Task 2（任务二：让程序控制灯）
 
 现在把“手按开关”换成“程序规则”。今天真正要搭建的核心实验只包括这一条连接：
 
@@ -131,11 +131,11 @@ flowchart LR
 
 本节默认使用外接 LED：`GPIO 23 → 电阻 → LED → GND`。板载 LED 只作为教师排查时的辅助观察，不替代外接 LED。观察和排错都以外接 LED 为准。
 
-### 微知识：电阻保护 LED
+### Micro Knowledge（微知识：电阻保护 LED）
 
 电阻像一个保护栏，让通过 LED 的电流不要太大。你现在只需要记住：LED 通常需要和一个合适的电阻一起使用，电阻要在 LED 的路径上。
 
-### 接线检查表
+### Wiring Checklist（接线检查表）
 
 | 检查项 | 是 / 否 |
 | --- | --- |
@@ -146,7 +146,7 @@ flowchart LR
 | LED 方向经过教师确认 |
 | 程序中的 `ledPin` 是 23 |
 
-### 最小程序
+### Minimal Program（最小程序）
 
 今天先重点看两行：
 
@@ -172,24 +172,24 @@ void loop() {}
 - 哪一行让 LED 亮？
 - 如果把 `HIGH` 改成 `LOW`，你预测会发生什么？
 
-### 实验记录
+### Experiment Record（实验记录）
 
-#### 实验一：让灯亮
+#### Experiment 1（实验一：让灯亮）
 
 保持示例程序里的 `digitalWrite(ledPin, HIGH);` 不变。上传成功后，再观察外接 LED。
 
-#### 实验二：让灯灭
+#### Experiment 2（实验二：让灯灭）
 
 把示例程序里的 `HIGH` 改成 `LOW`，重新上传后观察 LED。
 
-#### 学生记录表
+#### Student Record Sheet（学生记录表）
 
 | 我改了什么 | 我预测 LED 会怎样 | 实际发生了什么 | 我认为原因是 |
 | --- | --- | --- | --- |
 | `digitalWrite(ledPin, HIGH)` |  |  |  |
 | `digitalWrite(ledPin, LOW)` |  |  |  |
 
-#### 可选演示：让灯闪一下
+#### Optional Demo（可选演示：让灯闪一下）
 
 教师提示：如果前两个实验进展顺利，可以演示闪烁代码。它不是所有学生必须完成的核心实验。
 
@@ -214,7 +214,7 @@ void loop() {
 - `LOW`：输出让 LED 灭的状态。
 - `delay(1000)`：等一会儿，让变化能被眼睛看见。
 
-### 建模
+### Model（建模）
 
 请画两条链路。
 
@@ -232,7 +232,7 @@ Program Rule → ESP32 GPIO → LED → Visible Light
 
 想一想：两条链路哪里一样，哪里不同，谁代替了开关？
 
-### 调试
+### Debug（调试）
 
 如果 LED 没有按预期亮起，不直接说“坏了”。按下面顺序检查：
 
@@ -252,7 +252,7 @@ Program Rule → ESP32 GPIO → LED → Visible Light
 
 如果板载 LED 亮了、外接 LED 没亮，优先检查外接 LED 方向、电阻位置、GND 和 GPIO 23 这条外接链路。
 
-### 小挑战
+### Challenge（挑战）
 
 按课堂进度选择一个，不要求全部完成。
 
@@ -262,7 +262,7 @@ Program Rule → ESP32 GPIO → LED → Visible Light
 
 挑战只改变输出模式，不新增蜂鸣器、舵机、屏幕或传感器。
 
-### 总结
+### Summary（总结）
 
 请用自己的话完成三句话：
 
@@ -274,7 +274,7 @@ Program Rule → ESP32 GPIO → LED → Visible Light
 
 今天不是为了记住 ESP32 的所有函数，而是看见一件事：程序规则可以通过输出设备改变真实世界。
 
-## 评估信号
+## Assessment Signals（评估信号）
 
 本节通过的信号：
 
@@ -284,7 +284,7 @@ Program Rule → ESP32 GPIO → LED → Visible Light
 - 学生能画出程序控制输出链路。
 - 学生遇到灯不亮时能提出至少一个分段检查点。
 
-## 不讲什么
+## What Not To Teach（不教学内容）
 
 本节不讲：
 

@@ -1,8 +1,8 @@
-# v0.5 Open Pilot Trial Package
+# v0.5 Open Pilot Trial Package（公开试用包）
 
 本目录是 `v0.5-open-pilot` 的试用包 manifest。它不复制 Lesson 正文，而是把一次小范围试用需要阅读、准备、执行和反馈的文件集中列出。
 
-## 包定位
+## Package Positioning（包定位）
 
 | 项目 | 内容 |
 | --- | --- |
@@ -12,7 +12,7 @@
 | 使用方式 | 只读 review、教师备课走查、教师 dry run、小范围学生试跑 |
 | 当前不是 | 稳定版、完整教师包、整卷课程压缩包 |
 
-## 使用文件
+## Files to Use（使用文件）
 
 | 类型 | 文件 | 何时使用 |
 | --- | --- | --- |
@@ -22,11 +22,11 @@
 | 阅读 review | `README.md`、`docs/00-Course-Overview.md`、`docs/01-Blueprint.md`、`OPEN_PILOT.md` | 只读 review 或课程定位评估时 |
 | 发布 / 贡献上下文 | `CONTRIBUTING.md`、`LICENSE`、`THIRD_PARTY_NOTICES.md` | 提交 PR、讨论许可或公开范围时 |
 
-## 推荐试用方案
+## Recommended Trial Options（推荐试用方案）
 
 一次只选一个方案。不要第一次试用就跑完整课程。
 
-### 方案 A：只读 review
+### Read-only Review（方案 A：只读评审）
 
 目标：判断外部读者能否理解课程入口和完成态。
 
@@ -41,7 +41,7 @@
 
 产出：一条脱敏 issue 或内部记录，说明入口、范围、术语和公开反馈边界是否清楚。
 
-### 方案 B：教师 dry run
+### Teacher Dry Run（方案 B：教师干跑）
 
 目标：验证硬件准备、上传、串口观察和 fallback。
 
@@ -54,7 +54,7 @@
 
 产出：教师试用记录，包含 Board / Port、Serial Monitor、known-good 日志、硬件卡点和需要补充的说明。
 
-### 方案 C：小范围学生试跑
+### Small Student Trial（方案 C：小范围学生试跑）
 
 目标：验证学生是否能在教师脚手架下完成一个小闭环。
 
@@ -71,7 +71,7 @@
 
 产出：学生卡点、用时、教师兜底点和安全 / 隐私风险记录。
 
-### 方案 D：EX 单节探索试跑
+### Single-lesson EX Trial（方案 D：EX 单节探索试跑）
 
 目标：验证 EX Mission 是否能作为支线试读 / 试跑入口。
 
@@ -88,7 +88,7 @@
 
 产出：判断 EX Mission 是否适合作为兴趣支线入口。
 
-### 方案 E：J4 artifact-backed 高复杂度 dry run
+### Artifact-backed J4 Dry Run（方案 E：有预配置材料支撑的 J4 干跑）
 
 目标：验证已有 teacher artifacts 支撑的通信、无线或本地控制 Lesson 的教师准备边界。
 
@@ -115,7 +115,7 @@ J5 高复杂度 Lesson 暂不纳入本方案，除非先补齐对应 teacher art
 
 产出：teacher artifact 缺口、日志证据、学生权限边界和现场 fallback 评估。
 
-## 硬件准备清单
+## Hardware Prep Checklist（硬件准备清单）
 
 | 项目 | 检查 |
 | --- | --- |
@@ -131,7 +131,7 @@ J5 高复杂度 Lesson 暂不纳入本方案，除非先补齐对应 teacher art
 
 具体器材以 `docs/03-Hardware-Kit.md` 为准。
 
-## 反馈交付物
+## Feedback Deliverables（反馈交付物）
 
 一次试用结束后，至少形成一份脱敏反馈：
 
@@ -145,7 +145,7 @@ J5 高复杂度 Lesson 暂不纳入本方案，除非先补齐对应 teacher art
 
 公开反馈按 `FEEDBACK.md` 模板提交。来自真实学生的反馈必须由成人汇总和脱敏。
 
-## 明确不包含
+## Explicitly Out of Scope（明确不包含）
 
 - 不包含完整教师包。
 - 不包含完整 teacher artifact inventory。
@@ -153,7 +153,7 @@ J5 高复杂度 Lesson 暂不纳入本方案，除非先补齐对应 teacher art
 - 不包含 Raspberry Pi、MicroPython、摄像头或复杂本地服务默认路线。
 - 不授权修改 Frozen Decisions、许可证、公开范围或反馈渠道。
 
-## 完成一次试用包使用的标准
+## Trial Package Completion Criteria（完成一次试用包使用的标准）
 
 完成标准不是“课堂没有任何问题”，而是：
 

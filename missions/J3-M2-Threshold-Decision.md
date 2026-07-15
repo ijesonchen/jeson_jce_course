@@ -1,12 +1,12 @@
-# J3-M2 Threshold Decision
+# J3-M2 Threshold Decision（阈值决策）
 
-## Mission Identity
+## Mission Identity（任务身份）
 
 `J3-M2 Threshold Decision` 是 J3 的 Mission brief。它让学生看见：当输入不再只是按下 / 松开，而是连续变化的数值时，系统可以用阈值决定什么时候反应。
 
 本 Mission 仍然聚焦转换（Transform），不把光线传感器或蜂鸣器变成主角。
 
-## 核心问题
+## Core Question（核心问题）
 
 数值超过阈值时，系统怎样决定是否输出。
 
@@ -16,13 +16,13 @@
 - 阈值把连续数值分成触发区和不触发区。
 - 改变阈值后，输出触发时机会怎样改变。
 
-## Mission Role in Journey
+## Mission Role in Journey（任务在 Journey 中的作用）
 
 J3-M1 先让学生看到二值输入经过条件规则改变输出。J3-M2 在这个基础上只改变输入形态：输入从按钮状态变成连续变化的传感器数值，转换规则从“是否按下”变成“是否跨过阈值”。
 
 本 Mission 为 J3-M3 Mapping 铺路。学生应先理解阈值会把一段连续数值切成触发 / 不触发两个区间，再去理解映射如何把输入范围连续地变成输出强弱。
 
-## System Model
+## System Model（系统模型）
 
 ```text
 Input Value → Threshold Rule → Output On / Off
@@ -34,7 +34,7 @@ Input Value → Threshold Rule → Output On / Off
 Light Value → Compare with Threshold → LED Behavior
 ```
 
-## Experiment Definition
+## Experiment Definition（实验定义）
 
 默认实验是一个光线输入和一个 LED 输出。教师提前准备可工作的 ESP32 示例：串口显示当前光线值，程序把光线值与一个固定阈值比较，低于或高于阈值时改变 LED 状态。蜂鸣器只可作为教师课前验证的可选演示，不进入默认学生实验。
 
@@ -48,20 +48,20 @@ Light Value → Compare with Threshold → LED Behavior
 
 Human 追加授权后，本 Mission 已展开完整 Lesson 正文：`J3-M2-L1`、`J3-M2-L2`、`J3-M2-L3`。
 
-## Learning Boundaries
+## Learning Boundaries（学习边界）
 
 本 Mission 只处理一个阈值判断，不同时推进映射、平均值、状态保持或复杂报警策略。
 
 学生不需要理解 ADC 的完整机制，也不需要学习完整传感器物理原理。只要能解释“数值跨过阈值，系统反应改变”，就达成本 Mission 的核心目标。
 
-## 课堂表达
+## Classroom Wording（课堂表述）
 
 - 阈值 = 一条“分界线”。
 - 触发区 = 过了分界线以后系统会反应的一边。
 - 不触发区 = 还没过分界线，系统先不反应的一边。
 - 输入值 = 传感器给程序看的数字，不是环境本身。
 
-## HW Kit / Hardware Contract
+## HW Kit / Hardware Contract（硬件套件 / 硬件契约）
 
 本 Mission 引用 `docs/03-Hardware-Kit.md` 中的 ESP32 微控制器包和基础元件组。
 
@@ -99,7 +99,7 @@ Human 追加授权后，本 Mission 已展开完整 Lesson 正文：`J3-M2-L1`�
 
 当前硬件已经足够暴露本 Mission 的工程关系：连续输入值经过阈值规则后变成二值输出决定。Mission 不启用 ESP32 的无线能力、Raspberry Pi 或无线环境，因为本阶段不观察通信或完整系统组织。
 
-## Observable Evidence
+## Observable Evidence（可观察证据）
 
 | 证据 | 说明 |
 | --- | --- |
@@ -109,7 +109,7 @@ Human 追加授权后，本 Mission 已展开完整 Lesson 正文：`J3-M2-L1`�
 | 教师演示蜂鸣器状态 | 可选演示，不作为默认学生实验通过条件 |
 | 改阈值前后对比 | 同一光线条件下，触发时机是否改变 |
 
-## Expected Outcomes
+## Expected Outcomes（预期产出）
 
 完成本 Mission 后，学生应能：
 
@@ -119,7 +119,7 @@ Human 追加授权后，本 Mission 已展开完整 Lesson 正文：`J3-M2-L1`�
 - 用阈值线或输入输出表表达系统关系。
 - 反应不对时，先检查输入值和阈值是否匹配，再检查输出。
 
-## Assessment Signals
+## Assessment Signals（评估信号）
 
 | 能力 | 可观察表现 | 证据 |
 | --- | --- | --- |
@@ -129,7 +129,7 @@ Human 追加授权后，本 Mission 已展开完整 Lesson 正文：`J3-M2-L1`�
 | Debug | 能把问题定位到输入值、阈值或输出 | 转换故障定位图 |
 | Transfer | 能举出其他“超过某个值才反应”的例子 | 简短说明 |
 
-## Lesson Decomposition
+## Lesson Decomposition（课时拆解）
 
 本 Mission 已按下面拆解展开完整 Lesson 正文。
 
@@ -139,13 +139,13 @@ Human 追加授权后，本 Mission 已展开完整 Lesson 正文：`J3-M2-L1`�
 | J3-M2-L2 Move the Threshold | 只改阈值位置 | 改阈值前后对比表 | 不引入映射、状态机或多级阈值 |
 | J3-M2-L3 Debug the Wrong Trigger | 只检查输入值、阈值、输出中的一段证据 | 转换故障定位图 | 不展开传感器物理原理或 ADC 机制 |
 
-## Learning Flow Skeleton
+## Learning Flow Skeleton（学习流程骨架）
 
-### Question
+### Question（问题）
 
 从一个可观察问题开始：为什么房间变暗到某个程度，系统才会亮灯或报警。
 
-### Predict
+### Predict（预测）
 
 学生在改阈值前先预测：
 
@@ -153,14 +153,14 @@ Human 追加授权后，本 Mission 已展开完整 Lesson 正文：`J3-M2-L1`�
 - 把阈值调高，系统会更早还是更晚触发。
 - 把阈值调低，哪些光线变化不再触发。
 
-### Observe
+### Observe（观察）
 
 学生观察两类证据：
 
 - 串口或教师显示的光线输入值。
 - LED 是否进入触发状态。
 
-### Experiment
+### Experiment（实验）
 
 每次只改变一个关键变量：
 
@@ -170,7 +170,7 @@ Human 追加授权后，本 Mission 已展开完整 Lesson 正文：`J3-M2-L1`�
 
 不要同时更换传感器、输出元件和判断规则。
 
-### Model
+### Model（建模）
 
 本 Mission 至少产出一张阈值线和触发区间：
 
@@ -187,7 +187,7 @@ Light Value
 | 低于阈值 | 触发 | LED 亮 |
 | 高于阈值 | 不触发 | LED 灭 |
 
-### Challenge
+### Challenge（挑战）
 
 挑战应迁移阈值思想，而不是增加复杂硬件。
 
@@ -197,7 +197,7 @@ Light Value
 - 比较两个不同阈值哪个更适合教室环境。
 - 用自己的话说明阈值太高或太低会带来什么问题。
 
-### Summary
+### Summary（总结）
 
 学生应能说明：
 
@@ -206,7 +206,7 @@ Light Value
 - 改变阈值会改变系统反应时机。
 - 如果反应不对，可以分别检查输入值、阈值和输出。
 
-## 关键模型产物
+## Key Model Artifacts（关键模型产物）
 
 | 模型产物 | 用途 | 最小形式 |
 | --- | --- | --- |
@@ -215,7 +215,7 @@ Light Value
 | 预测记录 | 记录改阈值前的判断 | 简短表格 |
 | 转换故障定位图 | 支持调试 | 输入值、阈值、输出 |
 
-## Extensions and Non-goals
+## Extensions and Non-goals（扩展与非目标）
 
 本 Mission 暂不讲：
 

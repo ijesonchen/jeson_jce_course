@@ -1,18 +1,18 @@
-# J2-M2 Light as Input
+# J2-M2 Light as Input（光线作为输入）
 
-## Mission Identity
+## Mission Identity（任务身份）
 
 `J2-M2 Light as Input` 属于 J2 Input。它回答的核心工程问题是：系统怎样读到环境光变化。
 
 本 Mission 的最小角色是把 J2-M1 的离散按钮状态扩展到环境输入读数。光敏电阻或光线模块不是主角；它们的作用是把“明、暗、半遮挡”等真实环境变化变成程序可以观察和记录的输入值。
 
-## Mission Role in Journey
+## Mission Role in Journey（任务在 Journey 中的作用）
 
 J2-M1 让学生看到人的按下 / 松开动作可以进入程序。J2-M2 继续保留输入链路模型，但把输入来源换成环境光，并引入“读数可能连续变化、也可能轻微跳动”的观察。
 
 它为 J2-M3 铺路：距离输入也会产生数值读数和异常读数。J2-M2 新增的唯一主要工程关系是“环境变化可以变成系统读数”，而不是“做一个自动灯”。
 
-## Experiment Definition
+## Experiment Definition（实验定义）
 
 - 最小成功标准：学生改变传感器所处光线环境时，程序读到的输入数值发生可观察变化，并能记录至少三种明暗情境的读数。
 - 默认课堂实现路径：教师优先使用课堂统一的光线模块；如果使用裸光敏电阻，则由教师预搭建固定分压电路。学生通过遮挡、半遮挡、靠近光源或远离光源改变光线，并读取串口或教师显示的数值。
@@ -20,7 +20,7 @@ J2-M1 让学生看到人的按下 / 松开动作可以进入程序。J2-M2 继�
 - 核心现象：明暗变化会让输入读数变大或变小；同一光线下读数可能轻微跳动；读数方向以本 Lesson 固定接法为准。
 - 最终系统关系：学生能用图或表表达 `Light Change → Light Sensor → Input Reading → Program Read`，并能说明光线不是直接进入程序，而是先被输入器件转换成系统读数。
 
-## HW Kit / Hardware Contract
+## HW Kit / Hardware Contract（硬件套件 / 硬件契约）
 
 本 Mission 引用 `docs/03-Hardware-Kit.md` 中的基础元件组和 ESP32 微控制器包，具体使用光线输入器件、Breadboard、跳线、ESP32 主控、USB 数据线和课堂电脑。
 
@@ -50,7 +50,7 @@ J2-M1 让学生看到人的按下 / 松开动作可以进入程序。J2-M2 继�
 
 当前硬件已经足够暴露本 Mission 的工程关系：光线输入器件提供环境到读数的可见映射，ESP32 负责读取，串口或可选 LED 提供观察证据。Mission 明确不引入距离传感器、声音输入、蜂鸣器、舵机、屏幕、第二块 ESP32、Raspberry Pi、ESP32 无线能力或多传感器融合。
 
-## System Model
+## System Model（系统模型）
 
 主模型：
 
@@ -66,13 +66,13 @@ Light Change → Light Sensor → Input Reading → Program Read → Serial / LE
 
 学生需要理解：输入读数是系统对环境光的表达，不是环境本身；读数的小幅跳动是可观察现象，不急着在本 Mission 中处理成稳定控制策略。
 
-## Learning Boundaries
+## Learning Boundaries（学习边界）
 
 本 Mission 只处理光线作为输入，不同时推进距离、声音、多传感器或复杂自动控制。
 
 可以说明“输入器件把环境变化变成读数”，但不系统讲光敏电阻材料、ADC 完整机制、电压分压推导、滤波、平均值、阈值控制项目或完整 Arduino API。人的动作如果出现，只作为遮挡或移动光源的方式，仍服务光线输入模型。
 
-## Observable Evidence
+## Observable Evidence（可观察证据）
 
 学生和教师应能观察到：
 
@@ -81,7 +81,7 @@ Light Change → Light Sensor → Input Reading → Program Read → Serial / LE
 - 同一位置的读数可能有小幅波动。
 - 接线、引脚或传感器方向错误时，读数不随光线变化或明显不合理。
 
-## Expected Outcomes
+## Expected Outcomes（预期产出）
 
 完成本 Mission 后，学生应能：
 
@@ -91,7 +91,7 @@ Light Change → Light Sensor → Input Reading → Program Read → Serial / LE
 4. 用图或表表达 `Light Change → Light Sensor → Input Reading`。
 5. 当读数异常时，沿光线、传感器、连接、引脚和程序读取逐段检查。
 
-## Assessment Signals
+## Assessment Signals（评估信号）
 
 | 能力 | 可观察表现 | 证据 |
 | --- | --- | --- |
@@ -101,7 +101,7 @@ Light Change → Light Sensor → Input Reading → Program Read → Serial / LE
 | Debug | 能区分环境问题、传感器问题和读取问题 | 输入故障定位图 |
 | Transfer | 能把“环境变化变成输入读数”迁移到温度、声音强弱等例子 | 类比说明 |
 
-## Lesson Decomposition
+## Lesson Decomposition（课时拆解）
 
 | Lesson | 唯一核心变量 | 主要模型产物 | 不跨越的边界 |
 | --- | --- | --- | --- |
@@ -111,25 +111,25 @@ Light Change → Light Sensor → Input Reading → Program Read → Serial / LE
 
 三节 Lesson 正文位于 `../lessons/`，并沿用本 Mission 的固定光线输入边界。拆解顺序从“看到读数变化”到“记录读数范围”再到“排查异常读数”，避免把 J3 的阈值、映射和稳定策略提前放入 J2。
 
-## Learning Flow Skeleton
+## Learning Flow Skeleton（学习流程骨架）
 
-### Question
+### Question（问题）
 
 为什么房间变亮或变暗时，程序读到的数值会变化。
 
-### Predict
+### Predict（预测）
 
 学生先预测遮住传感器、半遮挡、用手电筒照射或移动到不同位置后，读数会变大、变小还是保持接近。
 
-### Observe
+### Observe（观察）
 
 学生观察真实光线变化、串口或教师显示的读数、可选 LED 反馈，以及读数是否有小幅跳动。
 
-### Experiment
+### Experiment（实验）
 
 每次只改变一个变量：遮挡程度、光源远近、光源方向或传感器位置。不要同时更换传感器、接线方式、输出元件和判断规则。
 
-### Model
+### Model（建模）
 
 学生产出输入关系图：
 
@@ -145,15 +145,15 @@ Light Change → Light Sensor → Input Reading → Program Read → Serial / LE
 | 半遮挡 |  |  |  |
 | 遮挡 |  |  |  |
 
-### Challenge
+### Challenge（挑战）
 
 挑战只迁移光线输入模型，例如找到教室里三个不同明暗位置并记录读数，或解释为什么同一位置读数会轻微跳动。不要加入自动灯完整项目、蜂鸣器、舵机、屏幕或通信。
 
-### Summary
+### Summary（总结）
 
 学生用自己的话说明：光线输入器件是输入设备；环境光变化会改变程序读到的数值；读数可能有小幅波动；如果读数不对，应沿输入链路检查光线、传感器、连接、引脚和程序读取。
 
-## Extensions and Non-goals
+## Extensions and Non-goals（扩展与非目标）
 
 可延伸但不进入本 Mission 主线的方向：
 

@@ -1,6 +1,6 @@
-# J4-M4-L3 Trace a Failed Remote Control
+# J4-M4-L3 Trace a Failed Remote Control（追踪失败的远程控制）
 
-## Lesson Brief
+## Lesson Brief（课时简报）
 
 | 项目 | 内容 |
 | --- | --- |
@@ -13,13 +13,13 @@
 
 本节不学习网络排障。连接入口不可用时由教师处理或使用纸面日志样例；学生只做证据定位。
 
-## 实验配置与预配置
+## Experiment Setup and Preconfiguration（实验配置与预配置）
 
 - 复用 L1 / L2 的 teacher artifact。
 - 教师准备正常基准和单故障日志。
 - 学生每次只处理一张故障卡。
 
-### 默认故障卡
+### Default Fault Cards（默认故障卡）
 
 | 卡片 | 教师预设问题 | 可见证据 | 学生处理 |
 | --- | --- | --- | --- |
@@ -28,9 +28,9 @@
 | B2 | 教师预设解释规则缺少一项 | 已知课堂消息仍出现 `NO_MATCH` | 定位到解释规则，由教师恢复预设规则 |
 | C | 本地输出未跟随 | `KNOWN_CONTROL` 出现但 LED 不变 | 检查输出段或教师确认接线 |
 
-## 课堂实验流程
+## Classroom Lab Flow（课堂实验流程）
 
-### 本节问题
+### This Lesson's Question（本节问题）
 
 今天要回答的问题是：`远程按钮按了但本地输出没变，问题一定在网络吗？`
 
@@ -40,7 +40,7 @@
 REMOTE_ACTION -> CONTROL -> LOCAL_RECEIVE -> INTERPRET -> LOCAL_OUTPUT
 ```
 
-### 任务一：定位故障段
+### Task 1（任务一：定位故障段）
 
 | 证据段 | 是否出现 | 看到的 `seq` | 我的判断 |
 | --- | --- | --- | --- |
@@ -50,7 +50,7 @@ REMOTE_ACTION -> CONTROL -> LOCAL_RECEIVE -> INTERPRET -> LOCAL_OUTPUT
 | `INTERPRET` |  |  |  |
 | `LOCAL_OUTPUT` |  |  |  |
 
-### 任务二：完成修复记录
+### Task 2（任务二：完成修复记录）
 
 | 项目 | 记录 |
 | --- | --- |
@@ -60,19 +60,19 @@ REMOTE_ACTION -> CONTROL -> LOCAL_RECEIVE -> INTERPRET -> LOCAL_OUTPUT
 | 我定位到哪一段，并请求教师恢复了哪一处 |  |
 | 回到正常基准后的证据 |  |
 
-### 调试规则
+### Debug Rules（调试规则）
 
 1. 先找同一 `seq` 的证据。
 2. 不把所有失败都叫作网络坏了。
 3. 学生不配置 Wi-Fi、不改地址、不开发网页。
 4. 连接入口问题由教师处理，学生只记录证据。
 
-## 评估信号
+## Assessment Signals（评估信号）
 
 - 学生能沿五段链路定位失败。
 - 学生能区分未产生远程动作、未知消息、本地输出失败。
 - 学生能说明为什么先看证据，再请求教师恢复对应段。
 
-## 不讲什么
+## What Not To Teach（不教学内容）
 
 本节不讲 HTTP 调试、抓包、账号权限、云日志、路由器设置、生产安全、Raspberry Pi 或公网部署。

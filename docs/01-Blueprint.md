@@ -1,6 +1,6 @@
-# 课程蓝图（Blueprint）
+# Blueprint（课程蓝图）
 
-## 定位（Positioning）
+## Positioning（定位）
 
 课程蓝图（Blueprint）回答“课程结构是什么”（What）：课程由哪些学习旅程构成，每段旅程面向什么工程问题，任务单元（Mission）如何组织，硬件怎样映射，学习结果如何观察。
 
@@ -10,7 +10,7 @@ Blueprint 不是最终课表，也不是逐课教材。它是一份可扩展的�
 
 基础卷（Foundation）的主要任务是建立工程世界观。学生需要理解一个系统如何从真实世界获得信息，如何把信息转成规则、状态或决策，如何产生输出，如何通过反馈改进。硬件路线按能力层递进：`基本元件 → 微控制器 → 通用计算设备`，但课程组织仍按工程模型推进。
 
-## 课程结构（Course Shape）
+## Course Shape（课程结构）
 
 ```text
 卷（Volume）
@@ -30,7 +30,7 @@ Blueprint 不是最终课表，也不是逐课教材。它是一份可扩展的�
 
 课时（Lesson）是一节课的具体展开。课时应回答如何引导学生观察、提问、预测、实验、建模和应用。
 
-## 基础卷旅程地图（Foundation Journey Map）
+## Foundation Journey Map（基础卷旅程地图）
 
 | 旅程（Journey） | 名称 | 核心问题 | 主模型 | 典型输出 |
 | --- | --- | --- | --- | --- |
@@ -44,9 +44,9 @@ Blueprint 不是最终课表，也不是逐课教材。它是一份可扩展的�
 
 硬件能力在学习旅程（Journey）中逐步出现。早期使用基本元件和微控制器让输入输出关系可见；中期在同一微控制器平台上解锁设备消息和通信；后期使用通用计算设备组织视觉、界面、文件、服务和系统反馈。默认实现上，ESP32 承担基础卷（Foundation）的微控制器角色，课堂 PC 承担默认通用计算设备角色，Raspberry Pi 作为独立设备或嵌入式 Linux 的迁移扩展。
 
-## J1 影响世界（Output）
+## J1 Output（影响世界）
 
-### 核心问题（Core Question）
+### Core Question（核心问题）
 
 计算机怎样让真实世界发生变化。
 
@@ -54,7 +54,7 @@ J1 从 Output 开始，因为输出最容易被学生直接观察。灯亮、声
 
 这一阶段不应急着讲输入。学生先建立一个直觉：程序可以控制外部世界，代码中的规则会变成物理现象。只要这个直觉稳固，后续再加入输入时，系统闭环会更容易理解。
 
-### 工程模型（Engineering Model）
+### Engineering Model（工程模型）
 
 ```text
 Program Rule → Output Device → Real World Change
@@ -64,7 +64,7 @@ Program Rule → Output Device → Real World Change
 
 早期模型可以很简单：程序给出一个输出状态，设备表现出对应结果。后续可以逐渐加入强弱、快慢、节奏、模式等维度。
 
-### 任务架构图（Mission Architecture Map）
+### Mission Architecture Map（任务架构图）
 
 | 任务（Mission） | 核心体验 | 可用硬件 | 模型产物 |
 | --- | --- | --- | --- |
@@ -75,17 +75,17 @@ Program Rule → Output Device → Real World Change
 
 任务（Mission）不应堆叠元件。第一阶段的重点是让学生多次看到“程序规则变成真实变化”，而不是尽快学会更多外设。
 
-### 边界（Boundaries）
+### Boundaries（边界）
 
 J1 暂不讲复杂电路理论，不讲 PWM 的底层细节，不讲寄存器，不讲电机驱动原理。可以让学生体验亮度、频率和角度变化，但解释只需服务于当前模型。
 
-### 评估信号（Assessment Signals）
+### Assessment Signals（评估信号）
 
 学生能够指出系统的输出设备，能解释程序中的某个变化会导致哪种现实变化，能在修改输出参数前预测结果，能把“输出”迁移到灯、声音、运动或显示等不同形式。
 
-## J2 感知世界（Input）
+## J2 Input（感知世界）
 
-### 核心问题（Core Question）
+### Core Question（核心问题）
 
 计算机怎样知道外面发生了什么。
 
@@ -93,7 +93,7 @@ J2 引入输入（Input）。学生已经知道程序可以影响世界，现在
 
 这一阶段的关键不是认识更多传感器，而是理解输入是世界进入系统的方式。传感器不是神秘模块，而是把某种现实变化转换成系统可以读取的信息。
 
-### 工程模型（Engineering Model）
+### Engineering Model（工程模型）
 
 ```text
 Real World Change → Input Device → System Value
@@ -103,7 +103,7 @@ Real World Change → Input Device → System Value
 
 这个模型可以自然引出信息（Information）和抽象（Abstraction）。真实世界中发生的是动作、光线、温度或距离；系统读取到的是状态、数字或消息。把现实变化变成系统值，就是输入的核心。
 
-### 任务架构图（Mission Architecture Map）
+### Mission Architecture Map（任务架构图）
 
 | 任务（Mission） | 核心体验 | 可用硬件 | 模型产物 |
 | --- | --- | --- | --- |
@@ -114,17 +114,17 @@ Real World Change → Input Device → System Value
 
 任务（Mission）应鼓励学生用串口或显示方式观察输入值。看见数值变化，是从现象进入模型的重要一步。
 
-### 边界（Boundaries）
+### Boundaries（边界）
 
 J2 不系统讲传感器内部原理，不展开模拟电路，不要求学生掌握 ADC 的完整机制。可以解释“系统读取到一个值”，但不必深入芯片如何完成转换。
 
-### 评估信号（Assessment Signals）
+### Assessment Signals（评估信号）
 
 学生能够说出输入来自哪里，能区分现实变化和系统读取值，能预测某种现实变化会如何影响输入，能发现传感器值可能不稳定，并开始思考如何处理这种不稳定。
 
-## J3 信息转换（Transform）
+## J3 Transform（信息转换）
 
-### 核心问题（Core Question）
+### Core Question（核心问题）
 
 同一个输入为什么会产生不同反应。
 
@@ -132,7 +132,7 @@ J3 是基础卷（Foundation）的中枢。学生在 J1 见过输出，在 J2 �
 
 这一阶段可以把编程基础自然接入工程系统。条件判断、变量、函数、映射、计时和状态机不再是语法练习，而是系统处理信息的方式。
 
-### 工程模型（Engineering Model）
+### Engineering Model（工程模型）
 
 ```text
 Input Value → Rule / State / Mapping → Output Behavior
@@ -142,7 +142,7 @@ Transform 可以从最简单的条件开始：如果按钮按下，灯亮。再�
 
 学生应理解，系统行为由转换规则决定。改变规则，输出就会改变；改变阈值，触发时机就会改变；加入状态，系统就能记住过去发生过什么。
 
-### 任务架构图（Mission Architecture Map）
+### Mission Architecture Map（任务架构图）
 
 | 任务（Mission） | 核心体验 | 可用硬件 | 模型产物 |
 | --- | --- | --- | --- |
@@ -154,17 +154,17 @@ Transform 可以从最简单的条件开始：如果按钮按下，灯亮。再�
 
 这一学习旅程（Journey）适合反复使用预测（Predict）。学生在改阈值、改规则、改状态前先预测，再通过实验验证。
 
-### 边界（Boundaries）
+### Boundaries（边界）
 
 J3 不需要引入复杂算法，不讲完整数据结构，不讲控制理论。状态机可以用非常简单的图表达，不需要形式化定义。
 
-### 评估信号（Assessment Signals）
+### Assessment Signals（评估信号）
 
 学生能够解释输入如何经过规则变成输出，能在修改规则前预测行为变化，能画出简单状态图，能把同一转换思想迁移到不同输入和输出组合。
 
-## J4 系统连接（Communication）
+## J4 Communication（系统连接）
 
-### 核心问题（Core Question）
+### Core Question（核心问题）
 
 两个系统怎样交换信息。
 
@@ -172,7 +172,7 @@ J4 引入 Communication。学生从单设备系统进入多设备或多模块系
 
 这一阶段可以从串口消息开始，再过渡到 ESP32 的无线通信。无论使用串口、Wi-Fi、HTTP 还是 MQTT，都应先让学生理解“双方需要约定”。
 
-### 工程模型（Engineering Model）
+### Engineering Model（工程模型）
 
 ```text
 System A Output → Message → System B Input → System B Transform
@@ -182,7 +182,7 @@ System A Output → Message → System B Input → System B Transform
 
 消息需要格式。`ON`、`OFF`、`TEMP:26`、`LIGHT:430` 都是简单约定。学生不必一开始理解协议栈，但应知道如果双方对消息的解释不同，系统就会出错。
 
-### 任务架构图（Mission Architecture Map）
+### Mission Architecture Map（任务架构图）
 
 | 任务（Mission） | 核心体验 | 可用硬件 | 模型产物 |
 | --- | --- | --- | --- |
@@ -194,17 +194,17 @@ System A Output → Message → System B Input → System B Transform
 
 J4 中可以自然引入调试。通信失败时，问题可能出在发送端、消息格式、连接、接收端或解释规则。学生可以沿模型逐段检查。
 
-### 边界（Boundaries）
+### Boundaries（边界）
 
 J4 暂不系统讲 TCP/IP、HTTP 细节、加密、安全认证或复杂网络配置。ESP32 的使用应服务于“系统之间交换信息”，而不是变成 Wi-Fi API 教程。
 
-### 评估信号（Assessment Signals）
+### Assessment Signals（评估信号）
 
 学生能够说出通信双方是谁，消息是什么，谁发送、谁接收、谁解释，能画出信息从一个系统到另一个系统的路径，能根据错误表现判断可能是哪一段出了问题。
 
-## J5 系统集成（System）
+## J5 System（系统集成）
 
-### 核心问题（Core Question）
+### Core Question（核心问题）
 
 怎样把感知、处理和行动组合成一个系统。
 
@@ -212,7 +212,7 @@ J5 把基础卷（Foundation）的核心模型组合起来。学生需要完成�
 
 系统集成的难点不在于加入更多元件，而在于管理关系。输入可能不稳定，转换规则可能相互影响，输出可能改变下一轮输入，通信可能失败。学生需要用模型组织这些复杂性。
 
-### 工程模型（Engineering Model）
+### Engineering Model（工程模型）
 
 ```text
 Real World
@@ -234,7 +234,7 @@ Real World
 
 通用计算设备可以在这一阶段作为系统组织平台出现。课堂 PC 可以让学生看到文件、摄像头、界面、进程、本地服务和微控制器如何组合；Raspberry Pi 可以作为后续迁移扩展，用来展示同一系统如何运行在独立小型计算设备上。这里不应把 PC 或 Raspberry Pi 讲成操作系统课程，它们只是展示完整系统组织的载体。
 
-### 任务架构图（Mission Architecture Map）
+### Mission Architecture Map（任务架构图）
 
 | 任务（Mission） | 核心体验 | 可用硬件 | 模型产物 |
 | --- | --- | --- | --- |
@@ -246,15 +246,15 @@ Real World
 
 结业项目（Final Project）应定义为：能感知环境、根据规则处理信息、并产生物理或可见反馈的小型系统。这个定义足以承接智能系统（Intelligent Systems）的长期方向，又不会过早要求 AI。
 
-### 边界（Boundaries）
+### Boundaries（边界）
 
 J5 不要求复杂 UI，不要求云服务，不要求机器学习模型，不要求生产级稳定性。系统可以小，但关系必须清楚。
 
-### 评估信号（Assessment Signals）
+### Assessment Signals（评估信号）
 
 学生能够独立画出完整系统图，解释输入、转换、输出和反馈，能在系统失效时提出分段检查方法，能说明自己的设计取舍，能把一个已有系统改造成新的行为。
 
-## 硬件映射（Hardware Mapping）
+## Hardware Mapping（硬件映射）
 
 | 能力层 | 基础卷（Foundation）中的角色 | 默认实现 | 不承担的任务 |
 | --- | --- | --- | --- |
@@ -266,7 +266,7 @@ J5 不要求复杂 UI，不要求云服务，不要求机器学习模型，不�
 
 如果某个课时（Lesson）使用了更复杂硬件，却没有引入新的工程关系，就应考虑换回更简单工具。工具选择应遵循“少而精”（Less, but Better）。
 
-## 硬件递进策略（Hardware Progression Policy）
+## Hardware Progression Policy（硬件递进策略）
 
 硬件路线和学习旅程（Journey）路线是两条不同的递进线。
 
@@ -274,7 +274,7 @@ J5 不要求复杂 UI，不要求云服务，不要求机器学习模型，不�
 
 基础卷（Foundation）的硬件进入遵循“最低可用复杂度”原则：只要更简单的器材足以暴露当前工程关系，就不引入更复杂的硬件。更复杂硬件只有在带来新的工程关系时才进入课程。
 
-### 硬件进入规则（Hardware Entry Rules）
+### Hardware Entry Rules（硬件进入规则）
 
 | 硬件层级 | 进入条件 | 服务的工程关系 | 不应承担的任务 |
 | --- | --- | --- | --- |
@@ -282,7 +282,7 @@ J5 不要求复杂 UI，不要求云服务，不要求机器学习模型，不�
 | 微控制器 | 需要让程序读取输入、控制输出、记录状态或交换消息 | 程序和真实世界之间的输入、输出、转换和通信 | 不讲完整 MCU 或板卡 API |
 | 通用计算设备 | 需要摄像头、文件、界面、本地服务或更复杂的信息处理 | 完整系统如何组织输入、处理、输出和反馈 | 不讲操作系统、Linux 或 PC 运维 |
 
-### 旅程与硬件的关系（Journey and Hardware）
+### Journey and Hardware（旅程与硬件的关系）
 
 J1 可以从基本元件开始，让学生先看见输出和连接路径；但 J1 的核心问题是“计算机怎样让真实世界发生变化”，因此代表性任务（Mission）应过渡到 ESP32 微控制器，让程序规则和输出设备建立关系。
 
@@ -294,7 +294,7 @@ J4 才自然使用 ESP32 的通信能力，因为它的核心问题是系统之�
 
 Raspberry Pi 不进入基础卷（Foundation）默认样例链路。它只应作为后续扩展或迁移平台，在独立运行、嵌入式 Linux 或部署迁移这些关系需要出现时使用。
 
-### 任务与课时约束（Mission and Lesson Constraints）
+### Mission and Lesson Constraints（任务与课时约束）
 
 每个任务（Mission）或课时（Lesson）都应说明当前使用的最小硬件集合，以及为什么这些硬件足以暴露本次工程关系。
 
@@ -304,7 +304,7 @@ Raspberry Pi 不进入基础卷（Foundation）默认样例链路。它只应作
 
 如果 Author 为了让项目更丰富而加入蜂鸣器、舵机、屏幕、无线通信、PC 视觉或 Raspberry Pi，却没有带来新的输入、转换、输出、通信或系统关系，Reviewer 应要求退回更简单硬件。
 
-## 任务模板（Mission Template）
+## Mission Template（任务模板）
 
 ```text
 Question → Predict → Observe → Experiment → Model → Challenge → Summary
@@ -324,7 +324,7 @@ Challenge 让学生迁移模型。挑战不应只是“做一个更复杂版本�
 
 Summary 帮助学生用自己的话描述学到的系统关系。总结应聚焦模型，而不是步骤。
 
-## 课时写作指引（Lesson Writing Guidance）
+## Lesson Writing Guidance（课时写作指引）
 
 课时（Lesson）作者应先明确本节课唯一的核心变量。一个课时可以引入新输出、新输入、新转换规则、新通信关系或新调试方法，但不宜同时引入多个核心变量。
 
@@ -334,7 +334,7 @@ Summary 帮助学生用自己的话描述学到的系统关系。总结应聚焦
 
 课时（Lesson）面向学生的语言应具体。文档内部可以使用信息（Information）、抽象（Abstraction）、模型（Model），但课堂表达应尽量落到“发生了什么”“系统读到了什么”“程序怎样决定”“输出改变了什么”。
 
-## 评估框架（Assessment Framework）
+## Assessment Framework（评估框架）
 
 Assessment 重点评价学生是否建立模型，而不是是否记住知识点。
 
@@ -349,7 +349,7 @@ Assessment 重点评价学生是否建立模型，而不是是否记住知识点
 
 评估不应变成考试题。更适合的方式是观察学生在项目中的解释、预测和调试过程。一个学生如果能清楚说明“问题可能出在输入，因为串口没有读到变化”，这比背出传感器型号更有价值。
 
-### 基础卷完成信号（Foundation Completion Signals）
+### Foundation Completion Signals（基础卷完成信号）
 
 完成基础卷（Foundation）后，学生应能：
 
@@ -362,7 +362,7 @@ Assessment 重点评价学生是否建立模型，而不是是否记住知识点
 
 这些表现共同说明学生建立了工程世界观。它们不要求学生成为硬件专家，也不要求学生掌握某种语言的全部语法。
 
-## 知识图谱时机（Knowledge Graph Timing）
+## Knowledge Graph Timing（知识图谱时机）
 
 ```text
 电学连接（Electricity）→ 引脚（GPIO）→ 传感器（Sensor）→ 微控制器（MCU）→ 通信（Communication）→ 通用计算设备（General Computing）→ 智能系统（Intelligent System）
@@ -382,7 +382,7 @@ Assessment 重点评价学生是否建立模型，而不是是否记住知识点
 
 同一概念可以多次出现，但每次只增加必要解释。这样既保护“少而精”（Less, but Better），也能形成螺旋学习（Spiral Learning）。
 
-## 微知识策略（Micro Knowledge Policy）
+## Micro Knowledge Policy（微知识策略）
 
 基础卷（Foundation）允许分散加入少量基础知识，但它们必须作为微知识（Micro Knowledge）出现。微知识不是完整学科讲解，而是帮助学生理解当前系统正在发生什么的短小背景说明。
 
@@ -395,7 +395,7 @@ Assessment 重点评价学生是否建立模型，而不是是否记住知识点
 - 服务模型：解释后应帮助学生理解输入（Input）、转换（Transform）、输出（Output）、通信（Communication）或系统（System）的某一段关系。
 - 不做考点：微知识是理解支架，不应变成背诵定义或脱离项目的练习。
 
-### 微知识范围
+### Micro Knowledge Scope（微知识范围）
 
 | 范围 | 典型内容 | 首次适合出现 | 解释边界 |
 | --- | --- | --- | --- |
@@ -409,7 +409,7 @@ Assessment 重点评价学生是否建立模型，而不是是否记住知识点
 | 操作系统 | 文件、进程、设备、摄像头、服务 | J5 | 说明完整计算机如何组织多个能力 |
 | 智能系统 | 规则、反馈、数据、模型 | J5 与后续卷 | 不提前展开机器学习训练流程 |
 
-### 图示规则
+### Diagram Rules（图示规则）
 
 电路图、接线图、系统图和消息图都可以作为微知识载体，但图必须服务当前模型。
 
@@ -423,7 +423,7 @@ ESP32 GPIO → Resistor → LED → GND
 
 如果一个微知识无法回答“它在当前系统中起什么作用”，就不应放进正文。
 
-## 范围边界（Scope Boundaries）
+## Scope Boundaries（范围边界）
 
 基础卷（Foundation）不展开完整电子学。电阻、电压、电流、电路连接只解释到能支持观察和调试。
 
@@ -435,7 +435,7 @@ ESP32 GPIO → Resistor → LED → GND
 
 基础卷（Foundation）不把智能系统等同于机器学习。规则、状态、反馈和简单决策已经足以构成早期智能系统体验。
 
-## 后续扩展规则（Future Extension Rules）
+## Future Extension Rules（后续扩展规则）
 
 基础卷（Foundation）的学习旅程（Journey）、任务（Mission）和授权范围内课时（Lesson）已基本成型。后续扩展不再以“先补代表性样例”为默认目标，而应先判断新增内容服务哪类缺口：
 
@@ -447,7 +447,7 @@ ESP32 GPIO → Resistor → LED → GND
 
 新增内容应扩充解释、样例、教师材料或评估证据，不应新增顶层理念。每次扩展都应回到 `PROJECT_CONTEXT.md` 的 Frozen Decisions，并确认没有把硬件清单、平台选择或某个工具升级成课程主线。
 
-## 基线总结（Baseline Summary）
+## Baseline Summary（基线总结）
 
 基础卷（Foundation）的课程架构以工程模型为主轴，以硬件为载体，以任务（Mission）为学习单元，以模型产物作为学习证据。
 

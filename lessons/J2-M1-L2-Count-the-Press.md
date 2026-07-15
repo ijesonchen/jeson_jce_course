@@ -1,6 +1,6 @@
-# J2-M1-L2 Count the Press
+# J2-M1-L2 Count the Press（计数按下次数）
 
-## Lesson Brief
+## Lesson Brief（课时简报）
 
 | 项目 | 内容 |
 | --- | --- |
@@ -11,9 +11,9 @@
 | 硬件基线 | 见 `../docs/03-Hardware-Kit.md` |
 | ESP32 Arduino IDE 入门 | 见 `../docs/04-ESP32-Arduino-IDE-Quickstart.md` |
 
-## 实验配置与预配置
+## Experiment Setup and Preconfiguration（实验配置与预配置）
 
-### 教学目标
+### Teaching Goals（教学目标）
 
 完成本节后，学生应能：
 
@@ -23,7 +23,7 @@
 4. 根据按钮按下次数预测 LED 会闪几下。
 5. 用表格表达 `Button Press Event → Count + 1 → LED Feedback`。
 
-### 课前准备与备用
+### Pre-class Prep and Fallback（课前准备与备用方案）
 
 - 复用 `J2-M1-L1` 的 ESP32 + 按钮 + 外接 LED 电路。
 - 确认 GPIO 27、按钮、GND、GPIO 23、外接 LED、电阻和 USB 供电正常。
@@ -32,7 +32,7 @@
 - 默认使用半成品电路：按钮输入链路和 LED 输出链路都已由教师确认可用。
 - 本节不新增硬件，不使用独立电池、电源模块或高电压供电。
 
-### 实验配置
+### Experiment Setup（实验配置）
 
 | 项目 | 固定选择 |
 | --- | --- |
@@ -50,7 +50,7 @@
 
 本节默认不让学生重新搭建按钮和 LED 电路。学生主要观察同一个输入链路如何从“读到当前状态”扩展为“记录事件次数”。
 
-### 半成品代码策略
+### Starter Code Strategy（半成品代码策略）
 
 学生不从空白程序开始。教师提供可运行的半成品程序，其中接线、引脚、LED 闪烁函数和“等按钮松开”的辅助代码都已经写好。学生先理解并修改一行：
 
@@ -62,7 +62,7 @@ pressCount = pressCount + 1;
 
 本节不要求学生解释完整状态机，不讲按钮去抖，也不把 `while`、函数封装或闪烁细节作为考点。它们只是让半成品程序能稳定展示“按一次，计数加一”。
 
-### 课堂结构
+### Classroom Structure（课堂结构）
 
 | 阶段 | 时间 | 目的 |
 | --- | --- | --- |
@@ -73,15 +73,15 @@ pressCount = pressCount + 1;
 | 建模与记录 | 20 分钟 | 画输入事件链路图，完成事件记录表 |
 | 总结与小挑战 | 10 分钟 | 用自己的话解释“系统记住次数” |
 
-## 课堂实验流程
+## Classroom Lab Flow（课堂实验流程）
 
-### 本节问题
+### This Lesson's Question（本节问题）
 
 今天要回答的问题是：`系统怎样记录多次按钮输入？`
 
 上一节课里，程序能读到按钮当前是按下还是松开。今天不换硬件，只让程序多记一件事：按钮已经被按下了几次。
 
-### 先区分两件事
+### First Separate Two Things（先区分两件事）
 
 | 观察内容 | 例子 | 本节怎么用 |
 | --- | --- | --- |
@@ -90,13 +90,13 @@ pressCount = pressCount + 1;
 
 如果你一直按住按钮不放，本节只把它当作一次按下事件。等你松开后再按，才算下一次。
 
-### 微知识：输入事件计数
+### Micro Knowledge（微知识：输入事件计数）
 
 输入事件计数像给按钮动作记分。程序不只看“按钮现在是什么状态”，还会在一次新的按下出现时，把计数加 1。这个数字存在程序运行时的临时记忆里，断电或重新上传程序后会从头开始。
 
 本节不展开完整状态机、按钮去抖或长期存储。
 
-### 线路图：沿用 L1 的输入和反馈电路
+### Circuit Diagram（线路图：沿用 L1 的输入和反馈电路）
 
 本节沿用 L1 的固定接法：
 
@@ -125,7 +125,7 @@ GPIO 23 → 电阻 → LED 正极；LED 负极 → GND
 
 观察结果时，只看外接 LED，不把 ESP32 板载 LED 当成本节实验输出。
 
-### 输入检查表
+### Input Checklist（输入检查表）
 
 | 检查项 | 是 / 否 |
 | --- | --- |
@@ -138,7 +138,7 @@ GPIO 23 → 电阻 → LED 正极；LED 负极 → GND
 | 程序中的 `ledPin` 是 23 |
 | 教师确认无误后，再连接 USB；不使用外接电池或电源模块 |
 
-### 任务一：运行半成品程序
+### Task 1（任务一：运行半成品程序）
 
 先上传教师给出的半成品程序。它会用 LED 闪烁次数显示按钮已经被按下了几次。
 
@@ -196,7 +196,7 @@ void showCount(int count) {
 
 `if (pressCount > 5) { pressCount = 1; }` 只是为了避免 LED 一次闪太久。本节最多观察 1 到 5 次循环。
 
-### 任务二：预测并记录
+### Task 2（任务二：预测并记录）
 
 每次按下前先预测 LED 会闪几下，再按按钮观察。
 
@@ -211,7 +211,7 @@ void showCount(int count) {
 
 如果你按住不放，先观察 LED 是否只显示一次计数。然后松开，再按下一次。
 
-### 可选任务：只改计数行
+### Optional Task（可选任务：只改计数行）
 
 如果前面的 `+1` 计数已经稳定完成，可以尝试只改计数行。先不要改接线，也不要改 LED 闪烁函数。只把这行：
 
@@ -241,7 +241,7 @@ pressCount = pressCount + 2;
 pressCount = pressCount + 1;
 ```
 
-### 建模
+### Model（建模）
 
 请画出本节的输入事件链路：
 
@@ -260,7 +260,7 @@ Button Press Event → pressCount + 1 → LED flashes count times
 
 想一想：上一节课的重点是程序读到按钮状态；这一节课多了什么？
 
-### 调试
+### Debug（调试）
 
 如果按按钮没有按预期计数，不直接说“坏了”。按下面顺序检查：
 
@@ -277,7 +277,7 @@ Button Press Event → pressCount + 1 → LED flashes count times
 
 如果 LED 闪很多下或看不清次数，先把计数范围保持在 1 到 5，不要继续增加复杂显示方式。
 
-### 小挑战
+### Challenge（挑战）
 
 按课堂进度选择一个，不要求全部完成。
 
@@ -287,7 +287,7 @@ Button Press Event → pressCount + 1 → LED flashes count times
 
 挑战只改变计数范围或观察方式，不新增传感器、蜂鸣器、舵机、屏幕或通信。
 
-### 总结
+### Summary（总结）
 
 请用自己的话完成三句话：
 
@@ -303,7 +303,7 @@ Button Press Event → Count + 1 → LED Feedback
 
 今天不是为了学习完整状态机，也不是为了解决按钮抖动的所有问题。今天只看见一件事：系统可以把多次输入事件记录成一个会变化的数字。
 
-## 评估信号
+## Assessment Signals（评估信号）
 
 本节通过的信号：
 
@@ -313,7 +313,7 @@ Button Press Event → Count + 1 → LED Feedback
 - 学生能画出 `Button Press Event → Count + 1 → LED Feedback`。
 - 学生遇到计数异常时能先检查输入链路和计数行。
 
-## 不讲什么
+## What Not To Teach（不教学内容）
 
 本节不讲：
 

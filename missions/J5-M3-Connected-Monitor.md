@@ -1,6 +1,6 @@
-# J5-M3 Connected Monitor
+# J5-M3 Connected Monitor（连接监视器）
 
-## Mission Identity
+## Mission Identity（任务身份）
 
 `J5-M3 Connected Monitor` 属于 J5 System。它把 J5 的完整系统模型和 J4 的通信关系连接起来，让学生看到：一个系统采集到的信息，可以通过连接被另一个界面或设备观察。
 
@@ -10,7 +10,7 @@
 
 本 Mission 的重点不是学习某个无线 API，而是理解“采集端怎样把状态表达成消息，观察端怎样解释消息”。
 
-## Summary
+## Summary（总结）
 
 - v0.5 默认路径：ESP32 + 已验证按钮输入 + Serial Monitor 状态消息；不使用网页状态页作为默认路径。
 - 课前必查：ESP32 标签、USB 数据线、驱动 / 板卡 / 端口、串口波特率、按钮接法和预期日志样例。
@@ -18,13 +18,13 @@
 - 最大风险：把串口、网页、Wi-Fi、消息字段和显示规则同时展开。
 - Challenge 倾向：解释观察端显示从哪里来、删除不必要字段、定位输入 / 消息 / 观察端哪一段导致显示不可信。
 
-## Mission Role in Journey
+## Mission Role in Journey（任务在 Journey 中的作用）
 
 J5-M3 承接 J5-M1 / M2 的本地输入、规则和反馈，并复用 J4 的消息约定。它为 J5-M4 的状态仪表盘和 J5-M5 的最终项目提供“观察端理解系统状态”的桥梁。
 
 本 Mission 新增的唯一主要工程关系是：本地系统的采集结果可以通过消息成为观察端的输入。
 
-## Experiment Definition
+## Experiment Definition（实验定义）
 
 默认实验是一块 ESP32 读取一个已验证按钮输入，并通过 Serial Monitor 显示当前状态消息。学生对比按钮状态、串口消息内容和观察端显示，判断观察端看到的状态是否来自正确的信息链路。
 
@@ -38,7 +38,7 @@ J5-M3 承接 J5-M1 / M2 的本地输入、规则和反馈，并复用 J4 的消�
 
 v0.5 默认课堂实现只选择 Serial Monitor 作为观察界面。本地网页状态页、Wi-Fi、本地 AP、浏览器地址和网页字段不进入默认路径，只能在 Extensions 中作为单独扩展说明。
 
-## HW Kit / Hardware Contract
+## HW Kit / Hardware Contract（硬件套件 / 硬件契约）
 
 本 Mission 引用 `docs/03-Hardware-Kit.md` 中的 ESP32 微控制器包，并可复用基础元件组中的单一输入器件。
 
@@ -61,7 +61,7 @@ v0.5 默认课堂实现只选择 Serial Monitor 作为观察界面。本地网�
 
 本 Mission 明确不引入本地网页默认实现、Wi-Fi 配网、用户登录、数据库、云平台、公网访问、加密与认证、复杂 HTTP 细节、Raspberry Pi 或多设备组网。
 
-## System Model
+## System Model（系统模型）
 
 本 Mission 的主模型是：
 
@@ -75,13 +75,13 @@ Button Input → ESP32 Input → Serial Message → Observer Display → Human F
 本地输入 → 串口状态消息 → 观察端显示 → 人判断系统状态
 ```
 
-## Learning Boundaries
+## Learning Boundaries（学习边界）
 
 本 Mission 只处理一个采集端和一个串口观察界面之间的简单状态传递。它不讲完整 Wi-Fi 配置、TCP/IP、HTTP 细节、认证、云服务、数据库、网页开发或生产级监控。
 
 学生需要知道：观察端看到的不是环境本身，而是采集端按约定表达出来的信息；如果消息或连接有问题，观察端显示就可能误导人。
 
-## Observable Evidence
+## Observable Evidence（可观察证据）
 
 | 证据 | 说明 |
 | --- | --- |
@@ -97,7 +97,7 @@ Button Input → ESP32 Input → Serial Message → Observer Display → Human F
 | --- | --- | --- | --- | --- |
 |  |  |  |  |  |
 
-## Expected Outcomes
+## Expected Outcomes（预期产出）
 
 完成本 Mission 后，学生应能：
 
@@ -107,7 +107,7 @@ Button Input → ESP32 Input → Serial Message → Observer Display → Human F
 - 用消息格式表或信息链路图表达系统约定。
 - 连接失败时，区分是输入没变、消息没发出、连接失败、显示未更新还是显示解释错误。
 
-## Assessment Signals
+## Assessment Signals（评估信号）
 
 | 能力 | 可观察表现 | 证据 |
 | --- | --- | --- |
@@ -117,7 +117,7 @@ Button Input → ESP32 Input → Serial Message → Observer Display → Human F
 | Debug | 能把故障定位到输入、消息、连接或显示 | 故障定位图 |
 | Transfer | 能把原始数值改写成“正常 / 需要注意”等状态标签 | 状态标签样例 |
 
-## Lesson Decomposition
+## Lesson Decomposition（课时拆解）
 
 本 Mission 已展开为三节 Lesson。三节 Lesson 仍保持 Serial Monitor 观察端默认路径，不进入网页、Wi-Fi、云服务、数据库或 Raspberry Pi。
 
@@ -127,33 +127,33 @@ Button Input → ESP32 Input → Serial Message → Observer Display → Human F
 | L2 Design a Status Message | 消息字段如何影响观察端解释 | 消息格式表 | 不新增数据库、账号或云服务 |
 | L3 Debug a Stale Monitor | 观察端显示不更新时检查哪一段 | 过期观察端故障定位图 | 不进入生产级监控或网络诊断 |
 
-## Learning Flow Skeleton
+## Learning Flow Skeleton（学习流程骨架）
 
-### Question
+### Question（问题）
 
 如果人不在设备旁边，怎样知道它读到了什么。
 
-### Predict
+### Predict（预测）
 
 学生在改变按钮输入或状态字段前预测：Serial Monitor 会怎样变化，格式不一致会怎样误解，串口断开或端口选错时还能观察到什么证据。
 
-### Observe
+### Observe（观察）
 
 学生观察本地输入、消息或状态字段、观察端显示内容、更新时间和连接失败时的可见表现。
 
-### Experiment
+### Experiment（实验）
 
 每次只改变一个变量：按钮输入、消息中的一个字段或观察端的解释规则。不要同时引入网页、本地 AP、多个观察界面、账号系统或云平台。
 
-### Model
+### Model（建模）
 
 学生至少产出一张信息链路图，并用表格记录本地输入、消息字段和观察端显示之间的对应关系。
 
-### Challenge
+### Challenge（挑战）
 
 可选挑战优先选择删减、解释或定位类任务：删除一个不必要消息字段并说明显示是否仍可信，解释“观察端看到的是消息不是环境本身”，或设计一张输入、串口消息、观察端显示的故障定位图。
 
-## Extensions and Non-goals
+## Extensions and Non-goals（扩展与非目标）
 
 后续可以把串口状态整理成仪表盘，或在扩展中改为教师预配置的本地网页状态页。进入网页扩展前，必须另写课堂网络 / 本地 AP、访问设备、预配置地址、断网预案和学生不配网边界。
 

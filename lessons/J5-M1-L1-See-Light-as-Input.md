@@ -1,6 +1,6 @@
-# J5-M1-L1 See Light as Input
+# J5-M1-L1 See Light as Input（把光线看作输入）
 
-## Lesson Brief
+## Lesson Brief（课时简报）
 
 | 项目 | 内容 |
 | --- | --- |
@@ -11,9 +11,9 @@
 | 硬件基线 | 见 `../docs/03-Hardware-Kit.md` |
 | ESP32 Arduino IDE 入门 | 见 `../docs/04-ESP32-Arduino-IDE-Quickstart.md` |
 
-## 实验配置与预配置
+## Experiment Setup and Preconfiguration（实验配置与预配置）
 
-### 教学目标
+### Teaching Goals（教学目标）
 
 完成本节后，学生应能：
 
@@ -23,7 +23,7 @@
 4. 记录明亮、半遮挡、遮挡三种环境状态下的输入读数。
 5. 画出 `Real World Light Condition → Light Sensor → Input Reading`。
 
-### 课前准备与备用
+### Pre-class Prep and Fallback（课前准备与备用方案）
 
 - 复用 `J5-M1 Smart Light` 的 ESP32 + 光线输入硬件契约。
 - 确认 Arduino IDE、Board / Port、上传程序和 Serial Monitor 可用。
@@ -34,7 +34,7 @@
 
 本节只观察输入读数。不调整阈值，不控制 LED，不新增输出规则，不启用无线通信。
 
-### 固定实验配置
+### Fixed Experiment Setup（固定实验配置）
 
 | 项目 | 固定选择 |
 | --- | --- |
@@ -51,7 +51,7 @@
 
 教师若为了 L2 节省课堂时间，可以在同一块面包板上预留 LED 接线，但这只属于课前过渡准备。本节学生不调试 LED，也不把 LED 写进本节模型。
 
-### 器材与备用
+### Parts and Fallback（器材与备用方案）
 
 | 器材 | 数量 | 用途 |
 | --- | --- | --- |
@@ -63,7 +63,7 @@
 | 遮挡纸片 | 每组 1 张 | 稳定改变传感器接收到的光 |
 | 手电筒或台灯 | 每班备用 5–10 个 | 教师确认后照亮传感器窗口 |
 
-### 课堂结构
+### Classroom Structure（课堂结构）
 
 | 阶段 | 时间 | 目的 |
 | --- | --- | --- |
@@ -74,21 +74,21 @@
 | 建模与调试 | 15 分钟 | 完成智能灯输入段模型 |
 | 总结与小挑战 | 10 分钟 | 用输入模型解释智能灯的第一步 |
 
-## 课堂实验流程
+## Classroom Lab Flow（课堂实验流程）
 
-### 本节问题
+### This Lesson's Question（本节问题）
 
 今天要回答的问题是：`智能灯系统怎样先读到环境光？`
 
 一盏自动灯不会真的“看见房间”。它需要一个输入设备，把环境光变成 ESP32 可以读取的数字。今天只研究这一步。
 
-### 微知识：环境光不是输入读数
+### Micro Knowledge（微知识：环境光不是输入读数）
 
 环境光是真实世界里的明暗变化。输入读数是 ESP32 从传感器引脚读到的数字。传感器站在中间，把真实世界的光变化变成系统可以处理的信息。智能灯后面会用这个数字做决定，但本节先不做决定。
 
 本节不展开：光敏材料原理、ADC 完整机制、电压分压推导、阈值自动控制。
 
-### 任务一：认识智能灯的输入段
+### Task 1（任务一：认识智能灯的输入段）
 
 本节使用固定连接：
 
@@ -108,7 +108,7 @@ Real World Light Condition → Light Sensor → GPIO 34 Input Reading
 
 请先圈出模型里的输入设备：____。
 
-### 输入检查表
+### Input Checklist（输入检查表）
 
 | 检查项 | 是 / 否 |
 | --- | --- |
@@ -121,7 +121,7 @@ Real World Light Condition → Light Sensor → GPIO 34 Input Reading
 | Serial Monitor 速率是 `9600` |
 | 本节不控制 LED，不调整阈值 |
 
-### 任务二：上传输入读数程序
+### Task 2（任务二：上传输入读数程序）
 
 今天只读取一个输入值。重点是这一行：
 
@@ -149,7 +149,7 @@ void loop() {
 
 如果没有数字，先检查 Serial Monitor、Board / Port 和程序上传，不急着判断传感器坏了。
 
-### 任务三：先预测，再改变环境光
+### Task 3（任务三：先预测，再改变环境光）
 
 在遮挡或照亮传感器前，先写预测。每次改变后保持 2–3 秒，再记录 3 个读数。
 
@@ -162,7 +162,7 @@ void loop() {
 
 读数可能小幅跳动。先记录大概范围，不要求每个数字完全一样。教师提供或确认的光源只照传感器窗口，不照人眼。
 
-### 任务四：写出本节固定方向
+### Task 4（任务四：写出本节固定方向）
 
 根据你的实验结果，完成下面两句话：
 
@@ -173,7 +173,7 @@ void loop() {
 
 如果你的方向和同伴不同，先检查是否使用同一模块、同一 GPIO 34 和同一接法。不要在本节比较不同模块或不同分压方向。
 
-### 建模
+### Model（建模）
 
 请画出智能灯的输入段：
 
@@ -192,7 +192,7 @@ Real World Light Condition → Light Sensor → Input Reading
 
 本节只建立智能灯系统的第一段。下一节才会把这个读数交给阈值规则。
 
-### 调试
+### Debug（调试）
 
 如果读数没有按预期变化，不直接说“程序坏了”或“传感器坏了”。按下面顺序检查：
 
@@ -206,7 +206,7 @@ Real World Light Condition → Light Sensor → Input Reading
 
 改接线前先断开 USB。接好后请教师确认，再重新连接 USB。
 
-### 小挑战
+### Challenge（挑战）
 
 按课堂进度选择一个，不要求全部完成。
 
@@ -216,7 +216,7 @@ Real World Light Condition → Light Sensor → Input Reading
 
 挑战只改变环境光，不新增 LED 规则、蜂鸣器、屏幕、无线通信或 Raspberry Pi。
 
-### 总结
+### Summary（总结）
 
 请用自己的话完成三句话：
 
@@ -232,7 +232,7 @@ Real World Light Condition → Light Sensor → Input Reading
 
 今天不是为了学会某个传感器，也不是为了完成自动灯。今天只看见智能灯系统的第一步：环境光先变成系统可读的输入证据。
 
-## 评估信号
+## Assessment Signals（评估信号）
 
 本节通过的信号：
 
@@ -242,7 +242,7 @@ Real World Light Condition → Light Sensor → Input Reading
 - 学生能完成至少三种环境状态的读数记录。
 - 学生能画出 `Real World Light Condition → Light Sensor → Input Reading`。
 
-## 不讲什么
+## What Not To Teach（不教学内容）
 
 本节不讲：
 

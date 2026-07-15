@@ -1,10 +1,10 @@
-# 第三方说明
+# Third-party Notices（第三方说明）
 
 本文件记录课程中提到或依赖的第三方工具、库、开发板、API 和学习平台相关生态。这个清单不是完整法律清单，而是公开快照中的依赖说明和归属提示。
 
 本项目许可证不会重新授权第三方组件。每个第三方组件仍遵循其自身许可证和使用条款。
 
-## 开发工具
+## Development Tools（开发工具）
 
 | 组件 | 在本项目中的用途 | 说明 |
 | --- | --- | --- |
@@ -12,7 +12,7 @@
 | Arduino language / API | 用于课程代码片段和 sketch | 课程使用常见 Arduino 风格示例和 API |
 | ESP32 Arduino core | 编译和上传 ESP32 sketch 所需的开发板支持包 | 由 ESP32 Arduino 生态提供 |
 
-## 硬件平台和库
+## Hardware Platforms and Libraries（硬件平台和库）
 
 | 组件 | 在本项目中的用途 | 说明 |
 | --- | --- | --- |
@@ -21,11 +21,11 @@
 | `WiFi.h`、`esp_now.h` | 在需要时由 ESP32 教师 sketch 引入 | 由 ESP32 Arduino core 提供 |
 | ESP32Servo 或等价舵机库 | 舵机示例需要 ESP32 兼容 API 时使用 | 安装方式和许可条款取决于实际选择的库包 |
 
-## 课堂材料
+## Classroom Materials（课堂材料）
 
 LED、电阻、按钮、传感器、蜂鸣器、面包板、杜邦线、舵机、干簧管模块、倾斜传感器和超声波传感器等常见元件属于通用课堂材料。课程提到某个元件，不代表推荐或背书特定厂商。
 
-## 复用和归属建议
+## Reuse and Attribution Guidance（复用和归属建议）
 
 复用或改编本课程时：
 

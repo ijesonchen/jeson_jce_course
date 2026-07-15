@@ -1,6 +1,6 @@
-# J5-M1-L2 Decide with a Threshold
+# J5-M1-L2 Decide with a Threshold（用阈值做决定）
 
-## Lesson Brief
+## Lesson Brief（课时简报）
 
 | 项目 | 内容 |
 | --- | --- |
@@ -11,9 +11,9 @@
 | 硬件基线 | 见 `../docs/03-Hardware-Kit.md` |
 | ESP32 Arduino IDE 入门 | 见 `../docs/04-ESP32-Arduino-IDE-Quickstart.md` |
 
-## 实验配置与预配置
+## Experiment Setup and Preconfiguration（实验配置与预配置）
 
-### 教学目标
+### Teaching Goals（教学目标）
 
 完成本节后，学生应能：
 
@@ -23,7 +23,7 @@
 4. 用表格表达 `Input Reading → Threshold Rule → LED Behavior`。
 5. 当 LED 行为不符合预测时，先检查输入读数、阈值和输出链路。
 
-### 课前准备与备用
+### Pre-class Prep and Fallback（课前准备与备用方案）
 
 - 复用 `J5-M1-L1` 的 ESP32 + 光线输入固定配置。
 - 使用教师已经预检好的外接 LED 作为阈值判断结果的可见输出。学生本节不新搭 LED 输出链路。
@@ -46,7 +46,7 @@
 
 本节的唯一新变量是阈值数字。LED 输出只是教师预检好的可见证据，不作为新的搭建任务。不要同时新增蜂鸣器、调光算法、无线通信、网页界面或第二块 ESP32。
 
-### 固定实验配置
+### Fixed Experiment Setup（固定实验配置）
 
 | 项目 | 固定选择 |
 | --- | --- |
@@ -63,7 +63,7 @@
 
 同一课堂统一使用一种 LED 限流电阻。观察输出时只看外接 LED，不把 ESP32 板载 LED 当成本节实验输出。
 
-### 器材与备用
+### Parts and Fallback（器材与备用方案）
 
 | 器材 | 数量 | 用途 |
 | --- | --- | --- |
@@ -76,7 +76,7 @@
 | Breadboard 和跳线 | 每组 1 套，每班备用 10–20 根跳线 | 固定输入和输出连接 |
 | 遮挡纸片 | 每组 1 张 | 稳定改变光线 |
 
-### 课堂结构
+### Classroom Structure（课堂结构）
 
 | 阶段 | 时间 | 目的 |
 | --- | --- | --- |
@@ -87,21 +87,21 @@
 | 建模与调试 | 15 分钟 | 完成阈值规则表和决策段模型 |
 | 总结与小挑战 | 10 分钟 | 用阈值解释智能灯的决定 |
 
-## 课堂实验流程
+## Classroom Lab Flow（课堂实验流程）
 
-### 本节问题
+### This Lesson's Question（本节问题）
 
 今天要回答的问题是：`智能灯怎样用阈值决定 LED 亮灭？`
 
 上一节课里，我们只看见环境光变成输入读数。今天加入一个分界线：如果读数到了“太暗”的一边，系统就让 LED 亮；如果还没到，LED 就灭。
 
-### 微知识：阈值是一条分界线
+### Micro Knowledge（微知识：阈值是一条分界线）
 
 阈值像一条分界线，把输入读数分成两边。智能灯不会理解“舒服”或“不舒服”，它只比较数字和阈值。阈值放在哪里，会决定系统更早还是更晚开灯。本节只学习一个阈值，不讲多级阈值、自动校准或复杂控制算法。
 
 本节不展开：滤波、平均值、PWM 调光、自动控制理论。
 
-### 任务一：确认输入和输出链路
+### Task 1（任务一：确认输入和输出链路）
 
 输入链路沿用 L1：
 
@@ -121,7 +121,7 @@ ESP32 GPIO 23 → 220Ω/330Ω Resistor → LED → GND
 Input Reading → Threshold Rule → LED Behavior
 ```
 
-### 接线检查表
+### Wiring Checklist（接线检查表）
 
 | 检查项 | 是 / 否 |
 | --- | --- |
@@ -133,7 +133,7 @@ Input Reading → Threshold Rule → LED Behavior
 | 程序中的 `lightPin` 是 34，`ledPin` 是 23 |
 | 本节只改 `threshold` 数字，不改比较方向和接线 |
 
-### 任务二：上传智能灯阈值程序
+### Task 2（任务二：上传智能灯阈值程序）
 
 教师先说明本节固定方向：读数在什么情况下表示更暗。下面示例使用 `lightValue < threshold` 表示“太暗”。如果课堂固定接法相反，教师应在课前统一改成 `lightValue > threshold`，不要让学生现场维护两套方向。
 
@@ -175,7 +175,7 @@ void loop() {
 
 如果教师使用相反方向，代码中比较符号会不同，但模型不变：输入读数被阈值分成触发和不触发两边。
 
-### 任务三：先预测默认阈值的行为
+### Task 3（任务三：先预测默认阈值的行为）
 
 遮挡前先写预测。每次只改变光线，不改阈值。
 
@@ -187,7 +187,7 @@ void loop() {
 
 如果实际 LED 和预测不同，先看读数是不是在阈值的另一边，再看 LED 接线。不要先改线或换传感器。
 
-### 任务四：只移动阈值
+### Task 4（任务四：只移动阈值）
 
 现在只改 `threshold` 这个数字。不要改 GPIO、比较方向、LED 接线或光线模块。
 
@@ -209,7 +209,7 @@ void loop() {
 
 如果课堂固定接法中“更暗”对应读数变大，教师应把“较容易触发”和“较不容易触发”的方向讲清楚。学生只需要理解：阈值移动会改变触发边界。
 
-### 建模
+### Model（建模）
 
 请画出本节模型：
 
@@ -231,7 +231,7 @@ Input Reading → Compare with Threshold → LED On / Off
 我判断的证据是：________。
 ```
 
-### 调试
+### Debug（调试）
 
 如果 LED 行为不符合预测，按下面顺序检查：
 
@@ -249,7 +249,7 @@ Input Reading → Compare with Threshold → LED On / Off
 
 改接线前先断开 USB。接好后请教师确认，再重新连接 USB、上传程序。
 
-### 小挑战
+### Challenge（挑战）
 
 按课堂进度选择一个，不要求全部完成。
 
@@ -259,7 +259,7 @@ Input Reading → Compare with Threshold → LED On / Off
 
 挑战只改变阈值数字，不新增闪烁模式、蜂鸣器、屏幕、无线通信或 Raspberry Pi。
 
-### 总结
+### Summary（总结）
 
 请用自己的话完成三句话：
 
@@ -275,7 +275,7 @@ Input Reading → Threshold Rule → LED Behavior
 
 今天不是为了写复杂自动灯程序，而是看见智能灯的决定来自一个清楚的阈值规则。
 
-## 评估信号
+## Assessment Signals（评估信号）
 
 本节通过的信号：
 
@@ -285,7 +285,7 @@ Input Reading → Threshold Rule → LED Behavior
 - 学生能画出 `Input Reading → Threshold Rule → LED Behavior`。
 - 学生遇到异常时先检查输入读数、阈值、比较方向和 LED 输出链路。
 
-## 不讲什么
+## What Not To Teach（不教学内容）
 
 本节不讲：
 

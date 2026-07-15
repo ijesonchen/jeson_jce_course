@@ -1,18 +1,18 @@
-# J2-M3 Distance as Input
+# J2-M3 Distance as Input（距离作为输入）
 
-## Mission Identity
+## Mission Identity（任务身份）
 
 `J2-M3 Distance as Input` 属于 J2 Input。它回答的核心工程问题是：系统怎样读到距离变化。
 
 本 Mission 的最小角色是让学生先看见“近 / 中 / 远”可以被输入设备转换成程序可读的数值。角度、测量范围和物体表面只在异常读数排查中出现，不进入 L1 主线。距离传感器不是器材课目标；它只是让空间关系进入程序的输入设备。
 
-## Mission Role in Journey
+## Mission Role in Journey（任务在 Journey 中的作用）
 
 J2-M1 从离散按钮状态建立输入链路，J2-M2 把环境光变成读数。J2-M3 继续使用输入链路模型，并加入更明显的真实世界限制：距离、角度、物体表面和有效范围会影响读数是否合理。
 
 它为 J3 的规则、阈值和稳定策略做准备，但本 Mission 不提前进入避障、报警或自动控制项目。J2-M3 新增的唯一主要工程关系是“空间距离可以变成程序读到的输入数值，并且这个读数有适用范围”。
 
-## Experiment Definition
+## Experiment Definition（实验定义）
 
 - 最小成功标准：学生移动测试物体到近、中、远三个位置时，程序读到的距离输入数值出现可观察变化，并能用表格记录这种趋势。明显不合理读数放到 L3 再处理。
 - 默认课堂实现路径：教师使用 ESP32 DevKit、固定型号 HC-SR04 或课堂统一等价距离模块、固定接线和串口读数示例；学生移动纸板、书本或盒子等测试物体，记录不同位置的读数。
@@ -20,7 +20,7 @@ J2-M1 从离散按钮状态建立输入链路，J2-M2 把环境光变成读数�
 - 核心现象：物体靠近或远离会改变输入读数；过斜、太远、太近或表面不合适时的跳变或明显不合理读数，只作为 L3 的异常排查材料。
 - 最终系统关系：学生能用图或表表达 `Distance Change → Distance Sensor → Input Reading → Program Read`，并能说明距离读数不是“眼睛看到的距离”，而是传感器在固定条件下给程序的输入值。
 
-## HW Kit / Hardware Contract
+## HW Kit / Hardware Contract（硬件套件 / 硬件契约）
 
 本 Mission 引用 `docs/03-Hardware-Kit.md` 中的基础元件组和 ESP32 微控制器包，具体使用距离输入器件、Breadboard、跳线、ESP32 主控、USB 数据线和课堂电脑。
 
@@ -52,7 +52,7 @@ J2-M1 从离散按钮状态建立输入链路，J2-M2 把环境光变成读数�
 
 当前硬件已经足够暴露本 Mission 的工程关系：距离模块提供空间关系到输入读数的转换，ESP32 负责读取，串口或可选 LED 提供观察证据。Mission 明确不引入光线传感器、声音输入、蜂鸣器、舵机、小车底盘、屏幕、第二块 ESP32、Raspberry Pi、ESP32 无线能力或多传感器融合。
 
-## System Model
+## System Model（系统模型）
 
 主模型：
 
@@ -68,13 +68,13 @@ Near / Middle / Far → Distance Sensor → Reading → Program Read
 
 如果使用 LED，只作为确认程序读到输入的观察证据，不把本 Mission 变成避障或报警项目。
 
-## Learning Boundaries
+## Learning Boundaries（学习边界）
 
 本 Mission 只处理距离作为输入，不同时推进光线、声音、多传感器或复杂避障系统。
 
 可以说明“距离传感器把空间关系变成输入读数”，但不系统讲超声波物理原理、传感器内部协议、计时公式、机器人运动控制、滤波算法或完整 Arduino API。人的动作如果出现，只作为移动测试物体的方式，仍服务距离输入模型。
 
-## Observable Evidence
+## Observable Evidence（可观察证据）
 
 学生和教师应能观察到：
 
@@ -83,7 +83,7 @@ Near / Middle / Far → Distance Sensor → Reading → Program Read
 - 在 L3 中，物体太斜、太软、太远、太近或不在传感器正前方时，读数可能异常。
 - 接线、引脚或模块方向错误时，读数可能固定、缺失或明显不合理。
 
-## Expected Outcomes
+## Expected Outcomes（预期产出）
 
 完成本 Mission 后，学生应能：
 
@@ -93,7 +93,7 @@ Near / Middle / Far → Distance Sensor → Reading → Program Read
 4. 用图或表表达 `Distance Change → Distance Sensor → Input Reading`。
 5. 当读数明显不对时，考虑距离范围、角度、物体表面、传感器、连接、引脚和程序读取。
 
-## Assessment Signals
+## Assessment Signals（评估信号）
 
 | 能力 | 可观察表现 | 证据 |
 | --- | --- | --- |
@@ -103,7 +103,7 @@ Near / Middle / Far → Distance Sensor → Reading → Program Read
 | Debug | 能把异常读数定位到距离、角度、传感器、连接、引脚或程序读取 | 距离输入故障定位图 |
 | Transfer | 能把“真实量变成输入读数”迁移到光线、温度等输入 | 类比说明 |
 
-## Lesson Decomposition
+## Lesson Decomposition（课时拆解）
 
 | Lesson | 唯一核心变量 | 主要模型产物 | 不跨越的边界 |
 | --- | --- | --- | --- |
@@ -113,25 +113,25 @@ Near / Middle / Far → Distance Sensor → Reading → Program Read
 
 三节 Lesson 正文位于 `../lessons/`，并沿用本 Mission 的固定距离输入边界。拆解顺序从“读到距离”到“记录趋势”再到“定位不合理读数”，避免把本 Mission 推成机器人避障项目。
 
-## Learning Flow Skeleton
+## Learning Flow Skeleton（学习流程骨架）
 
-### Question
+### Question（问题）
 
 程序怎样知道物体离传感器近还是远。
 
-### Predict
+### Predict（预测）
 
 L1 中学生只预测物体在近 / 中 / 远三个固定位置时读数会怎样变化。偏斜、太远、太近或换成不同表面造成的异常预测放到 L3。
 
-### Observe
+### Observe（观察）
 
 L1 / L2 中学生观察真实物体的近 / 中 / 远位置、串口或教师显示的距离读数、可选 LED 反馈，以及读数趋势是否与预测一致。明显异常读数留到 L3 观察和解释。
 
-### Experiment
+### Experiment（实验）
 
 每次只改变一个变量：L1 / L2 只改变物体到传感器的近 / 中 / 远距离；L3 才改变角度、表面、太远 / 太近范围，或在教师指导下检查接线和引脚。不要同时加入运动机构、声音提醒、复杂阈值和多传感器。
 
-### Model
+### Model（建模）
 
 学生产出真实量到读数关系图：
 
@@ -147,15 +147,15 @@ L1 / L2 中学生观察真实物体的近 / 中 / 远位置、串口或教师显
 | 中 |  |  |  |
 | 远 |  |  |  |
 
-### Challenge
+### Challenge（挑战）
 
 挑战只迁移距离输入模型，例如找到一个读数比较稳定的近 / 中 / 远位置；异常角度或异常物体只放在 L3 的调试挑战中解释原因。不要加入避障小车、报警器、舵机、屏幕或通信。
 
-### Summary
+### Summary（总结）
 
 学生用自己的话说明：距离传感器是输入设备；物体近远变化会改变程序读到的输入读数；距离读数可能受角度、范围和物体表面影响；如果读数不合理，应沿输入链路逐段检查。
 
-## Extensions and Non-goals
+## Extensions and Non-goals（扩展与非目标）
 
 可延伸但不进入本 Mission 主线的方向：
 

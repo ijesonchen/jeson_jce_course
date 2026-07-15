@@ -1,6 +1,6 @@
-# J1-M4-L1 Print Status to Serial Monitor
+# J1-M4-L1 Print Status to Serial Monitor（把状态打印到串口监视器）
 
-## Lesson Brief
+## Lesson Brief（课时简报）
 
 | 项目 | 内容 |
 | --- | --- |
@@ -11,9 +11,9 @@
 | 硬件基线 | 见 `../docs/03-Hardware-Kit.md` |
 | ESP32 Arduino IDE 入门 | 见 `../docs/04-ESP32-Arduino-IDE-Quickstart.md` |
 
-## 实验配置与预配置
+## Experiment Setup and Preconfiguration（实验配置与预配置）
 
-### 教学目标
+### Teaching Goals（教学目标）
 
 完成本节后，学生应能：
 
@@ -23,7 +23,7 @@
 4. 画出 `Program Rule → Serial Print → Screen Text → Human Understanding`。
 5. 当没有看到文字时，先检查程序、上传、USB、IDE 里选中的 ESP32 连接端口和窗口设置，而不是立刻更换硬件。
 
-### 课前准备与备用
+### Pre-class Prep and Fallback（课前准备与备用方案）
 
 - 确认 Arduino IDE、开发板驱动、IDE 里选中的 ESP32 连接端口和 Serial Monitor 可用。
 - 准备一套可稳定打印 `READY` 的 ESP32 示例工程。
@@ -33,7 +33,7 @@
 - 本节不需要外接 LED、LCD、OLED、传感器、第二块 ESP32、Raspberry Pi、网页或无线通信。
 - 如果学生第一次使用 ESP32 IDE，教师应提前完成环境配置，避免把 IDE 安装和本节输出模型混在一起。
 
-### 实验配置
+### Experiment Setup（实验配置）
 
 本节使用固定配置，避免把学习负担放在窗口和 IDE 里选中的 ESP32 连接端口上。
 
@@ -49,7 +49,7 @@
 
 本节把 Serial Monitor（串口监视器，也就是本课的文字窗口）当作“显示输出窗口”，不是把串口作为通信协议来讲。`9600` 是程序和文字窗口要一致的速度编号。核心关系是：程序中的状态文字怎样变成屏幕上可读的一行文字。
 
-### 器材与备用
+### Parts and Fallback（器材与备用方案）
 
 | 器材 / 工具 | 数量 | 用途 |
 | --- | --- | --- |
@@ -58,7 +58,7 @@
 | USB 数据线 | 每组 1 根，每 5 组备用 1–2 个 | 上传程序、供电和显示文字 |
 | Arduino IDE Serial Monitor | 每台电脑 1 个 | 观察文字输出 |
 
-### 安全与课堂管理
+### Safety and Classroom Management（安全与课堂管理）
 
 - 只使用 USB 给 ESP32 供电，不使用独立电源、电池盒或电源模块。
 - 学生不插拔开发板上的芯片或跳线，不新增外接电路。
@@ -66,7 +66,7 @@
 - Serial Monitor 统一设置为 `9600`；本节不让学生尝试其他速率。
 - 不把“没显示文字”直接归因于 ESP32 坏了，要先按显示输出链路检查。
 
-### 课堂结构
+### Classroom Structure（课堂结构）
 
 | 阶段 | 时间 | 目的 |
 | --- | --- | --- |
@@ -77,15 +77,15 @@
 | 建模与调试 | 20 分钟 | 画信息呈现路径，处理没有文字的情况 |
 | 总结 | 10 分钟 | 用自己的话说明显示作为输出 |
 
-## 课堂实验流程
+## Classroom Lab Flow（课堂实验流程）
 
-### 本节问题
+### This Lesson's Question（本节问题）
 
 今天要回答的问题是：`程序怎样把一条状态信息显示给人看？`
 
 前面的 Mission 里，程序可以让灯亮、蜂鸣器响、舵机动。今天不新增外接屏幕、传感器或网页，只看一种新的输出：程序把一条文字显示在 Serial Monitor 里。
 
-### 固定显示路径
+### Fixed Display Path（固定显示路径）
 
 本节的显示输出路径是：
 
@@ -99,7 +99,7 @@ flowchart LR
 
 中文读法是：程序规则 → Serial 打印 → Serial Monitor 9600 → 屏幕文字 → 人理解系统状态。
 
-### 微知识：Serial Monitor
+### Micro Knowledge（微知识：Serial Monitor）
 
 它在本节课中的作用：把 ESP32 程序打印出的文字显示给人看。
 
@@ -107,7 +107,7 @@ Serial Monitor（串口监视器，也就是本课的文字窗口）可以看作
 
 本节不展开：波特率原理、缓冲区、完整 Serial API、串口通信协议。
 
-### 任务一：打开最小显示程序
+### Task 1（任务一：打开最小显示程序）
 
 先使用这段程序：
 
@@ -137,7 +137,7 @@ READY
 
 如果没有反复出现，或窗口没有显示新文字，请先不要乱改代码，后面会按显示路径检查。
 
-### 任务二：预测窗口文字
+### Task 2（任务二：预测窗口文字）
 
 先填预测，再上传观察。
 
@@ -149,7 +149,7 @@ READY
 
 每次只改 `Serial.println("...");` 两个引号中间的文字。保留双引号、右括号和分号，不要改 `Serial.begin(9600);`，不要改 IDE 里选中的 ESP32 连接端口，不要新增外接硬件。若 IDE 出现红色报错，先检查刚改过的那一行是不是少了引号、右括号或分号。
 
-### 任务三：观察显示节奏
+### Task 3（任务三：观察显示节奏）
 
 这一步只观察，不作为本节主要变量。程序中的：
 
@@ -165,7 +165,7 @@ delay(1000);
 
 本节不要求你比较很多等待时间，只要知道文字出现太快会影响观察。
 
-### 建模
+### Model（建模）
 
 请完成今天的信息呈现路径：
 
@@ -184,7 +184,7 @@ Program Rule → Serial Print → Screen Text → Human Understanding
 
 想一想：`READY` 比 `R` 更容易让人理解什么？为什么？
 
-### 调试
+### Debug（调试）
 
 如果没有看到文字，按下面顺序检查：
 
@@ -203,7 +203,7 @@ Program Rule → Serial Print → Screen Text → Human Understanding
 
 每次只改一处，再观察文字是否出现。
 
-### 小挑战
+### Challenge（挑战）
 
 按课堂进度选择一个，不要求全部完成。
 
@@ -213,7 +213,7 @@ Program Rule → Serial Print → Screen Text → Human Understanding
 
 挑战只改变文字，不新增 LCD、OLED、网页、传感器、按钮、无线通信或其他硬件。
 
-### 总结
+### Summary（总结）
 
 请用自己的话完成三句话：
 
@@ -227,7 +227,7 @@ Program Rule → Serial Print → Screen Text → Human Understanding
 Program Rule → Serial Print → Screen Text → Human Understanding
 ```
 
-## 评估信号
+## Assessment Signals（评估信号）
 
 本节通过的信号：
 
@@ -237,7 +237,7 @@ Program Rule → Serial Print → Screen Text → Human Understanding
 - 学生能画出信息呈现路径。
 - 学生看不到文字时能提出至少两个分段检查点，并记得检查 `9600`。
 
-## 不讲什么
+## What Not To Teach（不教学内容）
 
 本节不讲：
 

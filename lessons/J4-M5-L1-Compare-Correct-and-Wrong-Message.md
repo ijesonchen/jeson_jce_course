@@ -1,6 +1,6 @@
-# J4-M5-L1 Compare Correct and Wrong Message
+# J4-M5-L1 Compare Correct and Wrong Message（对比正确和错误消息）
 
-## Lesson Brief
+## Lesson Brief（课时简报）
 
 | 项目 | 内容 |
 | --- | --- |
@@ -13,7 +13,7 @@
 
 本节默认只使用 ESP32 + Serial Monitor 的消息样例。学生观察正确消息和错误消息造成的不同解释，不配置无线、不处理网络、不学习校验和。
 
-## 实验配置与预配置
+## Experiment Setup and Preconfiguration（实验配置与预配置）
 
 | 项目 | 固定选择 |
 | --- | --- |
@@ -24,9 +24,9 @@
 
 课堂 PC 只用于上传和 Serial Monitor。LED 可作为教师演示输出，但本节默认靠日志证据完成。
 
-## 课堂实验流程
+## Classroom Lab Flow（课堂实验流程）
 
-### 本节问题
+### This Lesson's Question（本节问题）
 
 今天要回答的问题是：`消息发出去了，为什么接收方还是不照做？`
 
@@ -34,7 +34,7 @@
 Sent Message -> Expected Format -> Receiver Interpretation -> Output
 ```
 
-### 任务一：先预测接收方反应
+### Task 1（任务一：先预测接收方反应）
 
 上传前先填预测表，不看运行结果。
 
@@ -44,7 +44,7 @@ Sent Message -> Expected Format -> Receiver Interpretation -> Output
 | `LEDON` |  |  |
 | `LED:OF` |  |  |
 
-### 任务二：观察实际日志
+### Task 2（任务二：观察实际日志）
 
 上传教师提供的基准程序：
 
@@ -83,7 +83,7 @@ void loop() {
 }
 ```
 
-### 任务三：填写对照表
+### Task 3（任务三：填写对照表）
 
 | 发送消息 | 接收方期待 | 解释结果 | 输出结果 | 我看到的差别 |
 | --- | --- | --- | --- | --- |
@@ -91,14 +91,14 @@ void loop() {
 | `LEDON` | `LED:ON` 或 `LED:OFF` |  |  |  |
 | `LED:OF` | `LED:ON` 或 `LED:OFF` |  |  |  |
 
-### 任务四：说清格式约定
+### Task 4（任务四：说清格式约定）
 
 ```text
 接收方不是猜意思。它按约定寻找 ________。
 如果发送消息少了冒号或拼错，接收方会 ________。
 ```
 
-## 调试提示
+## Debug Hints（调试提示）
 
 | 现象 | 先检查哪一段 |
 | --- | --- |
@@ -106,12 +106,12 @@ void loop() {
 | 有 `SENT` 但没有 `INTERPRET` | 教师样例程序需要确认 |
 | `INTERPRET:NO_MATCH` | 消息内容或格式和期待不一致 |
 
-## 评估信号
+## Assessment Signals（评估信号）
 
 - 学生能区分“消息发出”和“消息被理解”。
 - 学生能指出冒号、拼写或完整格式对解释结果有影响。
 - 学生能解释为什么错误消息不等于设备坏了。
 
-## 不讲什么
+## What Not To Teach（不教学内容）
 
 本节不讲无线连接、校验和、重传、超时、加密认证、复杂日志、云服务、Raspberry Pi 或生产可靠性。

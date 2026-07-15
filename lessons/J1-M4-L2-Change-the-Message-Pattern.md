@@ -1,6 +1,6 @@
-# J1-M4-L2 Change the Message Pattern
+# J1-M4-L2 Change the Message Pattern（改变消息模式）
 
-## Lesson Brief
+## Lesson Brief（课时简报）
 
 | 项目 | 内容 |
 | --- | --- |
@@ -11,9 +11,9 @@
 | 硬件基线 | 见 `../docs/03-Hardware-Kit.md` |
 | ESP32 Arduino IDE 入门 | 见 `../docs/04-ESP32-Arduino-IDE-Quickstart.md` |
 
-## 实验配置与预配置
+## Experiment Setup and Preconfiguration（实验配置与预配置）
 
-### 教学目标
+### Teaching Goals（教学目标）
 
 完成本节后，学生应能：
 
@@ -23,7 +23,7 @@
 4. 用表格表达 `System State → Serial Text → Human Understanding`。
 5. 说明为什么文字太短、太多或刷新太快都可能让人难以理解。
 
-### 课前准备与备用
+### Pre-class Prep and Fallback（课前准备与备用方案）
 
 - 复用 `J1-M4-L1` 的 ESP32 + Serial Monitor 固定配置。
 - 确认课堂统一使用 `9600`，程序和 Serial Monitor 设置都不改变。
@@ -32,7 +32,7 @@
 - 确认 USB 数据线可上传程序，IDE 里选中的 ESP32 连接端口和 Serial Monitor 可正常打开。
 - 本节不新增外接屏幕、传感器、按钮、LED、蜂鸣器、舵机、网页或通信设备。
 
-### 实验配置
+### Experiment Setup（实验配置）
 
 | 项目 | 固定选择 |
 | --- | --- |
@@ -47,7 +47,7 @@
 
 本节硬件和窗口保持不变。`9600` 仍是程序和文字窗口要一致的速度编号。新的学习重点是：同一个显示窗口里，文字内容和排列方式会影响人对系统状态的理解。
 
-### 器材与备用
+### Parts and Fallback（器材与备用方案）
 
 | 器材 / 工具 | 数量 | 用途 |
 | --- | --- | --- |
@@ -56,7 +56,7 @@
 | USB 数据线 | 每组 1 根，每 5 组备用 1–2 个 | 上传程序、供电和显示文字 |
 | Serial Monitor | 每台电脑 1 个 | 观察消息模式 |
 
-### 安全与课堂管理
+### Safety and Classroom Management（安全与课堂管理）
 
 - `9600` 是本 Mission 的固定设置，学生不修改。
 - 学生只改原来 `void loop()` 中三条 `Serial.println("...");` 的引号内容，或按教师允许修改显示顺序。
@@ -65,7 +65,7 @@
 - 不加入按钮或传感器来“触发状态”；本节的状态顺序来自固定程序。
 - 如果窗口文字滚动太快，优先恢复教师给出的等待时间，不讲缓冲区或底层通信。
 
-### 课堂结构
+### Classroom Structure（课堂结构）
 
 | 阶段 | 时间 | 目的 |
 | --- | --- | --- |
@@ -76,15 +76,15 @@
 | 调试与取舍 | 10 分钟 | 处理文字不清楚、太快或顺序混乱 |
 | 总结 | 10 分钟 | 说出“消息模式帮助人理解状态” |
 
-## 课堂实验流程
+## Classroom Lab Flow（课堂实验流程）
 
-### 本节问题
+### This Lesson's Question（本节问题）
 
 今天要回答的问题是：`不同状态文字怎样帮助人理解系统正在做什么？`
 
 这节课不换硬件，不加入按钮、传感器或外接屏幕。我们只改变 Serial Monitor（串口监视器，也就是本课的文字窗口）里显示的文字，看不同消息会怎样影响人的理解。
 
-### 显示路径：沿用 L1
+### Display Path（显示路径：沿用 L1）
 
 本节沿用同一条显示输出路径：
 
@@ -98,7 +98,7 @@ Program Rule → Serial Print → Serial Monitor 9600 → Screen Text → Human 
 System State → Serial Text → Human Understanding
 ```
 
-### 微知识：消息模式
+### Micro Knowledge（微知识：消息模式）
 
 它在本节课中的作用：帮助你把一串显示文字和系统状态对应起来。
 
@@ -106,7 +106,7 @@ System State → Serial Text → Human Understanding
 
 本节不展开：完整 UI 设计、日志系统、错误码规范、通信消息格式。
 
-### 任务一：观察基准消息模式
+### Task 1（任务一：观察基准消息模式）
 
 先使用基准程序：
 
@@ -131,7 +131,7 @@ void loop() {
 | --- | --- |
 | `READY → RUNNING → DONE` |  |
 
-### 任务二：预测人的理解
+### Task 2（任务二：预测人的理解）
 
 先不要改程序。读下面几组消息，预测别人看到后会怎样理解。
 
@@ -143,7 +143,7 @@ void loop() {
 
 讨论时不要只说“我喜欢哪个”，要说清楚：哪条文字让人更容易知道系统状态。
 
-### 任务三：改写一组消息
+### Task 3（任务三：改写一组消息）
 
 每次只改变原来 `void loop()` 中三条 `Serial.println("...");` 的引号内容，不改 `setup()`，不改 `Serial.begin(9600);`，不改 IDE 里选中的 ESP32 连接端口，不新增第二个 `void loop()`，不新增硬件。
 
@@ -172,7 +172,7 @@ delay(2000);
 | 正在运行 |  |  |
 | 完成 |  |  |
 
-### 任务四：观察不清楚的反例
+### Task 4（任务四：观察不清楚的反例）
 
 教师允许时，观察第一个反例：
 
@@ -212,7 +212,7 @@ void loop() {
 
 两个反例都不要长时间运行。观察后回到基准程序。本节只用反例说明“显示给人看”也需要考虑清楚程度，不讨论底层速度或缓冲区。
 
-### 建模
+### Model（建模）
 
 请完成状态到消息表：
 
@@ -229,7 +229,7 @@ void loop() {
 同一个 Serial Monitor，可以因为程序打印的________不同，让人理解到不同系统状态。
 ```
 
-### 调试
+### Debug（调试）
 
 如果消息模式不符合预期，先检查程序内容，再检查窗口设置。
 
@@ -245,7 +245,7 @@ void loop() {
 
 如果你不确定哪一行影响了显示，每次只改一条 `Serial.println(...)`，再观察。
 
-### 小挑战
+### Challenge（挑战）
 
 按课堂进度选择一个，不要求全部完成。
 
@@ -255,7 +255,7 @@ void loop() {
 
 挑战只改变显示文字和教师允许的显示顺序，不新增 LCD、OLED、网页、传感器、按钮、无线通信或其他硬件。
 
-### 总结
+### Summary（总结）
 
 请完成三句话：
 
@@ -269,7 +269,7 @@ void loop() {
 System State → Serial Text → Human Understanding
 ```
 
-## 评估信号
+## Assessment Signals（评估信号）
 
 本节通过的信号：
 
@@ -279,7 +279,7 @@ System State → Serial Text → Human Understanding
 - 学生能说明为什么 `READY`、`RUNNING`、`DONE` 比 `A`、`B`、`C` 更容易理解。
 - 学生能指出消息不符合预期时应先检查文字内容、显示顺序、上传和 `9600` 设置。
 
-## 不讲什么
+## What Not To Teach（不教学内容）
 
 本节不讲：
 

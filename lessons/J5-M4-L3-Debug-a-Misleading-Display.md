@@ -1,6 +1,6 @@
-# J5-M4-L3 Debug a Misleading Display
+# J5-M4-L3 Debug a Misleading Display（调试误导人的显示）
 
-## Lesson Brief
+## Lesson Brief（课时简报）
 
 | 项目 | 内容 |
 | --- | --- |
@@ -13,13 +13,13 @@
 
 本节只处理 Serial Monitor 文本仪表盘的误导问题，不进入网页刷新、网络诊断、数据库或生产监控。
 
-## 实验配置与预配置
+## Experiment Setup and Preconfiguration（实验配置与预配置）
 
 - 复用 L1 / L2 的按钮、可选 LED 和 Serial Monitor。
 - 教师准备一个正常基准和两张单故障卡。
 - 学生每次只处理一张故障卡。
 
-### 默认故障卡
+### Default Fault Cards（默认故障卡）
 
 | 卡片 | 教师预设问题 | 可见证据 | 修复边界 |
 | --- | --- | --- | --- |
@@ -27,9 +27,9 @@
 | B | `decision` 标签和输入含义反了 | `input` 正常，但 `decision` 不符合规则 | 只修显示标签或判断表达 |
 | C | 纸面案例：LED 输出和显示不一致 | `OUTPUT led=ON` 但实际 LED 灭 | 定位到输出或显示对照段 |
 
-## 课堂实验流程
+## Classroom Lab Flow（课堂实验流程）
 
-### 本节问题
+### This Lesson's Question（本节问题）
 
 今天要回答的问题是：`仪表盘看起来有信息，为什么还可能误导人？`
 
@@ -39,7 +39,7 @@
 Input Reading -> Decision Rule -> Output State -> Dashboard Update
 ```
 
-### 任务一：先确认正常基准
+### Task 1（任务一：先确认正常基准）
 
 | 证据 | 正常表现 |
 | --- | --- |
@@ -48,7 +48,7 @@ Input Reading -> Decision Rule -> Output State -> Dashboard Update
 | `decision` | 符合输入规则 |
 | `OUTPUT` | 和实际 LED / 输出一致 |
 
-### 任务二：定位误导显示
+### Task 2（任务二：定位误导显示）
 
 拿到故障卡后，先填表再修改。
 
@@ -62,7 +62,7 @@ Input Reading -> Decision Rule -> Output State -> Dashboard Update
 | 我只修改了哪一处 |  |
 | 修复后证据 |  |
 
-### 任务三：画故障定位图
+### Task 3（任务三：画故障定位图）
 
 ```text
 显示不可信
@@ -78,20 +78,20 @@ output 字段是否和实际输出一致？
 复盘：我有没有把旧显示当成当前状态？
 ```
 
-### 调试规则
+### Debug Rules（调试规则）
 
 1. 先看 `count` 是否新鲜。
 2. 再看输入、判断、输出是否一一对应。
 3. 每次只改一处。
 4. 修复后回到正常基准。
 
-## 评估信号
+## Assessment Signals（评估信号）
 
 - 学生能说明最后一行显示可能是旧消息。
 - 学生能根据 `count` 判断显示是否继续更新。
 - 学生能把误导问题定位到输入、判断、输出或显示更新，并把人的误读作为复盘说明。
 - 学生不会用网页刷新、云平台或数据库解释本节问题。
 
-## 不讲什么
+## What Not To Teach（不教学内容）
 
 本节不讲网页刷新、本地 AP、Wi-Fi 配网、Linux 服务、数据库、云监控、账号系统、生产告警或复杂日志系统。

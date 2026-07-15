@@ -1,37 +1,54 @@
-# Authoring Guide
+# Authoring Guide（写作指南）
 
-## 目的
+## Purpose（用途）
 
 本文件回答一个问题：如何把已经冻结的 Architecture Baseline 写成可教、可 review、可迭代的 Journey、Mission 和 Lesson。它不新增课程理念，只约束后续写作和扩展方式。
 
-## 基础语言
+## Base Language（基础语言）
 
-整个项目以中文为基础语言。面向课程作者、教师、家长和学生的说明都应优先使用自然中文表达。
+整个项目以中文为基础语言。面向课程作者、教师、家长和学生的正文说明都应优先使用自然中文表达；标题层使用英文在前、中文在后的双语格式，便于学生优先注意英文表达，同时保留中文解释。
 
 英文只在两类场景中使用：
 
 - 工程领域中难以避免的标准术语
 - 需要和代码、硬件文档或国际资料保持一致的词条
 
-## 术语规则
+## Term Rules（术语规则）
 
-关键术语第一次出现时，采用中文为主、英文括注的形式：
+关键术语第一次出现时，应给出中英对应关系：
 
-- 真实世界（Real World）
-- 信息（Information）
-- 输入（Input）
-- 转换（Transform）
-- 输出（Output）
-- 反馈（Feedback）
-- 模型（Model）
-- 抽象（Abstraction）
-- 课程旅程（Journey）
-- 任务单元（Mission）
-- 课程小节（Lesson）
+- Real World（真实世界）
+- Information（信息）
+- Input（输入）
+- Transform（转换）
+- Output（输出）
+- Feedback（反馈）
+- Model（模型）
+- Abstraction（抽象）
+- Journey（学习旅程）
+- Mission（任务单元）
+- Lesson（课时）
 
-后续可以根据上下文使用中文或英文，但不能无规则混用。面向学生的材料优先使用中文；顶层模型图统一使用 `Real World → Information → Input → Transform → Output → Feedback → Real World`。如果正文需要说“环境”，应明确它是 Real World 中的具体环境条件，不替代 `Real World`。
+后续可以根据上下文使用中文或英文，但不能无规则混用。面向学生的材料优先使用中文；常用工程词条可以保留英文 token。顶层模型图统一使用 `Real World → Information → Input → Transform → Output → Feedback → Real World`。如果正文需要说“环境”，应明确它是 Real World 中的具体环境条件，不替代 `Real World`。
 
-## 学习者画像
+## Heading Language（标题语言）
+
+所有 Markdown heading / title 默认采用英文在前、中文在后的中英双语格式：
+
+```text
+English Title（中文解释）
+编号 English Title（中文解释）
+```
+
+Journey、Mission、Lesson 的主标题应先使用英文说明学习对象或任务目标，再在括号中保留中文解释。重复出现的结构标题必须保持中英文映射一致，例如所有 Lesson 文件都使用 `Lesson Brief（课时简报）`，所有 Mission 文件都使用 `Mission Identity（任务身份）`。
+
+常用技术词条和课堂交流中更常用的英文缩写可以保留英文，例如 `LED`、`L1`、`PC`、`IDE`、`Arduino IDE`、`Serial Monitor`。第一次出现时给出中文解释即可，后续不要反复展开成中文全称；在标题中可以写成 `ESP32 Microcontroller Pack（ESP32 微控制器包）` 这类英文标题加中文解释的形式。
+
+不要写中英词块交错且缺少解释的标题，例如 `Task 1: 观察基准消息`。学生课堂操作提示也应使用英文标签在前、中文解释在后，例如 `Task 1（任务一：观察基准消息）`。
+
+历史 review 证据的正文含义应保持不变；如果整理 Markdown heading，也应遵循本规则补齐双语标题。新增公开课程文档不应继续新增无解释的陌生英文标题。
+
+## Learner Profile（学习者画像）
 
 默认学习者为 12-18 岁中学生，具备以下特点：
 
@@ -44,7 +61,7 @@
 
 12-14 岁或硬件经验较少的学生，需要更多教师预配置、半成品、具体现象和短任务；15-18 岁或编程经验较强的学生，可以增加证据记录、模型解释、调试推理、设计取舍和扩展挑战。不要把年龄当成唯一分层标准，优先根据学生已有经验和课堂证据调整脚手架。
 
-## 默认时长
+## Default Duration（默认时长）
 
 标准 Lesson 默认按 90 分钟设计。
 
@@ -54,9 +71,9 @@
 | 90 分钟 | 标准 Lesson、完整小闭环 | 需要控制变量，避免内容过满 |
 | 120 分钟 | 系统集成、调试、Final Project | 容易疲劳，需要中途节奏切换 |
 
-## 课程粒度
+## Course Granularity（课程粒度）
 
-### Volume → Journey → Mission → Lesson
+### Volume → Journey → Mission → Lesson（卷 → 学习旅程 → 任务单元 → 课时）
 
 - Volume：长期路线中的一卷
 - Journey：围绕核心工程问题展开的一段学习旅程
@@ -65,7 +82,7 @@
 
 如果需要记录 Topic，优先作为 Mission 内部标签，而不是新增正式文档层级。
 
-## Mission 结构
+## Mission Structure（任务单元结构）
 
 Mission 是 Journey 和 Lesson 之间的实验规格层。它应围绕一个清晰的工程问题定义完整实验、硬件契约、学习边界和 Lesson 拆解，不应只是器材清单、知识点目录或解释性 brief。
 
@@ -90,15 +107,15 @@ Extensions and Non-goals
 
 Mission 中可以包含多个 Topic，但这些 Topic 必须服务于同一个核心问题。
 
-### Mission Identity
+### Mission Identity（任务身份）
 
 Mission Identity 说明本 Mission 属于哪个 Journey，回答哪个核心工程问题，以及它在课程中的最小角色。它应避免重新讲一遍 Journey 的整体理念。
 
-### Mission Role in Journey
+### Mission Role in Journey（任务在 Journey 中的作用）
 
 Mission Role in Journey 说明本 Mission 承接前一个 Mission 的什么关系，又为后续 Mission 或 Lesson 铺什么路。它可以说明本 Mission 相比相邻 Mission 新增的唯一主要工程关系。
 
-### Experiment Definition
+### Experiment Definition（实验定义）
 
 Experiment Definition 定义完整实验，而不是展开课堂步骤。它至少说明：
 
@@ -108,7 +125,7 @@ Experiment Definition 定义完整实验，而不是展开课堂步骤。它至�
 - 核心现象：学生能直接看到、听到、读到或记录到什么。
 - 最终系统关系：学生应能用图、表或语言表达什么关系。
 
-### HW Kit / Hardware Contract
+### HW Kit / Hardware Contract（硬件套件 / 硬件契约）
 
 HW Kit / Hardware Contract 把 `docs/03-Hardware-Kit.md` 中的采购分组转成本 Mission 的硬件契约。它至少说明：
 
@@ -122,13 +139,13 @@ HW Kit / Hardware Contract 把 `docs/03-Hardware-Kit.md` 中的采购分组转�
 
 Mission 不写完整接线步骤、引脚表和学生逐步操作。那些内容留给 Lesson。
 
-### Lesson Decomposition
+### Lesson Decomposition（课时拆解）
 
 Lesson Decomposition 定义后续 2–4 节 Lesson 的拆分边界。每个 Lesson 至少说明唯一核心变量、主要模型产物和不应跨越的边界。
 
 如果无法把 Mission 拆成清楚的 Lesson，通常说明 Mission 的实验定义仍然不够稳定，或一次引入了太多新变量。
 
-### Learning Flow Skeleton
+### Learning Flow Skeleton（学习流程骨架）
 
 Learning Flow Skeleton 承接原有学习流程：
 
@@ -138,7 +155,7 @@ Question → Predict → Observe → Experiment → Model → Challenge → Summ
 
 它用于帮助后续 Lesson 保持学习节奏，但不替代 Mission 的实验定义、硬件契约和 Lesson 拆解。
 
-## Lesson 结构
+## Lesson Structure（课时结构）
 
 单节 Lesson 默认包含以下环节：
 
@@ -152,13 +169,13 @@ Question → Predict → Observe → Experiment → Model → Challenge → Summ
 | 小挑战 | 让模型迁移到相邻情境 |
 | 总结 | 用自己的话说清本节模型 |
 
-## 核心写作原则
+## Core Writing Principles（核心写作原则）
 
-### 每节课只引入一个主要新变量
+### One Main New Variable Per Lesson（每节课一个主要新变量）
 
 新元件、新规则、新通信方式、新调试模式不应同时大量出现。否则学生很难判断自己到底学会了什么。
 
-### 模型优先于知识点
+### Model Before Knowledge Points（先建模，再讲知识点）
 
 每个 Lesson 都应留下模型产物，例如：
 
@@ -170,15 +187,15 @@ Question → Predict → Observe → Experiment → Model → Challenge → Summ
 
 没有模型产物的课程，很容易退化成照步骤搭作品。
 
-### 工具只是载体
+### Tools Are Carriers（工具是载体）
 
 如果一节课的核心问题只能表述为“学习某个 API”或“使用某个模块”，说明它偏离了课程方向。
 
-### Never Explain Everything
+### Never Explain Everything（不一次解释完）
 
 第一次遇到某个概念时，只解释到足以支持当前模型。不要过早展开完整电学理论、网络协议、Linux 原理或 AI 理论。
 
-### Micro Knowledge
+### Micro Knowledge（微知识）
 
 微知识（Micro Knowledge）是 Lesson 中短小的背景知识说明，用来帮助学生理解当前系统，而不是补完整学科知识。
 
@@ -213,7 +230,7 @@ Question → Predict → Observe → Experiment → Model → Challenge → Summ
 
 微知识应使用学生能理解的表达。例如，电阻可以先解释成保护 LED 的“保护栏”，内存可以解释成程序运行时的“临时笔记本”，网络消息可以解释成设备之间约定格式的小纸条。
 
-#### 图示写作规则
+#### Diagram Writing Rules（图示写作规则）
 
 接线图说明“真实器材怎么连”，电路图说明“连接关系如何工作”，系统图说明“信息和控制如何流动”。不要在同一张图里同时承担所有功能。
 
@@ -246,7 +263,7 @@ ESP32 GPIO → Resistor → LED → GND
 微知识推荐格式：
 
 ```text
-### 微知识：[概念名]
+### 微知识：[概念名]（Micro Knowledge）
 
 它在本节课中的作用：[一句话说明]
 
@@ -255,7 +272,7 @@ ESP32 GPIO → Resistor → LED → GND
 本节不展开：[列出 1–3 个暂不讲的相关知识]
 ```
 
-## 评估证据
+## Assessment Evidence（评估证据）
 
 评估不以背知识点为主，而以模型是否建立为主。
 
@@ -269,7 +286,7 @@ ESP32 GPIO → Resistor → LED → GND
 | Transfer | 能把模型迁移到新场景 | 改造任务、挑战题 |
 | Reflect | 能说明设计取舍 | 简短文字说明 |
 
-## 硬件与环境约束
+## Hardware and Environment Constraints（硬件与环境约束）
 
 - 基本元件、微控制器和通用计算设备都是载体，不是主角
 - Foundation 默认微控制器实现为 ESP32；Arduino 和 Raspberry Pi Pico 可作为备用、迁移或教师已有库存路径
@@ -281,7 +298,7 @@ ESP32 GPIO → Resistor → LED → GND
 - 外部图片和接线图进入课程前必须检查是否与当前粒度匹配
 - 硬件实验应优先引用 `docs/03-Hardware-Kit.md` 的推荐器材和固定配置
 
-### 硬件递进写作要求
+### Hardware Progression Writing Requirements（硬件递进写作要求）
 
 Journey、Mission 和 Lesson 作者必须先写清当前硬件选择，而不是边写边增加器材。
 
@@ -319,7 +336,7 @@ Journey、Mission 和 Lesson 作者必须先写清当前硬件选择，而不是
 
 新硬件层级、新编程环境和新主要概念不宜在同一节课中首次出现。例如，第一次使用 ESP32 开发环境、第一次搭建面包板电路、第一次写程序控制输出，若全部叠在同一节课中，通常会超过入门学习者的负担。J1 首个 90 分钟 Lesson 不应同时承担首次开发环境配置、首次 ESP32 上传、首次面包板独立接线、首次代码控制输出和首次硬件故障排查；无法避免时，Lesson 应拆分，或由教师预先配置环境、预烧录程序、预检查基础连接。
 
-### 最低可用复杂度
+### Minimum Viable Complexity（最小可行复杂度）
 
 硬件选择遵循最低可用复杂度。只要 Breadboard、LED、电阻、开关等基本元器件足以暴露连接、路径、方向或输出关系，就不要提前引入更复杂器件。
 
@@ -329,7 +346,7 @@ MicroPython 的进入条件不是“代码更短”或“互动更快”，而�
 
 不要因为一个 Journey 往后推进，就自动升级硬件。Journey 的递进是工程模型递进，硬件的递进只在新的工程关系需要它时发生。
 
-### 硬件过载信号
+### Hardware Overload Signals（硬件过载信号）
 
 出现以下情况时，Author 应主动降级硬件或拆分 Lesson：
 
@@ -339,11 +356,11 @@ MicroPython 的进入条件不是“代码更短”或“互动更快”，而�
 - 故障表现太多，学生无法判断问题在哪一段
 - 复杂硬件只是让作品更炫，而没有引入新的工程关系
 
-### 学生正文术语
+### Student-facing Terms（面向学生的术语）
 
 面向学生正文时，Input、Transform、Output、Communication、System 等英文术语只在第一次括注出现。课堂主表达优先使用“系统读到了什么”“程序怎样决定”“输出改变了什么”“消息发给了谁”这类中文问题。
 
-### 硬件实验可复现性
+### Hardware Experiment Reproducibility（硬件实验可复现性）
 
 硬件 Lesson 不是只写教学流程，还必须让不熟悉本实验的教师能够复现。`docs/03-Hardware-Kit.md` 只维护可复用的硬件清单、规格和安全边界；本节固定实验配置必须写在 Lesson 文档中。
 
@@ -386,7 +403,7 @@ LED 负极 → GND
 
 如果 Lesson 使用 `docs/03-Hardware-Kit.md` 中没有列出的器材，Author 应先判断能否调整实验设计回到已有 Kit。确实需要新增时，说明为什么需要新增，并在 Hardware Review 后更新硬件清单。
 
-## 面向学生的表达
+## Student-facing Wording（面向学生的表达）
 
 作者文档可以使用架构术语，但面向学生的内容应尽量落到具体问题：
 
@@ -397,7 +414,7 @@ LED 负极 → GND
 
 不要为了让学生记住 `Input`、`Transform`、`Output` 这些词而牺牲理解体验。
 
-## 不应过早解释的内容
+## Topics Not To Explain Too Early（不应过早解释的内容）
 
 Foundation 阶段暂不追求：
 

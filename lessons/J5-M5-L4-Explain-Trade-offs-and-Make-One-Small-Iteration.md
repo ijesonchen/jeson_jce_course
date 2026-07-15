@@ -1,6 +1,6 @@
-# J5-M5-L4 Explain Trade-offs and Make One Small Iteration
+# J5-M5-L4 Explain Trade-offs and Make One Small Iteration（解释取舍并做一次小迭代）
 
-## Lesson Brief
+## Lesson Brief（课时简报）
 
 | 项目 | 内容 |
 | --- | --- |
@@ -13,9 +13,9 @@
 
 本节收束最终项目。学生不是加更多功能，而是解释为什么当前设计足够小、可观察、可调试，并做一个让模型更清楚的小改动。
 
-## 课堂实验流程
+## Classroom Lab Flow（课堂实验流程）
 
-### 本节问题
+### This Lesson's Question（本节问题）
 
 今天要回答的问题是：`我的项目为什么是一个可解释的系统，而不是一堆功能？`
 
@@ -23,7 +23,7 @@
 Problem -> Input -> Rule / State -> Output -> Feedback -> Debug Plan -> Trade-off
 ```
 
-### 任务一：完成系统说明
+### Task 1（任务一：完成系统说明）
 
 | 项目部分 | 我的说明 |
 | --- | --- |
@@ -34,7 +34,7 @@ Problem -> Input -> Rule / State -> Output -> Feedback -> Debug Plan -> Trade-of
 | Debug Evidence |  |
 | Trade-off |  |
 
-### 任务二：解释取舍
+### Task 2（任务二：解释取舍）
 
 | 我保留了什么 | 为什么保留 | 我删掉了什么 | 为什么删掉 |
 | --- | --- | --- | --- |
@@ -47,7 +47,7 @@ Problem -> Input -> Rule / State -> Output -> Feedback -> Debug Plan -> Trade-of
 - 保留 LED 作为主要反馈；暂不加蜂鸣器和舵机，因为一个反馈已经足够表达状态。
 - 保留一个输入；暂不加第二个传感器，因为调试会变成多变量问题。
 
-### 任务三：做一个小迭代
+### Task 3（任务三：做一个小迭代）
 
 只允许选择一个：
 
@@ -64,7 +64,7 @@ Problem -> Input -> Rule / State -> Output -> Feedback -> Debug Plan -> Trade-of
 | --- | --- | --- | --- | --- |
 |  |  |  |  |  |
 
-### 任务四：准备 2 分钟演示
+### Task 4（任务四：准备 2 分钟演示）
 
 ```text
 1. 我的问题是 ________。
@@ -76,16 +76,16 @@ Problem -> Input -> Rule / State -> Output -> Feedback -> Debug Plan -> Trade-of
 7. 我做的一个小迭代是 ________。
 ```
 
-## Gate 规则
+## Gate Rules（关口规则）
 
 演示中不得把未批准的 Raspberry Pi、Linux 服务、网页、云服务、数据库、账号系统、AI、高功率执行器或复杂机械结构说成当前项目的一部分。它们只能作为“以后如果通过 gate 可能扩展”的说明。
 
-## 评估信号
+## Assessment Signals（评估信号）
 
 - 学生能完整解释问题、输入、处理、输出、反馈和调试计划。
 - 学生能说明至少一个硬件或功能取舍。
 - 学生能做一个小迭代，并用证据说明模型更清楚。
 
-## 不讲什么
+## What Not To Teach（不教学内容）
 
 本节不扩写成竞赛项目、产品发布、网页展示、Linux 项目、云服务、AI、数据库或生产级工程。

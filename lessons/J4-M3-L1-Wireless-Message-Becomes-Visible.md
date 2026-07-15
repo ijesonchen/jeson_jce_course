@@ -1,6 +1,6 @@
-# J4-M3-L1 Wireless Message Becomes Visible
+# J4-M3-L1 Wireless Message Becomes Visible（让无线消息变得可见）
 
-## Lesson Brief
+## Lesson Brief（课时简报）
 
 | 项目 | 内容 |
 | --- | --- |
@@ -11,9 +11,9 @@
 | 硬件基线 | 见 `../docs/03-Hardware-Kit.md` |
 | ESP32 Arduino IDE 入门 | 见 `../docs/04-ESP32-Arduino-IDE-Quickstart.md` |
 
-## 实验配置与预配置
+## Experiment Setup and Preconfiguration（实验配置与预配置）
 
-### 教学目标
+### Teaching Goals（教学目标）
 
 完成本节后，学生应能：
 
@@ -23,7 +23,7 @@
 4. 画出 `发送端状态 → 无线消息 → 连接状态 → 接收端读取 → 接收端日志`。
 5. 当接收端没有新消息时，先检查发送端日志、消息内容、连接状态和接收端日志，而不是开始讲网络或更换硬件。
 
-### 课前准备与备用
+### Pre-class Prep and Fallback（课前准备与备用方案）
 
 - 准备两块 ESP32 DevKit 或课堂统一 ESP32 开发板，并贴上 `Sender`、`Receiver` 标签。
 - 每块 ESP32 使用一根 USB 数据线独立供电。USB 线也用于上传程序和查看 Serial Monitor。
@@ -34,7 +34,7 @@
 - 本节不新增按钮、LED、传感器、网页、云服务、Raspberry Pi 或第三块设备。
 - 本节不让学生选择无线协议，不修改无线配置，不比较 Wi-Fi、ESP-NOW、UDP、HTTP 或 MQTT。
 
-### 固定实验配置
+### Fixed Experiment Setup（固定实验配置）
 
 本节的默认最小实验是“两块 ESP32 + USB 供电 + 串口日志观察”。无线示例程序由教师预配置，学生主要完成观察、预测、记录和建模。
 
@@ -70,7 +70,7 @@ flowchart LR
 
 请特别指出：两块 ESP32 都可能插在同一台课堂 PC 上，但 PC 只是供电、上传和观察日志的工具。本节的消息不是通过 PC 中转。
 
-### 器材与备用
+### Parts and Fallback（器材与备用方案）
 
 | 器材 / 工具 | 数量 | 用途 |
 | --- | --- | --- |
@@ -81,7 +81,7 @@ flowchart LR
 | 角色标签纸 | 每组 2 张 | 标记 `Sender` 和 `Receiver` |
 | 备用日志样例 | 教师准备 1 份 | 无线环境异常时保留模型观察 |
 
-### 安全与课堂管理
+### Safety and Classroom Management（安全与课堂管理）
 
 - 两块 ESP32 只使用 USB 供电，不使用外部电源或电池盒。
 - 学生不连接两块 ESP32 的 `5V`、`VIN`、`3V3` 或 GND 线；本节没有板间数据线。
@@ -90,7 +90,7 @@ flowchart LR
 - 如果设备限制不能同时打开两个 Serial Monitor，教师按同一轮消息先展示 `Sender Log`，再展示 `Receiver Log`。
 - 只有看到发送端和接收端两边证据，才进入最终判断。
 
-### 双日志观察协议
+### Dual-log Observation Protocol（双日志观察协议）
 
 本节的核心证据来自两端日志。
 
@@ -102,7 +102,7 @@ flowchart LR
 
 课堂中固定使用 `CONNECTION:READY` / `CONNECTION:NOT_READY` 和 `seq`。学生只用 `seq` 判断两端是否在说同一轮消息，不解释 ESP-NOW API。
 
-### 课堂结构
+### Classroom Structure（课堂结构）
 
 | 阶段 | 时间 | 目的 |
 | --- | --- | --- |
@@ -113,15 +113,15 @@ flowchart LR
 | 建模与调试入口 | 20 分钟 | 画无线消息路径图并加入连接状态检查点 |
 | 总结 | 10 分钟 | 用自己的话说明无线改变了什么、没有改变什么 |
 
-## 课堂实验流程
+## Classroom Lab Flow（课堂实验流程）
 
-### 本节问题
+### This Lesson's Question（本节问题）
 
 今天要回答的问题是：`没有直接数据线时，一个设备发出的消息怎样被另一个设备看到？`
 
 J4-M2 中，两块 ESP32 之间有固定的 TX/RX/GND 连接。今天把这段直接线缆拿掉，改成教师课前准备好的本地无线示例。我们不学习无线协议，也不现场配网，只观察一件事：发送端发出的 `STATE:ON` 是否能在接收端变成可见日志。
 
-### 固定消息路径
+### Fixed Message Path（固定消息路径）
 
 本节主模型是：
 
@@ -135,7 +135,7 @@ J4-M2 中，两块 ESP32 之间有固定的 TX/RX/GND 连接。今天把这段�
 Sender 中的 STATE:ON → 无线示例发送 seq=N STATE:ON → CONNECTION:READY seq=N → Receiver 收到消息 → RECEIVED:seq=N STATE:ON
 ```
 
-### 微知识：无线改变的是连接方式
+### Micro Knowledge（微知识：无线改变的是连接方式）
 
 它在本节课中的作用：帮助你把“无线”放回通信模型，而不是把它当成一门新的网络课。
 
@@ -143,7 +143,7 @@ Sender 中的 STATE:ON → 无线示例发送 seq=N STATE:ON → CONNECTION:READ
 
 本节不展开：Wi-Fi 配网、ESP-NOW 机制、路由器、IP 地址、HTTP、MQTT、加密、云平台。
 
-### 任务一：给系统角色贴标签
+### Task 1（任务一：给系统角色贴标签）
 
 先不要改程序。请在实验台上指出：
 
@@ -161,7 +161,7 @@ Sender 中的 STATE:ON → 无线示例发送 seq=N STATE:ON → CONNECTION:READ
 - 两块 ESP32 都插着 USB，为什么还说它们之间没有直接数据线？
 - 如果只看 PC 窗口，怎样避免把 PC 误认为接收端？
 
-### 任务二：观察基准无线消息
+### Task 2（任务二：观察基准无线消息）
 
 教师已经把完整无线示例程序上传到两块 ESP32。学生只需要看懂这几个可见证据，不需要学习无线初始化代码。
 
@@ -194,7 +194,7 @@ RECEIVED:seq=1 STATE:ON
 
 如果接收端先出现日志，也可以先记录接收端。教师再展示同一轮发送端日志。不要只凭一个窗口判断无线通信已经成立。
 
-### 任务三：把有线模型迁移到无线模型
+### Task 3（任务三：把有线模型迁移到无线模型）
 
 比较 J4-M2 和今天的实验：
 
@@ -209,7 +209,7 @@ RECEIVED:seq=1 STATE:ON
 - 哪一段变成了无线连接？
 - 为什么调试链路里现在要加入连接状态？
 
-### 任务四：先预测，再看下一轮消息
+### Task 4（任务四：先预测，再看下一轮消息）
 
 发送端会继续发同一条 `STATE:ON`。在看下一轮接收端日志前，先预测：
 
@@ -219,7 +219,7 @@ RECEIVED:seq=1 STATE:ON
 
 如果预测不一致，不要马上改设置。先检查是不是看错了窗口、两端 `seq` 不同，或没有看到连接状态。
 
-### 建模
+### Model（建模）
 
 请补完整本节的无线消息路径图：
 
@@ -243,7 +243,7 @@ Sender State → Wireless Message → Connection Status → Receiver Read → Re
 
 今天的关键不是无线有多神奇，而是：连接方式变了，消息约定和发送 / 接收模型仍然存在。
 
-### 调试
+### Debug（调试）
 
 如果接收端没有看到预期消息，按下面顺序检查：
 
@@ -261,7 +261,7 @@ Sender State → Wireless Message → Connection Status → Receiver Read → Re
 
 不要把所有问题都叫作“网络坏了”。本节只使用“发送端、消息、连接状态、接收端、解释规则”这几个可观察位置。
 
-### 小挑战
+### Challenge（挑战）
 
 按课堂进度选择一个，不要求全部完成。
 
@@ -271,7 +271,7 @@ Sender State → Wireless Message → Connection Status → Receiver Read → Re
 
 挑战不新增按钮、LED、网页、云服务或第三块设备。
 
-### 总结
+### Summary（总结）
 
 请完成三句话：
 
@@ -287,7 +287,7 @@ Sender State → Wireless Message → Connection Status → Receiver Read → Re
 
 无线通信不是新的魔法。它仍然是一个系统把状态写成消息，另一个系统收到并解释消息。只是中间连接方式从直接线缆变成了无线连接，所以调试时要多看连接状态。
 
-## 评估信号
+## Assessment Signals（评估信号）
 
 本节通过的信号：
 
@@ -298,7 +298,7 @@ Sender State → Wireless Message → Connection Status → Receiver Read → Re
 - 学生能画出 `Sender State → Wireless Message → Connection Status → Receiver Read → Receiver Log`。
 - 学生在接收端没有消息时能提出至少两个分段检查点。
 
-## 不讲什么
+## What Not To Teach（不教学内容）
 
 本节不讲：
 

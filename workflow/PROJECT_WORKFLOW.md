@@ -1,8 +1,8 @@
-# 项目协作流程
+# Project Collaboration Workflow（项目协作流程）
 
 本文档说明公开快照中的协作模型，不包含内部本地维护操作。
 
-## 核心模型
+## Core Model（核心模型）
 
 ```text
 Human 确定范围
@@ -16,7 +16,7 @@ Human 复核 gate
 
 公开仓库是反馈和公开快照界面。内部 source repo 是事实源。
 
-## Human Gate
+## Human Gate（人工确认门）
 
 以下事项需要 Human 确认：
 
@@ -27,7 +27,7 @@ Human 复核 gate
 - 扩写未授权 Lesson。
 - 接受未解决的 Blocker 风险。
 
-## Review 规则
+## Review Rules（评审规则）
 
 任何有意义的内容变更都应回答：
 
@@ -38,7 +38,7 @@ Human 复核 gate
 - 是否涉及学生隐私或课堂数据？
 - 运行了哪些检查？
 
-## 公开贡献流程
+## Public Contribution Flow（公开贡献流程）
 
 ```text
 GitHub Issue / PR proposal
@@ -50,7 +50,7 @@ GitHub Issue / PR proposal
 
 不要把 GitHub PR 的 merge 按钮当作课程正文的最终事实源。被采纳的公开贡献会保留贡献记录，并通过下一次公开快照发布。
 
-## 检查
+## Checks（检查）
 
 公开快照检查：
 

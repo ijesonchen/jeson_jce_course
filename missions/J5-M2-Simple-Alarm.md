@@ -1,6 +1,6 @@
-# J5-M2 Simple Alarm
+# J5-M2 Simple Alarm（简单报警器）
 
-## Mission Identity
+## Mission Identity（任务身份）
 
 `J5-M2 Simple Alarm` 属于 J5 System。它让学生看到系统不只是自动反应，还可以把“异常”定义成规则和状态，并用 LED 给人反馈。
 
@@ -10,7 +10,7 @@
 
 本 Mission 的重点不是声音效果，而是“异常如何被定义、触发、保持和解除”。报警只是系统反馈的一种形式。
 
-## Summary
+## Summary（总结）
 
 - 默认路径：ESP32 + 按钮 / 开关 + LED，教师提供固定接线和示例程序。
 - 课前必查：按钮 / 开关接法、LED 方向、限流电阻、GND、默认触发规则、默认解除动作。
@@ -18,13 +18,13 @@
 - 最大风险：把传感器、LED、蜂鸣器、保持、解除和无线通知同时放入默认实验。
 - Challenge 倾向：解释为什么保持、删掉不必要输出、定位报警路径；蜂鸣器只作为扩展或教师演示。
 
-## Mission Role in Journey
+## Mission Role in Journey（任务在 Journey 中的作用）
 
 J5-M2 承接 J5-M1 的输入、规则、输出和反馈闭环，并新增“状态保持 / 解除”关系。它为后续 Connected Monitor 和 Final Project 中的故障提示、状态显示和调试路径提供基础。
 
 本 Mission 新增的唯一主要工程关系是：系统可以把一次输入变化转换成需要保持的报警状态，而不是只做瞬时输出。
 
-## Experiment Definition
+## Experiment Definition（实验定义）
 
 默认实验是一套 ESP32 简单报警系统：按钮 / 开关提供异常输入，程序用触发规则进入报警状态，LED 给出可见反馈，学生观察报警如何触发、保持和解除。蜂鸣器不进入 v0.5 默认实验，只作为教师演示或后续扩展。
 
@@ -38,7 +38,7 @@ J5-M2 承接 J5-M1 的输入、规则、输出和反馈闭环，并新增“状�
 
 默认只使用按钮 / 开关作为输入来源，LED 作为主要报警输出。不要同时新增传感器、蜂鸣器、无线通知、复杂显示或多级安全逻辑。
 
-## HW Kit / Hardware Contract
+## HW Kit / Hardware Contract（硬件套件 / 硬件契约）
 
 本 Mission 引用 `docs/03-Hardware-Kit.md` 中的 ESP32 微控制器包和基础元件组。
 
@@ -64,7 +64,7 @@ J5-M2 承接 J5-M1 的输入、规则、输出和反馈闭环，并新增“状�
 
 本 Mission 明确不引入多传感器融合、手机推送、摄像头、云服务、Raspberry Pi、高压警报器或复杂安全系统。
 
-## System Model
+## System Model（系统模型）
 
 本 Mission 的主模型是：
 
@@ -79,13 +79,13 @@ Normal → Trigger Condition → Alarm On
 Alarm On → Reset Action → Normal
 ```
 
-## Learning Boundaries
+## Learning Boundaries（学习边界）
 
 本 Mission 只处理“正常 / 报警 / 解除”这类最小状态。它不讲真实安防系统、传感器融合、完整状态机理论、声音频率控制或可靠性工程。
 
 学生需要理解的是：报警不是蜂鸣器本身，而是系统对异常状态的反馈；状态可以让系统记住已经发生的异常。
 
-## Observable Evidence
+## Observable Evidence（可观察证据）
 
 | 证据 | 说明 |
 | --- | --- |
@@ -101,7 +101,7 @@ Alarm On → Reset Action → Normal
 | --- | --- | --- | --- | --- |
 | 正常 / 异常 | Normal / Alarm On | LED |  |  |
 
-## Expected Outcomes
+## Expected Outcomes（预期产出）
 
 完成本 Mission 后，学生应能：
 
@@ -111,7 +111,7 @@ Alarm On → Reset Action → Normal
 - 在修改触发或解除规则前预测系统行为。
 - 当报警不符合预期时，沿输入、规则、状态和输出分段检查。
 
-## Assessment Signals
+## Assessment Signals（评估信号）
 
 | 能力 | 可观察表现 | 证据 |
 | --- | --- | --- |
@@ -121,7 +121,7 @@ Alarm On → Reset Action → Normal
 | Debug | 报警异常时能分段检查输入、规则、状态、输出 | 检查记录 |
 | Transfer | 能把报警模型迁移到提醒、提示或故障状态 | 改造说明 |
 
-## Lesson Decomposition
+## Lesson Decomposition（课时拆解）
 
 Human 追加授权后，本 Mission 已按下面拆解展开完整 Lesson 正文：`J5-M2-L1`、`J5-M2-L2`、`J5-M2-L3`。
 
@@ -131,33 +131,33 @@ Human 追加授权后，本 Mission 已按下面拆解展开完整 Lesson 正文
 | L2 Hold Alarm State | 输入恢复后报警是否继续保持 | 简单状态图 | 解除动作使用教师预设，不新增第二个传感器或复杂状态机 |
 | L3 Debug an Alarm Path | 报警失败时检查哪一段 | 报警故障定位图 | 不做真实安防系统，不引入云服务 |
 
-## Learning Flow Skeleton
+## Learning Flow Skeleton（学习流程骨架）
 
-### Question
+### Question（问题）
 
 系统怎样知道“现在需要提醒人”。
 
-### Predict
+### Predict（预测）
 
 学生在改变触发条件或解除条件前预测：什么时候报警，输入恢复后是否停止，系统需要记住什么。
 
-### Observe
+### Observe（观察）
 
 学生观察输入状态、LED 反馈、报警触发、状态保持和解除是否符合规则。
 
-### Experiment
+### Experiment（实验）
 
 每次只改变一个变量：异常条件、状态保持规则或解除条件。默认不改变报警输出形式；蜂鸣器、无线通信和复杂显示不进入主线。
 
-### Model
+### Model（建模）
 
 学生至少产出一张触发规则图和一张简单状态图，表达正常、报警和解除。
 
-### Challenge
+### Challenge（挑战）
 
 可选挑战优先选择删减、解释或定位类任务：删掉一个不必要输出并说明报警是否仍清楚，解释为什么有些报警不能在输入恢复后立刻关闭，或定位一次失败来自输入、规则、状态还是 LED 输出。蜂鸣器只能作为扩展，不作为默认挑战。
 
-## Extensions and Non-goals
+## Extensions and Non-goals（扩展与非目标）
 
 后续可以把报警状态发送到远端、显示在仪表盘、短响蜂鸣器扩展或作为 Final Project 的故障提示。进入这些扩展前，学生应先能解释最小报警系统的输入、规则、状态和反馈。
 

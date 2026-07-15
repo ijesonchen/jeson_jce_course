@@ -1,6 +1,6 @@
-# J4-M5-L3 Repair the Message Agreement
+# J4-M5-L3 Repair the Message Agreement（修复消息约定）
 
-## Lesson Brief
+## Lesson Brief（课时简报）
 
 | 项目 | 内容 |
 | --- | --- |
@@ -13,15 +13,15 @@
 
 本节只修一个消息约定问题，例如补回冒号或改回接收方期待的词。学生不设计协议，不加入重试或超时。
 
-## 实验配置与预配置
+## Experiment Setup and Preconfiguration（实验配置与预配置）
 
 - 教师提供一张错误消息卡和一张期待格式卡。
 - 学生只修改一处文本，或在纸面上写出修正后的消息。
 - 如果使用代码，教师指定唯一可编辑行。
 
-## 课堂实验流程
+## Classroom Lab Flow（课堂实验流程）
 
-### 本节问题
+### This Lesson's Question（本节问题）
 
 今天要回答的问题是：`怎样让发送方和接收方重新说同一种格式？`
 
@@ -29,7 +29,7 @@
 Wrong Message -> One Repair -> Same Expected Format -> Known Interpretation
 ```
 
-### 任务一：写修复前证据
+### Task 1（任务一：写修复前证据）
 
 | 项目 | 修复前记录 |
 | --- | --- |
@@ -39,7 +39,7 @@ Wrong Message -> One Repair -> Same Expected Format -> Known Interpretation
 | 输出结果 |  |
 | 我定位的问题 |  |
 
-### 任务二：只修一处
+### Task 2（任务二：只修一处）
 
 示例：
 
@@ -55,7 +55,7 @@ const char testMessage[] = "LED:ON";
 
 不要同时改接收方期待格式、输出规则和通道状态。
 
-### 任务三：写修复后证据
+### Task 3（任务三：写修复后证据）
 
 | 项目 | 修复后记录 |
 | --- | --- |
@@ -65,14 +65,14 @@ const char testMessage[] = "LED:ON";
 | 输出结果 |  |
 | 我确认修好了什么 |  |
 
-### 任务四：完成约定说明
+### Task 4（任务四：完成约定说明）
 
 ```text
 发送方和接收方必须共享同一个消息约定：______。
 这次修复只改了 ________，所以我能确认问题在 ________。
 ```
 
-## 修复边界
+## Repair Boundaries（修复边界）
 
 | 错误类型 | 本节允许的修复 | 不做什么 |
 | --- | --- | --- |
@@ -80,12 +80,12 @@ const char testMessage[] = "LED:ON";
 | 拼写错误 | 改成期待文本 | 不改输出硬件 |
 | 期待格式不一致 | 教师选择一个固定期待格式 | 不让学生设计多格式兼容 |
 
-## 评估信号
+## Assessment Signals（评估信号）
 
 - 学生能用修复前后日志证明问题被修复。
 - 学生能说明自己只改了消息约定中的一处。
 - 学生不会把本节扩展成协议设计、可靠通信或网络课。
 
-## 不讲什么
+## What Not To Teach（不教学内容）
 
 本节不讲重试、超时、校验和、加密认证、复杂协议、多格式兼容、云服务、Raspberry Pi 或生产级可靠通信。

@@ -1,8 +1,8 @@
-# Open Pilot / Public Feedback Release
+# Open Pilot / Public Feedback Release（公开试用 / 公开反馈发布）
 
 本文档说明 `Junior Computer Engineering` 的公开反馈版发布边界。它不是推广页，也不是正式稳定版说明；它的作用是让外部读者、教师和工程教育同伴知道当前课程可以怎样试读、试跑、反馈，以及哪些事情还没有被批准。
 
-## 当前定位
+## Current Positioning（当前定位）
 
 | 项目 | 当前值 |
 | --- | --- |
@@ -16,7 +16,7 @@
 
 课程已经通过 Pilot readiness gate。最小 Pilot use 材料已准备，包含 `PILOT_USE_GUIDE.md`、`docs/05-Teacher-Trial-Guide.md` 和 `trial-packages/v0.5-open-pilot/README.md`。`teacher artifact inventory` 仍明确延后，不作为 ready-for-pilot 前置阻塞。本轮已确认采用 GitHub、`v0.5-open-pilot`、`CC BY-SA 4.0 + MIT` 和公开反馈路线；执行首次 GitHub 发布、打 tag、后续同步或更改公开范围前，Maintainer 仍需完成检查并遵守 Human release review。
 
-## 已完成范围
+## Completed Scope（已完成范围）
 
 当前完成态以 `COURSE_STATUS.md` 为准。面向 Open Pilot 读者，可以简化理解为：
 
@@ -25,7 +25,7 @@
 - 默认硬件与工具链为 ESP32 + Arduino IDE。
 - Raspberry Pi、MicroPython、摄像头和复杂本地服务不进入 Foundation 默认主线。
 
-## 本次公开反馈想验证什么
+## What This Public Feedback Should Validate（本次公开反馈想验证什么）
 
 Open Pilot 关注真实使用证据，而不是扩大课程正文：
 
@@ -36,7 +36,7 @@ Open Pilot 关注真实使用证据，而不是扩大课程正文：
 - 哪些 Mission / Lesson 存在导航、接线、上传、串口观察、概念或耗时卡点。
 - 哪些安全、隐私、硬件兼容或课堂组织风险需要提前标注。
 
-## 建议使用方式
+## Suggested Use（建议使用方式）
 
 如果要进入真实试用，先阅读 `PILOT_USE_GUIDE.md`；教师备课和课堂试跑使用 `docs/05-Teacher-Trial-Guide.md`；需要一个最小试用包清单时使用 `trial-packages/v0.5-open-pilot/README.md`。这些材料只定义小范围试用流程，不代表完整教师包已经完成。
 
@@ -49,7 +49,7 @@ Open Pilot 关注真实使用证据，而不是扩大课程正文：
 
 如果试用范围包含 J4 / J5 的通信、无线、本地控制或系统集成 Lesson，教师需要额外确认对应 teacher artifacts、known-good 日志、角色标签和 fallback 路径。完整 teacher artifact inventory 仍可在公开反馈后再整理，但被试用的具体 Lesson 必须有足够的课前检查证据。
 
-## 反馈入口
+## Feedback Entry（反馈入口）
 
 反馈请按 `FEEDBACK.md` 的模板提交。默认反馈入口是 GitHub Issues；如果 GitHub Discussions 后续启用，可作为讨论入口。PR 可以作为 proposal，但被接受的改动先导回内部 source repo，经过 review / check 后，再通过公开快照发布。
 
@@ -61,7 +61,7 @@ Open Pilot 关注真实使用证据，而不是扩大课程正文：
 - 具体卡点、耗时、硬件 / 软件环境和可脱敏证据。
 - 期望怎样改进：入口、说明、图示、检查表、硬件替代、术语或 Lesson 长度。
 
-## 隐私与安全边界
+## Privacy and Safety Boundaries（隐私与安全边界）
 
 公开反馈不得包含：
 
@@ -72,7 +72,7 @@ Open Pilot 关注真实使用证据，而不是扩大课程正文：
 
 硬件试跑时遵守 `docs/03-Hardware-Kit.md` 和 `docs/04-ESP32-Arduino-IDE-Quickstart.md` 的边界。学生不自行选择电源，不随机改接线，不把 5V 信号直接接入 ESP32 / Pico / Raspberry Pi GPIO，不直接用 GPIO 驱动大电流负载。强光只照传感器窗口，不照人眼。
 
-## 公开范围
+## Public Scope（公开范围）
 
 Open Pilot 公开快照采用轻量公开范围：
 
@@ -83,7 +83,7 @@ Open Pilot 公开快照采用轻量公开范围：
 
 公开范围由 `workflow/public-export-manifest.txt` 控制。发布或同步公开快照时，必须通过 `python3 workflow/checks/docs-check.py --public`。
 
-## 发布与同步检查
+## Release and Sync Checks（发布与同步检查）
 
 执行 GitHub 发布或后续同步时必须确认：
 

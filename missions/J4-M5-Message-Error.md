@@ -1,6 +1,6 @@
-# J4-M5 Message Error
+# J4-M5 Message Error（消息错误）
 
-## Mission Identity
+## Mission Identity（任务身份）
 
 `J4-M5 Message Error` 属于 J4 Communication。它把通信失败变成可学习对象，让学生看到：很多通信问题不是设备“坏了”，而是发送、消息格式、连接、接收或解释规则中的某一段出了问题。
 
@@ -10,13 +10,13 @@
 
 本 Mission 可以使用串口或复用前面已经搭建的无线环境。硬件选择遵循最低可用复杂度：如果串口足以看清错误消息，就不为了“更真实”而强行使用无线。
 
-## Mission Role in J4
+## Mission Role in Journey（任务在 Journey 中的作用）
 
 J4-M1 到 J4-M4 分别建立消息格式、设备间信息流、无线连接和远程控制链路。J4-M5 把这些链路中的失败情况显性化，帮助学生形成“沿模型分段定位问题”的调试习惯。
 
 本 Mission 的新增关系不是新的通信技术，而是把正确消息、错误消息、连接状态和接收方解释放在同一张错误定位图中比较。
 
-## Experiment Definition
+## Experiment Definition（实验定义）
 
 默认实验优先使用 ESP32 + Serial Monitor 的串口消息环境。教师准备一组正确消息和一组可恢复的错误消息，例如 `LED:ON`、`LEDON`、`LED:OF` 或缺少分隔符。学生先预测接收方反应，再观察实际反应，并把问题定位到发送、消息内容、连接 / 通道、接收端或解释规则。
 
@@ -30,7 +30,7 @@ J4-M1 到 J4-M4 分别建立消息格式、设备间信息流、无线连接和�
 
 每次实验只制造一个错误变量。错误必须可观察、可恢复，避免让学生陷入不可定位的环境问题。
 
-## HW Kit / Hardware Contract
+## HW Kit / Hardware Contract（硬件套件 / 硬件契约）
 
 本 Mission 引用 `docs/03-Hardware-Kit.md` 中的 ESP32 微控制器包；若前序 Lesson 已进入无线链路，可复用 ESP32 微控制器包。默认最小路径是串口错误样例。
 
@@ -53,7 +53,7 @@ J4-M1 到 J4-M4 分别建立消息格式、设备间信息流、无线连接和�
 
 本 Mission 明确不引入 Raspberry Pi、云服务、复杂日志系统、加密与认证错误、生产级容错机制、重试算法和异常处理框架。
 
-## System Model
+## System Model（系统模型）
 
 本 Mission 的主模型是：
 
@@ -67,13 +67,13 @@ Sent Message → Expected Format → Receiver Interpretation → Actual Behavior
 发送端 → 消息内容 → 连接 / 通道 → 接收端 → 解释规则 → 输出行为
 ```
 
-## Learning Boundaries
+## Learning Boundaries（学习边界）
 
 本 Mission 只处理可观察的消息错误、格式错误、连接中断和解释规则不一致。不展开校验和、重传、超时算法、异常处理框架、复杂日志平台或生产级可靠通信。
 
 错误处理的课堂表达应服务模型：先看发送端实际发了什么，再看接收方期待什么，最后判断实际消息和期待格式在哪里不一致。
 
-## Observable Evidence
+## Observable Evidence（可观察证据）
 
 | 证据 | 说明 |
 | --- | --- |
@@ -91,7 +91,7 @@ Sent Message → Expected Format → Receiver Interpretation → Actual Behavior
 | `LEDON` | `LED:ON` | `OUTPUT:LED=UNCHANGED` | 消息格式 |
 | 无新消息 | `LED:ON` | `CHANNEL:NO_NEW_MESSAGE` | 发送或连接 |
 
-## Expected Outcomes
+## Expected Outcomes（预期产出）
 
 完成本 Mission 后，学生应能：
 
@@ -101,7 +101,7 @@ Sent Message → Expected Format → Receiver Interpretation → Actual Behavior
 - 用错误定位图说明可能问题段。
 - 修正一个简单格式错误，并解释为什么修正后能被理解。
 
-## Assessment Signals
+## Assessment Signals（评估信号）
 
 | 能力 | 可观察表现 | 证据 |
 | --- | --- | --- |
@@ -111,7 +111,7 @@ Sent Message → Expected Format → Receiver Interpretation → Actual Behavior
 | Debug | 能把问题定位到发送、消息、连接、接收或解释规则 | 检查表 |
 | Transfer | 能修正另一条格式错误消息 | 修正样例 |
 
-## Lesson Decomposition
+## Lesson Decomposition（课时拆解）
 
 本 Mission 已展开三节 Lesson 正文。默认 Lesson 路径使用 ESP32 + Arduino IDE Serial Monitor 的串口消息错误样例；无线只作为教师预配置、前序已验证的可选对照情境。
 
@@ -121,13 +121,13 @@ Sent Message → Expected Format → Receiver Interpretation → Actual Behavior
 | L2 Find the Broken Segment | 问题段不同，证据不同 | 通信错误定位图 | 不进入复杂日志或生产诊断 |
 | L3 Repair the Message Agreement | 修正格式使解释恢复 | 实际反应记录表 | 不讲重试、超时或可靠传输算法 |
 
-## Learning Flow Skeleton
+## Learning Flow Skeleton（学习流程骨架）
 
-### Question
+### Question（问题）
 
 消息明明发出去了，为什么接收方没有按预期反应。
 
-### Predict
+### Predict（预测）
 
 学生在制造错误前预测：
 
@@ -135,15 +135,15 @@ Sent Message → Expected Format → Receiver Interpretation → Actual Behavior
 - 如果消息拼写错一个字母，接收方还能不能理解。
 - 如果连接断开，接收方看到的是错误消息还是没有消息。
 
-### Observe
+### Observe（观察）
 
 学生观察发送端实际发出的消息、接收端实际收到的消息、接收方期待的格式和实际输出行为。
 
-### Experiment
+### Experiment（实验）
 
 每次只改变一个错误变量：消息拼写、分隔符、接收端期待格式，或在教师控制下观察连接断开。不要同时制造多个错误。
 
-### Model
+### Model（建模）
 
 学生至少产出一张通信错误定位图：
 
@@ -151,7 +151,7 @@ Sent Message → Expected Format → Receiver Interpretation → Actual Behavior
 发送端 → 消息内容 → 连接 / 通道 → 接收端 → 解释规则 → 输出行为
 ```
 
-### Challenge
+### Challenge（挑战）
 
 可选挑战：
 
@@ -159,11 +159,11 @@ Sent Message → Expected Format → Receiver Interpretation → Actual Behavior
 - 修正一条格式不一致的消息。
 - 比较“消息格式错”和“连接断开”的可观察差别。
 
-### Summary
+### Summary（总结）
 
 学生最后应能用自己的话说明：通信失败可以沿发送端、消息内容、连接 / 通道、接收端和解释规则分段定位；一次只检查一个错误变量更容易找到原因。
 
-## Extensions and Non-goals
+## Extensions and Non-goals（扩展与非目标）
 
 后续可以把本 Mission 的错误定位图迁移到无线消息、远程控制或 J5 的系统集成调试。扩展时仍应先保留单一错误变量。
 

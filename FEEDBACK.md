@@ -1,4 +1,4 @@
-# Feedback Guide
+# Feedback Guide（反馈指南）
 
 感谢阅读或试用 `Junior Computer Engineering`。当前目标是通过 Open Pilot / Public Feedback Release 收集真实反馈，用于后续 post-pilot revision。
 
@@ -8,7 +8,7 @@ Open Pilot 默认使用 GitHub Issues 收集结构化反馈；如果 GitHub Disc
 
 建议采用 issue-first：先提交脱敏反馈 issue。PR 可以作为 proposal，但不要直接提交包含学生材料、课堂记录或大范围课程改写的 PR。
 
-## 提交前请先脱敏
+## Remove Sensitive Information Before Submitting（提交前请先脱敏）
 
 不要提交以下信息：
 
@@ -20,7 +20,7 @@ Open Pilot 默认使用 GitHub Issues 收集结构化反馈；如果 GitHub Disc
 
 如果反馈来自 12-18 岁学生，请由成人汇总、检查和脱敏后提交。公开 issue 中优先使用年龄段，例如 `12-14`、`15-18`，不要写具体身份。
 
-## 反馈类型
+## Feedback Types（反馈类型）
 
 | 类型 | 适合内容 |
 | --- | --- |
@@ -31,25 +31,25 @@ Open Pilot 默认使用 GitHub Issues 收集结构化反馈；如果 GitHub Disc
 | 文档修正建议 | 错字、链接、术语、表格、表达不清、遗漏说明 |
 | 贡献建议 | 小范围 PR、issue、改写建议或后续扩展想法 |
 
-## 反馈模板
+## Feedback Template（反馈模板）
 
 提交反馈时可以复制下面模板。
 
 ```markdown
-## 反馈摘要
+## 反馈摘要（Feedback Summary）
 
 - 一句话说明：
 - 反馈类型：阅读 / 备课 / 试跑 / 硬件安全 / 文档修正 / 贡献建议
 - 严重程度：Blocker / Major / Minor / Question
 
-## 使用者背景
+## 使用者背景（User Background）
 
 - 反馈者角色：教师 / 助教 / 家长 / 学生经成人协助 / 工程师 / 课程设计者 / 其他
 - 学生年龄段：12-14 / 15-18 / 成人自学 / 未涉及学生
 - 学生基础：Scratch / Python / C++ / JavaScript / 图形化机器人 / 无明显编程基础 / 其他
 - 硬件经验：无 / 少量 Arduino 或 micro:bit / ESP32 / 机器人套件 / 其他
 
-## 使用场景
+## 使用场景（Use Scenario）
 
 - 使用方式：只读 review / 教师备课走查 / Maintainer 陪同试跑 / 独立教师试用 / 自学复现
 - 使用范围：Journey / Mission / Lesson ID，例如 J2-M1-L1
@@ -57,7 +57,7 @@ Open Pilot 默认使用 GitHub Issues 收集结构化反馈；如果 GitHub Disc
 - 参与人数或分组方式：
 - 是否真实学生参与：是 / 否
 
-## 环境与材料
+## 环境与材料（Environment and Materials）
 
 - 操作系统：
 - Arduino IDE 版本：
@@ -67,13 +67,13 @@ Open Pilot 默认使用 GitHub Issues 收集结构化反馈；如果 GitHub Disc
 - 是否使用 teacher artifacts：
 - 是否使用 J4 / J5 双板、无线、本地浏览器或通信路径：
 
-## 完成状态
+## 完成状态（Completion Status）
 
 - 准备完成但未上课 / 完成 setup / 完成部分 Lesson / 完整跑通 / 开始前阻塞 / 课堂中阻塞
 - 阻塞位置：文档路径、Mission / Lesson、步骤、表格或代码片段
 - 阻塞类型：导航 / 概念 / 接线 / 上传 / 串口观察 / teacher artifact / 时间 / 安全 / 表达 / 其他
 
-## 观察证据
+## 可观察证据（Observable Evidence）
 
 - 期望结果：
 - 实际结果：
@@ -81,20 +81,20 @@ Open Pilot 默认使用 GitHub Issues 收集结构化反馈；如果 GitHub Disc
 - 学生或教师具体困惑：
 - 文件路径和行号：
 
-## 安全与隐私
+## 安全与隐私（Safety and Privacy）
 
 - 是否出现安全疑问或险情：
 - 是否存在隐私风险：
 - 是否已脱敏：是 / 否
 
-## 建议修改
+## 建议修改（Suggested Changes）
 
 - 希望补充什么：入口说明 / checklist / 图示 / fallback 日志 / 硬件替代 / 术语解释 / 缩短 Lesson / 其他
 - 建议优先级：
 - 是否愿意进一步复测：
 ```
 
-## 严重程度定义
+## Severity Definitions（严重程度定义）
 
 | 等级 | 含义 |
 | --- | --- |
@@ -103,7 +103,7 @@ Open Pilot 默认使用 GitHub Issues 收集结构化反馈；如果 GitHub Disc
 | Minor | 表述、链接、格式、局部说明可以改进，但不阻断使用 |
 | Question | 需要 Maintainer 判断方向或范围，不一定是问题 |
 
-## 硬件 / 安全反馈请特别说明
+## Hardware / Safety Feedback Details（硬件 / 安全反馈说明）
 
 涉及硬件时，请尽量说明：
 

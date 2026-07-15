@@ -1,6 +1,6 @@
-# J1-EX-M1-L1 Output Pattern Becomes a Secret Signal
+# J1-EX-M1-L1 Output Pattern Becomes a Secret Signal（输出模式变成暗号）
 
-## Lesson Brief
+## Lesson Brief（课时简报）
 
 | 项目 | 内容 |
 | --- | --- |
@@ -13,9 +13,9 @@
 
 本节是 `J1-EX-M1 Secret Signal Light` 的第一节探索课。它只强化 J1 的 Output：同一个 LED 可以用不同亮灭节奏表达含义。它不引入输入、传感器、无线通信、加密或第二块设备。
 
-## 实验配置与预配置
+## Experiment Setup and Preconfiguration（实验配置与预配置）
 
-### 教学目标
+### Teaching Goals（教学目标）
 
 完成本节后，学生应能：
 
@@ -25,7 +25,7 @@
 4. 用码本表达 `Output Pattern → Visible Signal → Peer Interpretation`。
 5. 当同伴解码失败时，先检查节奏是否可区分，再检查程序和输出链路。
 
-### 课前准备与备用
+### Pre-class Prep and Fallback（课前准备与备用方案）
 
 - 复用 J1-M1 的 ESP32 + 外接 LED 固定电路。
 - 教师课前确认 Arduino IDE、Board / Port、GPIO 23 外接 LED、USB 供电和上传流程可用。
@@ -36,7 +36,7 @@
 
 本节只使用 USB 给 ESP32 供电。不使用独立电池、电源模块、第二个 LED、蜂鸣器、传感器、无线通信或 PC 端界面。
 
-### 固定实验配置
+### Fixed Experiment Setup（固定实验配置）
 
 | 项目 | 固定选择 |
 | --- | --- |
@@ -49,7 +49,7 @@
 | 暗号载体 | LED 亮灭节奏 |
 | 解码方式 | 同伴观察后对照纸面码本 |
 
-### 器材与备用
+### Parts and Fallback（器材与备用方案）
 
 | 器材 | 数量 | 用途 |
 | --- | --- | --- |
@@ -60,7 +60,7 @@
 | USB 数据线 | 每组 1 根，每 5 组备用 1-2 根 | 供电和上传 |
 | 暗号码本卡 | 每组 3 张以上 | 记录节奏和含义 |
 
-### 课堂结构
+### Classroom Structure（课堂结构）
 
 | 阶段 | 时间 | 目的 |
 | --- | --- | --- |
@@ -71,9 +71,9 @@
 | 同伴解码与修正 | 20 分钟 | 让同伴观察、猜测并修正节奏 |
 | 总结 | 10 分钟 | 说明输出模式怎样变成含义 |
 
-## 课堂实验流程
+## Classroom Lab Flow（课堂实验流程）
 
-### 本节问题
+### This Lesson's Question（本节问题）
 
 今天要回答的问题是：`LED 的亮灭节奏怎样变成同伴能读懂的暗号？`
 
@@ -83,7 +83,7 @@
 Output Pattern → Visible Signal → Peer Interpretation
 ```
 
-### 微知识：暗号需要约定
+### Micro Knowledge（微知识：暗号需要约定）
 
 它在本节课中的作用：帮助你理解“可见输出”和“人解释出的含义”不是同一件事。
 
@@ -91,7 +91,7 @@ Output Pattern → Visible Signal → Peer Interpretation
 
 本节不展开：密码学、二进制编码、无线通信、摩斯电码完整规则。
 
-### 任务一：确认固定输出链路
+### Task 1（任务一：确认固定输出链路）
 
 本节沿用固定外接 LED：
 
@@ -110,7 +110,7 @@ ESP32 GPIO 23 → 220Ω/330Ω Resistor → LED → GND
 | 观察的是外接 LED，不是板载 LED |
 | 本节不使用第二个 LED、蜂鸣器、传感器或无线通信 |
 
-### 任务二：先看懂短和长
+### Task 2（任务二：先看懂短和长）
 
 上传基准程序，先观察一组“短短长”的节奏。
 
@@ -146,7 +146,7 @@ void loop() {
 
 如果短和长看起来不明显，先把 long 改成 `1200`，不要增加新硬件。
 
-### 任务三：设计一条纸面码本
+### Task 3（任务三：设计一条纸面码本）
 
 每组先只设计一条暗号，不设计整套系统。
 
@@ -168,7 +168,7 @@ void loop() {
 | --- | --- | --- |
 |  |  |  |
 
-### 任务四：把码本变成程序
+### Task 4（任务四：把码本变成程序）
 
 把 `loop()` 中三次 `blinkFor(...)` 改成你的节奏。示例：
 
@@ -190,7 +190,7 @@ void loop() {
 | 第 1 轮 |  |  | 是 / 否 |  |
 | 第 2 轮 |  |  | 是 / 否 |  |
 
-### 任务五：修正暗号
+### Task 5（任务五：修正暗号）
 
 如果同伴猜错，不要立刻增加新暗号。先检查：
 
@@ -201,7 +201,7 @@ void loop() {
 | 码本写得太复杂 | 只保留 2-3 个节奏元素 |
 | LED 没按程序闪 | 回到 GPIO 23、电阻、LED、GND 和上传检查 |
 
-### 建模
+### Model（建模）
 
 完成下面模型：
 
@@ -222,7 +222,7 @@ Program Timing Rule → LED Pattern → Peer Interpretation
 同一个 LED 不只可以表示“亮”和“灭”，还可以用________表达________。
 ```
 
-## 评估信号
+## Assessment Signals（评估信号）
 
 本节通过的信号：
 
@@ -232,7 +232,7 @@ Program Timing Rule → LED Pattern → Peer Interpretation
 - 学生能根据同伴解码结果修正节奏，而不是增加硬件复杂度。
 - 学生能说明本节没有引入无线、加密或第二块设备。
 
-## 不讲什么
+## What Not To Teach（不教学内容）
 
 本节不讲：
 

@@ -1,6 +1,6 @@
-# J3-M5-L2 Add One Stability Rule
+# J3-M5-L2 Add One Stability Rule（添加一条稳定规则）
 
-## Lesson Brief
+## Lesson Brief（课时简报）
 
 | 项目 | 内容 |
 | --- | --- |
@@ -13,15 +13,15 @@
 
 本节只加入一种稳定策略：连续 3 次相同方向的判断后，才改变稳定决定。学生不比较多种算法，不改变确认次数。
 
-## 实验配置与预配置
+## Experiment Setup and Preconfiguration（实验配置与预配置）
 
 - 复用 L1 的 ESP32、光线输入、可选 LED 和 Serial Monitor。
 - 教师提供已经验证过的阈值和读数环境。
 - 学生只观察 `direct`、`count`、`stable` 字段，不改传感器接线、不调确认次数。
 
-## 课堂实验流程
+## Classroom Lab Flow（课堂实验流程）
 
-### 本节问题
+### This Lesson's Question（本节问题）
 
 今天要回答的问题是：`如果只看一次读数不可靠，系统可以怎样更谨慎？`
 
@@ -29,7 +29,7 @@
 Raw Value -> Direct Decision -> 3-Time Confirmation -> Stable Decision
 ```
 
-### 任务一：预测稳定规则
+### Task 1（任务一：预测稳定规则）
 
 本节初始 `stable=OFF`。LED 跟随 `stable`，不是每次都跟随 `direct`。
 
@@ -39,7 +39,7 @@ Raw Value -> Direct Decision -> 3-Time Confirmation -> Stable Decision
 | ON, ON, ON | ON |  |
 | OFF, OFF, ON | 可能最后变 ON |  |
 
-### 任务二：运行对比程序
+### Task 2（任务二：运行对比程序）
 
 ```cpp
 const int lightPin = 34;
@@ -111,7 +111,7 @@ void loop() {
 | 7 |  |  |  |  |  |
 | 8 |  |  |  |  |  |
 
-### 任务三：画稳定规则链路
+### Task 3（任务三：画稳定规则链路）
 
 ```text
 raw -> direct -> on/off count -> stable decision -> LED
@@ -123,7 +123,7 @@ raw -> direct -> on/off count -> stable decision -> LED
 连续 3 次确认让系统更稳定，因为 ________。
 ```
 
-## 调试提示
+## Debug Hints（调试提示）
 
 | 现象 | 先检查哪一段 |
 | --- | --- |
@@ -131,12 +131,12 @@ raw -> direct -> on/off count -> stable decision -> LED
 | `stable` 变了但 LED 不变 | 输出段或教师确认接线 |
 | 学生想改 3 次为 2 次或 5 次 | 暂停；本节固定确认次数，只观察规则效果 |
 
-## 评估信号
+## Assessment Signals（评估信号）
 
 - 学生能区分直接判断和稳定判断。
 - 学生能用计数证据说明为什么 `stable` 暂时不变。
 - 学生不会把本节扩展成平均值、滤波或参数调优课。
 
-## 不讲什么
+## What Not To Teach（不教学内容）
 
 本节不讲简单平均、窗口平均、滤波算法、统计学、确认次数优化、控制理论、复杂日志或多传感器。

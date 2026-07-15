@@ -1,12 +1,12 @@
-# J3-M4 State Machine
+# J3-M4 State Machine（状态机）
 
-## Mission Identity
+## Mission Identity（任务身份）
 
 `J3-M4 State Machine` 是 J3 的 Mission brief。它让学生看见：系统的反应不只取决于这一刻的输入，也可能取决于系统之前处在什么状态。
 
 本 Mission 用最小状态图建立“记住过去”的转换直觉，不进入形式化状态机理论。
 
-## 核心问题
+## Core Question（核心问题）
 
 系统怎样记住过去状态。
 
@@ -16,13 +16,13 @@
 - 状态变量像一张临时记录，保存系统当前处境。
 - 状态转换规则决定下一步行为。
 
-## Mission Role in Journey
+## Mission Role in Journey（任务在 Journey 中的作用）
 
 J3-M1 到 J3-M3 都主要处理“当前输入如何影响当前输出”。J3-M4 增加唯一新的工程关系：系统当前反应还可能取决于它之前处在什么状态。
 
 本 Mission 为 J3-M5 Noise and Stability 做准备。学生在这里应先理解状态是一种临时记录，再去理解稳定规则为什么也需要比较当前读数、过去记录和输出决定。
 
-## System Model
+## System Model（系统模型）
 
 ```text
 Input Event + Current State → Next State → Output Behavior
@@ -35,7 +35,7 @@ Button Press + LED Off → LED On
 Button Press + LED On → LED Off
 ```
 
-## Experiment Definition
+## Experiment Definition（实验定义）
 
 默认实验是一个按钮控制 LED 在开 / 关两种状态之间切换。教师提前准备可工作的 ESP32 示例：按钮抖动、长按和重复读数已在教师代码或教师演示层处理成“一次按钮事件”；每次识别一次按钮事件后，程序更新一个状态变量，并让 LED 显示当前状态。
 
@@ -49,20 +49,20 @@ Button Press + LED On → LED Off
 
 当前已补齐本 Mission 的三节 Lesson 正文：`J3-M4-L1`、`J3-M4-L2`、`J3-M4-L3`。
 
-## Learning Boundaries
+## Learning Boundaries（学习边界）
 
 本 Mission 只处理两个状态的切换，例如开 / 关。不同时推进多状态菜单、复杂计时、去抖算法或事件队列。
 
 学生不需要背“有限状态机”定义。只要能画出状态如何切换，并解释为什么同一个按钮可以让灯亮也可以让灯灭，就达成本 Mission 目标。
 
-## 课堂表达
+## Classroom Wording（课堂表述）
 
 - 状态 = 系统现在记住的情况，例如灯现在是亮还是灭。
 - 输入事件 = “发生了一次”的动作，例如按了一下，而不是一直按住。
 - 下一状态 = 这次动作之后，系统要记成的新情况。
 - 状态图 = 用箭头画出“现在在哪里，下一步去哪里”。
 
-## HW Kit / Hardware Contract
+## HW Kit / Hardware Contract（硬件套件 / 硬件契约）
 
 本 Mission 引用 `docs/03-Hardware-Kit.md` 中的 ESP32 微控制器包和基础元件组。
 
@@ -101,7 +101,7 @@ Button Press + LED On → LED Off
 
 当前硬件已经足够暴露本 Mission 的工程关系：一个输入事件结合当前状态后改变下一状态，并通过 LED 显示结果。Mission 不引入传感器、蜂鸣器、舵机或通信设备，避免把状态思想和新硬件负担叠加。
 
-## Observable Evidence
+## Observable Evidence（可观察证据）
 
 | 证据 | 说明 |
 | --- | --- |
@@ -110,7 +110,7 @@ Button Press + LED On → LED Off
 | 下一状态 | 按一次后 LED 是否切换到预期状态 |
 | 连续输入记录 | 连续按两次或三次后，状态是否符合状态图预测 |
 
-## Expected Outcomes
+## Expected Outcomes（预期产出）
 
 完成本 Mission 后，学生应能：
 
@@ -120,7 +120,7 @@ Button Press + LED On → LED Off
 - 用两状态图表达状态转换关系。
 - 反应不对时，检查输入事件、状态记录和输出是否匹配。
 
-## Assessment Signals
+## Assessment Signals（评估信号）
 
 | 能力 | 可观察表现 | 证据 |
 | --- | --- | --- |
@@ -130,7 +130,7 @@ Button Press + LED On → LED Off
 | Debug | 能区分按钮没被读到、状态没更新、LED 输出不对 | 故障定位图 |
 | Transfer | 能举出其他“按一次切换状态”的例子 | 简短说明 |
 
-## Lesson Decomposition
+## Lesson Decomposition（课时拆解）
 
 本 Mission 已展开为三节 Lesson。三节 Lesson 仍保持两状态、一次输入事件和分段调试边界。
 
@@ -140,13 +140,13 @@ Button Press + LED On → LED Off
 | J3-M4-L2 Predict Several Steps | 连续输入可以用状态图预测 | 连续输入预测表 | 不加入多状态菜单或复杂计时 |
 | J3-M4-L3 Debug the Wrong State | 只区分输入事件没稳定、状态变量没更新或输出不对 | 状态故障定位图 | 不讲去抖算法、事件队列或中断 |
 
-## Learning Flow Skeleton
+## Learning Flow Skeleton（学习流程骨架）
 
-### Question
+### Question（问题）
 
 从一个可观察问题开始：为什么同样按一下按钮，有时灯亮，有时灯灭。
 
-### Predict
+### Predict（预测）
 
 学生在按按钮前先预测：
 
@@ -154,7 +154,7 @@ Button Press + LED On → LED Off
 - 如果当前灯是亮的，按一下会怎样。
 - 连续按两次后，灯应回到什么状态。
 
-### Observe
+### Observe（观察）
 
 学生观察：
 
@@ -162,7 +162,7 @@ Button Press + LED On → LED Off
 - LED 当前是亮还是灭。
 - 每次输入后，系统状态是否按规则切换。
 
-### Experiment
+### Experiment（实验）
 
 每次只改变一个关键变量：
 
@@ -172,7 +172,7 @@ Button Press + LED On → LED Off
 
 不要同时加入新传感器、计时器、多状态输出或让学生自己处理按钮去抖。
 
-### Model
+### Model（建模）
 
 本 Mission 至少产出一张状态转换图：
 
@@ -188,7 +188,7 @@ Button Press + LED On → LED Off
 | 灭 | 按一下 | 亮 | LED 亮 |
 | 亮 | 按一下 | 灭 | LED 灭 |
 
-### Challenge
+### Challenge（挑战）
 
 挑战应迁移状态思想，而不是增加复杂硬件。
 
@@ -200,7 +200,7 @@ Button Press + LED On → LED Off
 
 挑战仍保留两状态切换。“按住”和“按一下”的差异只用可观察现象讨论，不展开去抖算法。
 
-### Summary
+### Summary（总结）
 
 学生应能说明：
 
@@ -209,7 +209,7 @@ Button Press + LED On → LED Off
 - LED 显示的是系统状态的结果。
 - 如果反应不对，可以检查输入事件、当前状态和转换规则。
 
-## 关键模型产物
+## Key Model Artifacts（关键模型产物）
 
 | 模型产物 | 用途 | 最小形式 |
 | --- | --- | --- |
@@ -218,7 +218,7 @@ Button Press + LED On → LED Off
 | 预测记录 | 记录连续输入前的判断 | 简短表格 |
 | 转换故障定位图 | 支持调试 | 输入事件、状态、输出 |
 
-## Extensions and Non-goals
+## Extensions and Non-goals（扩展与非目标）
 
 本 Mission 暂不讲：
 

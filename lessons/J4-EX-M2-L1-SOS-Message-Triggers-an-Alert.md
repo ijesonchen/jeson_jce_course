@@ -1,6 +1,6 @@
-# J4-EX-M2-L1 SOS Message Triggers an Alert
+# J4-EX-M2-L1 SOS Message Triggers an Alert（求救信号（SOS）消息触发警报）
 
-## Lesson Brief
+## Lesson Brief（课时简报）
 
 | 项目 | 内容 |
 | --- | --- |
@@ -21,9 +21,9 @@ Remote Beacon State → BEACON Message → Receiver Interpretation → Alert Fee
 
 本节不做真实救援系统，不接震动 / 倾斜传感器，不使用无线、GPS、云服务、手机 App 或第三块设备。
 
-## 实验配置与预配置
+## Experiment Setup and Preconfiguration（实验配置与预配置）
 
-### 教学目标
+### Teaching Goals（教学目标）
 
 完成本节后，学生应能：
 
@@ -33,7 +33,7 @@ Remote Beacon State → BEACON Message → Receiver Interpretation → Alert Fee
 4. 用表格记录 `BEACON:OK` 和 `BEACON:SOS` 两种状态的发送、接收、解释和反馈。
 5. 当反馈不符合预期时，沿发送端、消息、连接、接收端、解释规则、输出反馈分段检查。
 
-### 课前准备与备用
+### Pre-class Prep and Fallback（课前准备与备用方案）
 
 - 准备两块 ESP32 DevKit 或课堂统一 ESP32 开发板，并贴上 `Beacon Sender`、`Base Receiver` 标签。
 - 两块 ESP32 都使用 USB 数据线供电、上传程序和观察 Serial Monitor。
@@ -46,7 +46,7 @@ Remote Beacon State → BEACON Message → Receiver Interpretation → Alert Fee
 
 本节默认不接按钮、震动传感器、倾斜传感器、GPS、蜂鸣器、OLED 或无线模块。学生不现场配置无线，不更换协议，不改引脚。
 
-### 固定实验配置
+### Fixed Experiment Setup（固定实验配置）
 
 | 项目 | 固定选择 |
 | --- | --- |
@@ -75,7 +75,7 @@ Beacon Sender GND ↔ Base Receiver GND
 Sender 5V / VIN / 3V3 ↔ Receiver 5V / VIN / 3V3
 ```
 
-### 器材与备用
+### Parts and Fallback（器材与备用方案）
 
 | 器材 / 工具 | 数量 | 用途 |
 | --- | --- | --- |
@@ -86,7 +86,7 @@ Sender 5V / VIN / 3V3 ↔ Receiver 5V / VIN / 3V3
 | 角色标签纸 | 每组 2 张 | 标记发送端和接收端 |
 | 可选 LED + 220Ω / 330Ω 电阻 | 教师预接或演示用 | 接收端 `SOS` 短反馈 |
 
-### 双日志观察协议
+### Dual-log Observation Protocol（双日志观察协议）
 
 本节的证据必须同时包含发送端和接收端。Serial Monitor 是观察窗口，不是本节的“基地接收端”。
 
@@ -98,7 +98,7 @@ Sender 5V / VIN / 3V3 ↔ Receiver 5V / VIN / 3V3
 
 如果不能同时打开两个 Serial Monitor，教师按“先 Sender Log，后 Receiver Log”的顺序展示同一轮证据。学生记录表必须同时写下 `SENT:`、`RECEIVED:` 和 `action=`。
 
-### 课堂结构
+### Classroom Structure（课堂结构）
 
 | 阶段 | 时间 | 目的 |
 | --- | --- | --- |
@@ -109,9 +109,9 @@ Sender 5V / VIN / 3V3 ↔ Receiver 5V / VIN / 3V3
 | 建模与调试 | 15 分钟 | 完成消息触发反馈链路和分段检查表 |
 | 总结与小挑战 | 10 分钟 | 用自己的话说明消息如何触发接收端反馈 |
 
-## 课堂实验流程
+## Classroom Lab Flow（课堂实验流程）
 
-### 本节问题
+### This Lesson's Question（本节问题）
 
 今天要回答的问题是：`远端状态怎样通过消息触发接收端反馈？`
 
@@ -131,13 +131,13 @@ BEACON:SOS
 
 接收端读到消息后，再决定显示 `STANDBY` 还是 `ALERT`。
 
-### 微知识：消息触发反馈
+### Micro Knowledge（微知识：消息触发反馈）
 
 它在本节课中的作用：帮助你区分“收到一串文字”和“根据文字做出反馈”。
 
 `BEACON:SOS` 本身只是一条消息。接收端必须先读到它，再按照教师预配置的解释规则判断：如果消息等于 `BEACON:SOS`，就输出 `action=ALERT`；如果消息等于 `BEACON:OK`，就输出 `action=STANDBY`。今天不展开 UART 数据帧、无线协议、定位系统或真实救援流程。
 
-### 任务一：认识固定消息路径
+### Task 1（任务一：认识固定消息路径）
 
 请先指出实验台上的五个部分：
 
@@ -151,7 +151,7 @@ BEACON:SOS
 
 本节不要把 USB Serial Monitor 当成“接收端”。它只是帮助人看见两块 ESP32 各自打印了什么。
 
-### 任务二：上传或打开教师预配置程序
+### Task 2（任务二：上传或打开教师预配置程序）
 
 发送端使用下面程序。课堂中学生只需要知道可以输入 `OK` 或 `SOS` 的位置；不修改引脚、速率、协议或消息格式。
 
@@ -246,7 +246,7 @@ void loop() {
 
 打开两端 Serial Monitor，速率都设为 `9600`。发送端窗口如果要输入命令，只输入 `OK` 或 `SOS`，不要输入 `BEACON:SOS`，也不要改成其他状态词。这里的输入只是给 `Beacon Sender` ESP32 的控制命令；它改变的是发送端程序里的 `beaconState`，Serial Monitor 仍只是控制和观察窗口，不是远端状态本身，也不是基地接收端。
 
-### 任务三：先观察 `BEACON:OK`
+### Task 3（任务三：先观察 `BEACON:OK` 消息）
 
 先不要切换到 SOS。让发送端保持默认 `OK`，观察两端日志。
 
@@ -260,7 +260,7 @@ void loop() {
 
 如果接收端没有日志，先不要改无线、协议或引脚。本节默认没有无线，先请教师按固定图检查 UART 线和 GND。
 
-### 任务四：先预测，再触发 `BEACON:SOS`
+### Task 4（任务四：先预测，再触发 `BEACON:SOS` 消息）
 
 在发送端 Serial Monitor 输入 `SOS` 前，先写预测。
 
@@ -278,7 +278,7 @@ void loop() {
 - 不把消息改成 `HELP`、`MOVED`、`GPS` 或其他自定义词。
 - 不拔插 TX/RX/GND；如怀疑连接问题，请教师按固定图检查。
 
-### 任务五：把消息和反馈对应起来
+### Task 5（任务五：把消息和反馈对应起来）
 
 完成状态解释表：
 
@@ -293,7 +293,7 @@ void loop() {
 基地端出现 ALERT，不是因为它看见了真实危险，而是因为 ________。
 ```
 
-### 可选教师演示：接收端 LED 短反馈
+### Optional Teacher Demo（可选教师演示：接收端 LED 短反馈）
 
 如果教师课前已经把接收端 LED 接好，可以让 `BEACON:SOS` 触发 LED 短闪。这个演示只把 `action=ALERT` 变得更容易看见，不改变本节模型。
 
@@ -313,7 +313,7 @@ LED 负极 → Receiver GND
 
 教师可在接收端 `BEACON:SOS` 分支中加入短闪函数；学生本节不把 LED 代码作为必做内容。
 
-### 建模
+### Model（建模）
 
 请补完整本节链路图：
 
@@ -348,7 +348,7 @@ Remote Beacon State → BEACON Message → Receiver Interpretation → Alert Fee
 | 解释规则 | `action=STANDBY` / `action=ALERT` | 接收端是否把 `SOS` 解释成 `ALERT` |
 | 输出反馈 | 串口日志；可选 LED 短闪 | LED 若不亮，先以串口判断，再查 LED 链路 |
 
-### 调试
+### Debug（调试）
 
 如果没有看到预期反馈，不直接说“救援系统坏了”。按下面顺序检查：
 
@@ -368,7 +368,7 @@ Remote Beacon State → BEACON Message → Receiver Interpretation → Alert Fee
 
 不要通过改无线配置、换协议、接传感器或试新引脚来“修复”本节问题。本节只定位固定链路中的哪一段没有按预期工作。
 
-### 小挑战
+### Challenge（挑战）
 
 按课堂进度选择一个，不要求全部完成。
 
@@ -378,7 +378,7 @@ Remote Beacon State → BEACON Message → Receiver Interpretation → Alert Fee
 
 挑战只围绕 `BEACON:OK` / `BEACON:SOS` 两种消息，不新增第三种状态、不改协议、不接传感器、不启用无线。
 
-### 总结
+### Summary（总结）
 
 请用自己的话完成三句话：
 
@@ -394,7 +394,7 @@ Remote Beacon State → BEACON Message → Receiver Interpretation → Alert Fee
 
 今天不是为了做真实救援设备。今天只看见一个通信系统里的关键关系：远端状态可以写成消息，另一端读到并解释这条消息后，才产生反馈。
 
-## 评估信号
+## Assessment Signals（评估信号）
 
 本节通过的信号：
 
@@ -406,7 +406,7 @@ Remote Beacon State → BEACON Message → Receiver Interpretation → Alert Fee
 - 学生能画出 `Remote Beacon State → BEACON Message → Receiver Interpretation → Alert Feedback`。
 - 学生遇到异常时能沿发送、消息、接收、解释、输出分段检查。
 
-## 不讲什么
+## What Not To Teach（不教学内容）
 
 本节不讲：
 

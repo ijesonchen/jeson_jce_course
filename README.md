@@ -1,4 +1,4 @@
-# Junior Computer Engineering
+# Junior Computer Engineering（少年计算机工程）
 
 Build Engineers, Not Tool Users.
 
@@ -8,7 +8,7 @@ Build Engineers, Not Tool Users.
 
 课程最重要的目标不是让学生学会某块开发板或某个 API，而是培养工程师思维：观察真实系统，提出问题，建立模型，收集证据，定位故障，并逐步改进设计。
 
-## Current Status
+## Current Status（当前状态）
 
 | 项目 | 状态 |
 | --- | --- |
@@ -21,7 +21,7 @@ Build Engineers, Not Tool Users.
 | 未纳入完成态 | 完整教师包、真实 Pilot use；后续范围变化仍需 Human 另行授权 |
 | Pilot use | 最小试用材料已准备；真实试用尚未开始 |
 
-## Start Here
+## Start Here（从这里开始）
 
 | 读者 | 建议入口 |
 | --- | --- |
@@ -33,7 +33,7 @@ Build Engineers, Not Tool Users.
 | 教师 / pilot reviewer | `PILOT_USE_GUIDE.md`、`docs/05-Teacher-Trial-Guide.md`、`trial-packages/v0.5-open-pilot/README.md` |
 | Maintainer Agent | `AGENTS.md`、`workflow/PROJECT_WORKFLOW.md`；内部完整仓库另有 maintainer handover |
 
-## Public Feedback
+## Public Feedback（公开反馈）
 
 本项目以 Open Pilot / Public Feedback Release 形式在 GitHub 公开收集反馈。公开版本采用 `v0.5-open-pilot`，以干净 public snapshot 发布，不同步内部 Git 历史。
 
@@ -41,7 +41,7 @@ Build Engineers, Not Tool Users.
 
 GitHub Issues 是默认反馈入口；PR 可以作为 proposal。被接受的 PR 先导回内部 source repo，经过 review / check 后，再通过下一次公开快照发布。
 
-## Course Map
+## Course Map（课程地图）
 
 | 区域 | 内容 |
 | --- | --- |
@@ -55,7 +55,7 @@ GitHub Issues 是默认反馈入口；PR 可以作为 proposal。被接受的 PR
 
 课程正文与主要文档以 Markdown 为主；teacher artifacts、workflow checks 和 hooks 是配套支持文件。`README.md` 只作为入口，不承载课程设计讨论。
 
-## Collaboration Model
+## Collaboration Model（协作模型）
 
 本课程由 Human 和 Agent 交互协作完成。Human 负责阶段 gate、范围变化、Frozen Decisions、release identity 和 Pilot use 批准；Agent 负责在限定范围内执行 Author → Review → Revise → Check、维护 summary 和状态留痕。
 

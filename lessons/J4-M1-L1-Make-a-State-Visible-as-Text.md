@@ -1,6 +1,6 @@
-# J4-M1-L1 Make a State Visible as Text
+# J4-M1-L1 Make a State Visible as Text（让状态变成可见文字）
 
-## Lesson Brief
+## Lesson Brief（课时简报）
 
 | 项目 | 内容 |
 | --- | --- |
@@ -11,9 +11,9 @@
 | 硬件基线 | 见 `../docs/03-Hardware-Kit.md` |
 | ESP32 Arduino IDE 入门 | 见 `../docs/04-ESP32-Arduino-IDE-Quickstart.md` |
 
-## 实验配置与预配置
+## Experiment Setup and Preconfiguration（实验配置与预配置）
 
-### 教学目标
+### Teaching Goals（教学目标）
 
 完成本节后，学生应能：
 
@@ -23,7 +23,7 @@
 4. 画出 `系统状态（System State）→ 文本消息 → 接收方解释`。
 5. 当消息没有出现或含义不清时，先检查状态文字、打印代码、上传结果、Serial Monitor 和 `9600` 设置。
 
-### 课前准备与备用
+### Pre-class Prep and Fallback（课前准备与备用方案）
 
 - 确认 Arduino IDE、ESP32 board package、Board / Port 和 Serial Monitor 可用。
 - 准备一套能稳定打印 `STATE:ON` 的 ESP32 示例工程。
@@ -33,7 +33,7 @@
 - 本节不新增外接 LED、按钮、传感器、第二块 ESP32、无线连接、网页、Raspberry Pi 或云服务。
 - 课堂 PC 只作为上传程序和观察 Serial Monitor 的工具，不作为本节需要建模的通用计算设备。
 
-### 固定实验配置
+### Fixed Experiment Setup（固定实验配置）
 
 本节使用一块 ESP32 和 Arduino IDE Serial Monitor，避免把学习负担放在新接线或新设备上。
 
@@ -56,7 +56,7 @@ flowchart LR
   PC --> MONITOR[Arduino IDE Serial Monitor 9600]
 ```
 
-### 器材与备用
+### Parts and Fallback（器材与备用方案）
 
 | 器材 / 工具 | 数量 | 用途 |
 | --- | --- | --- |
@@ -65,7 +65,7 @@ flowchart LR
 | USB 数据线 | 每组 1 根，每 5 组备用 1–2 根 | 供电、上传程序、观察串口文字 |
 | Arduino IDE Serial Monitor | 每台课堂电脑 1 个 | 观察消息 |
 
-### 安全与课堂管理
+### Safety and Classroom Management（安全与课堂管理）
 
 - 只使用 USB 给 ESP32 供电，不使用独立电源、电池盒或电源模块。
 - 学生不插拔开发板芯片，不新增跳线或外接电路。
@@ -73,7 +73,7 @@ flowchart LR
 - 每次只修改 `stateText` 一处，再重新上传和观察。
 - 如果上传失败或端口异常，先记录现象，再请教师确认 USB 数据线、Board / Port 和开发板。
 
-### 课堂结构
+### Classroom Structure（课堂结构）
 
 | 阶段 | 时间 | 目的 |
 | --- | --- | --- |
@@ -84,15 +84,15 @@ flowchart LR
 | 建模与调试 | 20 分钟 | 画状态到消息图，处理没有消息或含义不清 |
 | 总结 | 10 分钟 | 用自己的话说明状态怎样变成消息 |
 
-## 课堂实验流程
+## Classroom Lab Flow（课堂实验流程）
 
-### 本节问题
+### This Lesson's Question（本节问题）
 
 今天要回答的问题是：`系统状态怎样变成一条可被接收方解释的文本消息？`
 
 在 J1-M4 中，Serial Monitor 曾经作为显示输出窗口。到了 J4，我们换一个角度看它：ESP32 是发送方，窗口暂时帮助我们观察接收方能看到的消息。重点不是学习更多 Serial API，而是看见状态、消息和解释之间的关系。
 
-### 固定消息路径
+### Fixed Message Path（固定消息路径）
 
 本节的最小消息路径是：
 
@@ -106,7 +106,7 @@ flowchart LR
 ESP32 程序中的状态 → Serial 打印出的文字 → 人按约定理解这条消息
 ```
 
-### 微知识：消息和接收方
+### Micro Knowledge（微知识：消息和接收方）
 
 它在本节课中的作用：帮助你把一行串口文字看成系统发出的一条消息。
 
@@ -114,7 +114,7 @@ ESP32 程序中的状态 → Serial 打印出的文字 → 人按约定理解这
 
 本节不展开：完整串口协议、无线通信、协议栈、设备地址、网络连接。
 
-### 任务一：观察基准消息
+### Task 1（任务一：观察基准消息）
 
 先使用这段程序：
 
@@ -148,7 +148,7 @@ void loop() {
 | 接收方观察窗口是什么 |  |
 | 我认为这条消息表示什么状态 |  |
 
-### 任务二：先预测，再改变状态文字
+### Task 2（任务二：先预测，再改变状态文字）
 
 本节只修改第一行：
 
@@ -172,7 +172,7 @@ String stateText = "ON";
 
 如果 IDE 出现红色报错，先检查刚改过的第一行是不是少了双引号或分号。
 
-### 任务三：建立最小消息约定
+### Task 3（任务三：建立最小消息约定）
 
 接收方不能只看到文字，还要知道这条文字代表什么。用表格写出本节的约定：
 
@@ -188,7 +188,7 @@ String stateText = "ON";
 
 本节只先看到“状态可以写成文本消息”。下一节再专门设计更清楚的消息格式。
 
-### 建模
+### Model（建模）
 
 请把今天的模型补完整：
 
@@ -208,7 +208,7 @@ String stateText = "ON";
 
 今天的关键不是 Serial Monitor 这个工具，而是：系统状态可以被写成一条可解释的文本消息。
 
-### 调试
+### Debug（调试）
 
 如果没有看到预期消息，按下面顺序检查：
 
@@ -228,7 +228,7 @@ String stateText = "ON";
 
 每次只改一处，再观察消息是否恢复或变清楚。
 
-### 小挑战
+### Challenge（挑战）
 
 按课堂进度选择一个，不要求全部完成。
 
@@ -238,7 +238,7 @@ String stateText = "ON";
 
 挑战只改变状态文字，不新增硬件、不改速率、不进入无线通信或第二块 ESP32。
 
-### 总结
+### Summary（总结）
 
 请完成三句话：
 
@@ -254,7 +254,7 @@ String stateText = "ON";
 
 系统输出不一定是灯光、声音或动作，也可以是一条让接收方理解状态的文本消息。
 
-## 评估信号
+## Assessment Signals（评估信号）
 
 本节通过的信号：
 
@@ -265,7 +265,7 @@ String stateText = "ON";
 - 学生能画出 `系统状态（System State）→ 文本消息 → 接收方解释`。
 - 学生看不到消息时能提出至少两个分段检查点。
 
-## 不讲什么
+## What Not To Teach（不教学内容）
 
 本节不讲：
 

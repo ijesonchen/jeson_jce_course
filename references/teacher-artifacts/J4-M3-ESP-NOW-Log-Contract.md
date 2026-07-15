@@ -1,8 +1,8 @@
-# J4-M3 Teacher Artifact: ESP-NOW Log Contract
+# J4-M3 Teacher Artifact: ESP-NOW Log Contract（教师材料：ESP-NOW 日志契约）
 
 This teacher artifact fixes the runnable default path for `J4-M3 Wireless Signal`. It is teacher-facing. Students should see the Serial Monitor evidence and the small editable message line, not the wireless setup code.
 
-## Selected Implementation
+## Selected Implementation（选定实现）
 
 | Item | Fixed Choice |
 | --- | --- |
@@ -18,7 +18,7 @@ This teacher artifact fixes the runnable default path for `J4-M3 Wireless Signal
 
 The default teacher sketches use ESP-NOW broadcast filtered by `pairId`. This avoids classroom-time MAC address copying while keeping the student-facing model as one labeled Sender and one labeled Receiver. Both logs must show the same `seq` for the same message round.
 
-## Required Sender Log
+## Required Sender Log（必需发送端日志）
 
 The Sender sketch prints one group of evidence per send attempt:
 
@@ -38,7 +38,7 @@ SENT:SKIPPED seq=1 STATE:ON
 
 `CONNECTION:READY` means the teacher-verified local wireless example is in the normal classroom state for this pair. It is not a guarantee of internet access, router access, cloud access, or production reliability.
 
-## Required Receiver Log
+## Required Receiver Log（必需接收端日志）
 
 The Receiver sketch prints each accepted message:
 
@@ -62,7 +62,7 @@ RECEIVED:seq=3 STATUS:ON
 INTERPRET:seq=3 NO_MATCH
 ```
 
-## Teacher Setup Steps
+## Teacher Setup Steps（教师设置步骤）
 
 1. Open `references/teacher-artifacts/j4-m3-esp-now-receiver/j4-m3-esp-now-receiver.ino`.
 2. Confirm `pairId` is the group pair id, for example `PAIR01`, then upload it to the board labeled `Receiver`.
@@ -80,7 +80,7 @@ Receiver: INTERPRET:seq=1 STATE_IS_ON
 
 7. Keep one known-good pair or a known-good log sample for recovery.
 
-## Recovery Steps
+## Recovery Steps（恢复步骤）
 
 Use this order during class:
 
@@ -91,7 +91,7 @@ Use this order during class:
 5. If `CONNECTION:NOT_READY` appears, confirm `simulateConnectionNotReady = false`, re-upload the normal Sender sketch, or use the backup pair. Students record the evidence but do not modify wireless setup.
 6. If the wireless environment is unreliable, switch to the verified two-log sample and continue the model lesson.
 
-## Student Boundary
+## Student Boundary（学生边界）
 
 Students may change only the variable named by the current Lesson task.
 

@@ -1,8 +1,8 @@
-# Repository Documentation Map
+# Repository Documentation Map（仓库文档地图）
 
 本文档是仓库级文档地图。它回答“不同读者应该从哪里开始”，不替代 `README.md` 的入口职责，不替代 `COURSE_STATUS.md` 的阶段判断，也不替代 `PROJECT_CONTEXT.md` 的冻结决策。
 
-## Start Here
+## Start Here（从这里开始）
 
 | 读者 | 入口 | 目的 |
 | --- | --- | --- |
@@ -14,7 +14,7 @@
 | 教师 / pilot reviewer | `PILOT_USE_GUIDE.md`、`docs/05-Teacher-Trial-Guide.md`、`trial-packages/v0.5-open-pilot/README.md`、`docs/03-Hardware-Kit.md`、`docs/04-ESP32-Arduino-IDE-Quickstart.md` | 判断 ready-for-pilot 状态、硬件准备、风险和试用边界 |
 | Maintainer Agent | `AGENTS.md`、`workflow/PROJECT_WORKFLOW.md`；内部完整仓库另读 maintainer handover | 恢复上下文、遵守多 agent workflow、避免误切阶段 |
 
-## Source Of Truth
+## Source Of Truth（权威来源）
 
 | 文件 | 职责 | 注意 |
 | --- | --- | --- |
@@ -27,7 +27,7 @@
 | `workflow/Authoring-Guide.md` | How to write：如何写可教、可 review、可迭代的 Mission / Lesson | 这是课程写作规则，归入 workflow 是为了和协作流程集中维护 |
 | `workflow/PROJECT_WORKFLOW.md` | How to collaborate：Human + Agent 如何分工、review、revise、check | 不承载课程理念正文 |
 
-## Open Pilot Materials
+## Open Pilot Materials（公开试用材料）
 
 | 文件 | 职责 | 注意 |
 | --- | --- | --- |
@@ -39,7 +39,7 @@
 | `workflow/public-export-manifest.txt` | 公开快照白名单 | 只导出列入 manifest 的路径 |
 | `workflow/checks/docs-check.py` | 公开快照检查入口 | public snapshot 使用 `python3 workflow/checks/docs-check.py --public` |
 
-## Course Artifacts
+## Course Artifacts（课程产物）
 
 | 目录 | 内容 |
 | --- | --- |
@@ -54,13 +54,13 @@
 
 当前 completion scope 以 `COURSE_STATUS.md` 为准：J1-J5 主线 Lesson 已完成，10 个 EX Mission 已按单节探索任务完成；最小 Pilot use 材料已准备，真实试用尚未发生。改变 EX Mission 的单节探索形态需 Human 另行授权。
 
-## Stage Evidence
+## Stage Evidence（阶段证据）
 
 | 文件 | 当前定位 |
 | --- | --- |
 | `reviews/REVIEW_LOG.md` | 公开快照中是 public review index；内部完整仓库中是长期审计索引 |
 
-## Public Workflow Scope
+## Public Workflow Scope（公开工作流范围）
 
 Open Pilot 公开轻量 workflow：
 
@@ -73,7 +73,7 @@ Open Pilot 公开轻量 workflow：
 
 不公开内部维护文件：maintainer handover、owners、change template、hooks、release automation scripts 和详细操作流水。
 
-## References
+## References（参考材料）
 
 | 文件 / 目录 | 用途 | Source-of-truth 边界 |
 | --- | --- | --- |
@@ -82,7 +82,7 @@ Open Pilot 公开轻量 workflow：
 | internal historical reviews | v0.3 / v0.5 等历史 review | 内部完整仓库保留；公开快照只保留 public-safe 摘要 |
 | `references/teacher-artifacts/` | J4-M3 / J4-M4 等教师预配置 artifact、contract 和 sketch | 需要和 `docs/03-Hardware-Kit.md` 的 teacher artifact 表一起看 |
 
-## Reviews
+## Reviews（评审）
 
 | 类型 | 说明 |
 | --- | --- |
@@ -91,7 +91,7 @@ Open Pilot 公开轻量 workflow：
 
 Open Pilot 公开快照只保留 public-safe review index，具体见 `reviews/README.md` 和 `workflow/public-export-manifest.txt`。详细 lesson / batch review 和临时本地维护记录不进入公开材料。
 
-## Human Confirmation Items
+## Human Confirmation Items（人工确认事项）
 
 以下事项不要在未确认前自动执行：
 
@@ -103,7 +103,7 @@ Open Pilot 公开快照只保留 public-safe review index，具体见 `reviews/R
 - 合并或拆分 `PROJECT_CONTEXT.md`、`docs/00-Course-Overview.md`、`docs/01-Blueprint.md`。
 - 让 Raspberry Pi、Arduino / Pico、MicroPython 或摄像头进入 Foundation 默认主线。
 
-## Do Not Infer
+## Do Not Infer（不要推断）
 
 - 不要从内部历史 review 推断 J3-J5 仍未完成；当前完成态见 `COURSE_STATUS.md`。
 - 不要从 ready-for-pilot 或试用材料已准备推断真实 Pilot use 已经开始；实际试用仍需单独确认和记录。

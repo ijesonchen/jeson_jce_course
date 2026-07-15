@@ -1,6 +1,6 @@
-# J2-M2-L1 Light Becomes a Number
+# J2-M2-L1 Light Becomes a Number（光线变成数字）
 
-## Lesson Brief
+## Lesson Brief（课时简报）
 
 | 项目 | 内容 |
 | --- | --- |
@@ -11,9 +11,9 @@
 | 硬件基线 | 见 `../docs/03-Hardware-Kit.md` |
 | ESP32 Arduino IDE 入门 | 见 `../docs/04-ESP32-Arduino-IDE-Quickstart.md` |
 
-## 实验配置与预配置
+## Experiment Setup and Preconfiguration（实验配置与预配置）
 
-### 教学目标
+### Teaching Goals（教学目标）
 
 完成本节后，学生应能：
 
@@ -23,7 +23,7 @@
 4. 用表格记录明亮、半遮挡、遮挡三种情境下的读数。
 5. 画出 `Light Change → Light Sensor → Input Reading → Program Read`。
 
-### 课前准备与备用
+### Pre-class Prep and Fallback（课前准备与备用方案）
 
 - 确认 Arduino IDE、开发板驱动、上传程序和 Serial Monitor（串口监视器，也就是本课的数字观察窗口）可用。
 - 准备一套可工作的 ESP32 + 光线输入演示系统。
@@ -34,7 +34,7 @@
 
 本节不比较不同光线模块、不同阻值或不同分压方向。读数变大或变小以本节固定接法为准。
 
-### 实验配置
+### Experiment Setup（实验配置）
 
 | 项目 | 固定选择 |
 | --- | --- |
@@ -48,7 +48,7 @@
 
 如果光线模块同时有 `AO` 和 `DO`，本节只使用 `AO` 或标为 `Signal` 的模拟输出端。不要把数字输出端、比较阈值或模块电位器引入本节。
 
-### 器材与备用
+### Parts and Fallback（器材与备用方案）
 
 | 器材 | 数量 | 用途 |
 | --- | --- | --- |
@@ -60,7 +60,7 @@
 | 手电筒或台灯 | 每班备用 5–10 个 | 教师控制光源，避免学生照射眼睛 |
 | 备用 ESP32 板 | 1–2 块 | 处理开发板故障 |
 
-### 课堂结构
+### Classroom Structure（课堂结构）
 
 | 阶段 | 时间 | 目的 |
 | --- | --- | --- |
@@ -71,21 +71,21 @@
 | 建模与表达 | 20 分钟 | 完成读数表和输入链路图 |
 | 总结与小挑战 | 10 分钟 | 用自己的话解释“光变成数字” |
 
-## 课堂实验流程
+## Classroom Lab Flow（课堂实验流程）
 
-### 本节问题
+### This Lesson's Question（本节问题）
 
 今天要回答的问题是：`光线怎样变成程序可以读到的数字？`
 
 程序不会真的像眼睛一样看见光。它只能通过一个输入设备读到一个数字。我们要观察：当传感器周围变亮或变暗时，Serial Monitor 里的数字怎样变化。
 
-### 微知识：输入读数
+### Micro Knowledge（微知识：输入读数）
 
 输入读数是程序从输入引脚读到的数字。光线本身不会直接进入程序，光线传感器会把周围明暗变化变成 ESP32 可以读取的变化。本节使用 GPIO 34 读取这个变化，再用 Serial Monitor 显示出来。数字的方向以本节固定接法为准：老师会告诉你遮挡后数字通常变大还是变小。
 
 本节不展开：光敏材料原理、ADC 完整机制、电压分压推导、不同模块差异。
 
-### 任务一：认识固定输入链路
+### Task 1（任务一：认识固定输入链路）
 
 本节使用固定连接：
 
@@ -105,7 +105,7 @@ Light Change → Light Sensor → GPIO 34 Input Reading → Program Read
 
 请先圈出这条链路里的输入设备：____。
 
-### 输入检查表
+### Input Checklist（输入检查表）
 
 | 检查项 | 是 / 否 |
 | --- | --- |
@@ -118,7 +118,7 @@ Light Change → Light Sensor → GPIO 34 Input Reading → Program Read
 | Serial Monitor 速率是 `9600` |
 | 教师确认无误后，再连接 USB；不使用外接电池或电源模块 |
 
-### 任务二：上传最小程序
+### Task 2（任务二：上传最小程序）
 
 今天先只看一个读数。重点是这一行：
 
@@ -148,7 +148,7 @@ void loop() {
 
 如果没有数字，先请老师确认 Serial Monitor 是否打开、Board / Port 是否正确、程序是否上传成功。Serial Monitor 在本节只是观察证据，不是课程主线。
 
-### 任务三：先预测，再改变光线
+### Task 3（任务三：先预测，再改变光线）
 
 在改变光线前，先写预测。不要一边移动光源一边记录，先保持 2 秒，让数字稳定在一个大概范围。
 
@@ -161,7 +161,7 @@ void loop() {
 
 读数可能不会每次完全一样。相邻读数只是在附近跳动时，先记录大概范围，不要求所有数字固定不动。如果数字空白、长时间固定在极端值，或在相差很远的数之间乱跳，先回到连接、光源位置和 Serial Monitor 检查。
 
-### 任务四：写出本节固定方向
+### Task 4（任务四：写出本节固定方向）
 
 根据你的实验结果，完成下面这句话：
 
@@ -172,7 +172,7 @@ void loop() {
 
 如果你的结果和同伴不同，先不要讨论“哪个模块更好”。请回到固定配置，检查你们是否使用同一接法、同一引脚和同一观察窗口。
 
-### 建模
+### Model（建模）
 
 请画出本节模型：
 
@@ -189,7 +189,7 @@ Light Change → Light Sensor → Input Reading → Program Read
 | 输入读数 |  |
 | 程序读取 |  |
 
-### 调试
+### Debug（调试）
 
 如果数字没有按预期变化，不直接说“传感器坏了”。按下面顺序检查：
 
@@ -203,7 +203,7 @@ Light Change → Light Sensor → Input Reading → Program Read
 
 相邻读数小幅跳动通常可以记录成范围；空白、固定极端值或远距离乱跳才优先按上表检查。改接线前先断开 USB。接好后请教师确认，再重新连接 USB。
 
-### 小挑战
+### Challenge（挑战）
 
 按课堂进度选择一个，不要求全部完成。
 
@@ -213,7 +213,7 @@ Light Change → Light Sensor → Input Reading → Program Read
 
 挑战只改变光线条件，不新增蜂鸣器、舵机、屏幕、无线通信或新传感器。
 
-### 总结
+### Summary（总结）
 
 请用自己的话完成三句话：
 
@@ -229,7 +229,7 @@ Light Change → Light Sensor → Input Reading → Program Read
 
 今天不是为了学会某个光线模块，也不是为了理解完整电路。今天只看见一件事：环境光可以通过输入设备变成程序能读取的数字。
 
-## 评估信号
+## Assessment Signals（评估信号）
 
 本节通过的信号：
 
@@ -239,7 +239,7 @@ Light Change → Light Sensor → Input Reading → Program Read
 - 学生能完成至少三种光线情境的读数记录。
 - 学生能画出 `Light Change → Light Sensor → Input Reading → Program Read`。
 
-## 不讲什么
+## What Not To Teach（不教学内容）
 
 本节不讲：
 

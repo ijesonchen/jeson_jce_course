@@ -1,6 +1,6 @@
-# J2-EX-M2-L1 Distance Reading Becomes a Position Clue
+# J2-EX-M2-L1 Distance Reading Becomes a Position Clue（距离读数变成位置线索）
 
-## Lesson Brief
+## Lesson Brief（课时简报）
 
 | 项目 | 内容 |
 | --- | --- |
@@ -13,9 +13,9 @@
 
 本节是 `J2-EX-M2 Distance Radar` 的第一节探索课。这里的“雷达”是课堂证据游戏：学生移动纸板或书本，ESP32 只显示距离读数；同伴只看读数猜物体位置。程序不输出 `NEAR / MIDDLE / FAR`，不做阈值判断，不进入 J3 Transform。
 
-## 实验配置与预配置
+## Experiment Setup and Preconfiguration（实验配置与预配置）
 
-### 教学目标
+### Teaching Goals（教学目标）
 
 完成本节后，学生应能：
 
@@ -25,7 +25,7 @@
 4. 用表格表达 `Object Position → Distance Reading → Position Clue`。
 5. 当同伴猜错时，检查读数是否稳定、位置是否清楚、物体是否对准传感器。
 
-### 课前准备与备用
+### Pre-class Prep and Fallback（课前准备与备用方案）
 
 - 复用 J2-M3 的 ESP32 + HC-SR04 固定测距配置。
 - 教师课前确认 Trig、Echo、供电、GND 和 Serial Monitor 可用。
@@ -37,7 +37,7 @@
 
 本节默认只用 Serial Monitor 作为反馈。蜂鸣器只可作为教师可选演示，不进入学生默认实验。
 
-### 固定实验配置
+### Fixed Experiment Setup（固定实验配置）
 
 | 项目 | 固定选择 |
 | --- | --- |
@@ -53,7 +53,7 @@
 
 HC-SR04 如果按 5V 供电，Echo 可能输出 5V。ESP32 GPIO 不按 5V tolerant 处理，所以 Echo 电平处理必须由教师课前完成并验收。
 
-### 器材与备用
+### Parts and Fallback（器材与备用方案）
 
 | 器材 | 数量 | 用途 |
 | --- | --- | --- |
@@ -66,7 +66,7 @@ HC-SR04 如果按 5V 供电，Echo 可能输出 5V。ESP32 GPIO 不按 5V tolera
 | 近 / 中 / 远位置标记 | 每组 3 个 | 稳定实验位置 |
 | 遮挡板或文件夹 | 每组 1 个 | 让同伴只看读数猜位置 |
 
-### 课堂结构
+### Classroom Structure（课堂结构）
 
 | 阶段 | 时间 | 目的 |
 | --- | --- | --- |
@@ -77,9 +77,9 @@ HC-SR04 如果按 5V 供电，Echo 可能输出 5V。ESP32 GPIO 不按 5V tolera
 | 建模与调试 | 10 分钟 | 完成距离输入证据图 |
 | 总结与小挑战 | 10 分钟 | 解释读数怎样成为位置线索 |
 
-## 课堂实验流程
+## Classroom Lab Flow（课堂实验流程）
 
-### 本节问题
+### This Lesson's Question（本节问题）
 
 今天要回答的问题是：`同伴只看距离读数，能不能猜出物体在近处、中间还是远处？`
 
@@ -89,13 +89,13 @@ HC-SR04 如果按 5V 供电，Echo 可能输出 5V。ESP32 GPIO 不按 5V tolera
 Object Position → Distance Reading → Position Clue → Peer Guess
 ```
 
-### 微知识：线索不是判断规则
+### Micro Knowledge（微知识：线索不是判断规则）
 
 本节里的近处、中间、远处是教师贴在桌面上的物理位置标签，不是程序输出的结果。程序只打印距离数字。我们要观察的是：这个数字能不能作为同伴猜位置的线索。
 
 本节不展开：阈值判断、机器人避障、舵机扫描雷达、滤波算法、超声波物理原理。
 
-### 任务一：确认固定距离输入链路
+### Task 1（任务一：确认固定距离输入链路）
 
 本节固定连接：
 
@@ -120,7 +120,7 @@ Distance Sensor GND → ESP32 GND
 | Serial Monitor 速率是 `9600` |
 | 本节不接舵机、小车、蜂鸣器或外部电源 |
 
-### 任务二：上传只显示读数的程序
+### Task 2（任务二：上传只显示读数的程序）
 
 ```cpp
 const int trigPin = 5;
@@ -156,7 +156,7 @@ void loop() {
 
 注意：这段程序不输出 `NEAR / MIDDLE / FAR`。它只给出读数证据。
 
-### 任务三：先建立自己的线索卡
+### Task 3（任务三：先建立自己的线索卡）
 
 把物体放到三个教师标记位置，各记录 3 个读数。
 
@@ -168,7 +168,7 @@ void loop() {
 
 如果出现 `NO_READING`，它表示本次没有可信距离读数，不等于某个厘米数字。
 
-### 任务四：同伴只看读数猜位置
+### Task 4（任务四：同伴只看读数猜位置）
 
 一名同学移动物体，另一名同学只能看 Serial Monitor，不看物体位置。每轮保持物体 2 秒，记录同伴猜测。
 
@@ -185,7 +185,7 @@ void loop() {
 - 不把 `NO_READING` 写成厘米数字。
 - 如果三行证据差异很大，先检查物体位置和角度，不急着改程序。
 
-### 建模与修订
+### Model and Revise（建模与修订）
 
 完成本节模型：
 
@@ -216,7 +216,7 @@ Object Position → Distance Sensor → Distance Reading → Peer Guess
 距离读数不是位置本身，但它可以成为猜测位置的________。
 ```
 
-## 评估信号
+## Assessment Signals（评估信号）
 
 本节通过的信号：
 
@@ -226,7 +226,7 @@ Object Position → Distance Sensor → Distance Reading → Peer Guess
 - 学生能解释读数为什么能帮助猜位置。
 - 学生能说明本节没有让程序做阈值判断，也没有做机器人避障。
 
-## 不讲什么
+## What Not To Teach（不教学内容）
 
 本节不讲：
 

@@ -1,8 +1,8 @@
-# AGENTS
+# AGENTS（智能体说明）
 
 这是 `Junior Computer Engineering` 公开快照使用的轻量 Agent 指南。
 
-## 先读这些文件
+## Read These Files First（先读这些文件）
 
 编辑或复审公开材料前，先阅读：
 
@@ -20,7 +20,7 @@
 - `docs/03-Hardware-Kit.md`
 - `docs/04-ESP32-Arduino-IDE-Quickstart.md`
 
-## 公开贡献边界
+## Public Contribution Boundaries（公开贡献边界）
 
 GitHub 公开仓库是反馈和公开快照界面。内部 source repo 仍是事实源。
 
@@ -35,7 +35,7 @@ GitHub 公开仓库是反馈和公开快照界面。内部 source repo 仍是事
 - Foundation 默认硬件或工具链。
 - 未授权的 J1 / J2 exploration Lessons。
 
-## 检查
+## Checks（检查）
 
 公开快照检查：
 

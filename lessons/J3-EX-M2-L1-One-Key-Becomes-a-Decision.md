@@ -1,6 +1,6 @@
-# J3-EX-M2-L1 One Key Becomes a Decision
+# J3-EX-M2-L1 One Key Becomes a Decision（一个按键变成决定）
 
-## Lesson Brief
+## Lesson Brief（课时简报）
 
 | 项目 | 内容 |
 | --- | --- |
@@ -17,9 +17,9 @@
 Key Press → Target Key Rule → Correct / Wrong Feedback
 ```
 
-## 实验配置与预配置
+## Experiment Setup and Preconfiguration（实验配置与预配置）
 
-### 教学目标
+### Teaching Goals（教学目标）
 
 完成本节后，学生应能：
 
@@ -29,7 +29,7 @@ Key Press → Target Key Rule → Correct / Wrong Feedback
 4. 用表格表达 `Key Press → Target Key Rule → Feedback`。
 5. 当反馈不符合预期时，沿按键读取、目标键规则和 LED 输出检查。
 
-### 课前准备与备用
+### Pre-class Prep and Fallback（课前准备与备用方案）
 
 - 确认 Arduino IDE、开发板驱动、上传程序和 Serial Monitor（串口监视器）可用。
 - 教师课前安装并验证 `Keypad` 库，不让学生在课堂中处理库安装。
@@ -53,7 +53,7 @@ Key Press → Target Key Rule → Correct / Wrong Feedback
 
 如果学生还没有稳定理解 J3 的“输入经过规则产生输出”，教师应只让学生观察和填写决策表，不要求学生独立修改代码。
 
-### 固定实验配置
+### Fixed Experiment Setup（固定实验配置）
 
 | 项目 | 固定选择 |
 | --- | --- |
@@ -71,7 +71,7 @@ Key Press → Target Key Rule → Correct / Wrong Feedback
 
 行列引脚和键位表由教师预先验证。学生本节不自行选择引脚，不重新排列键位表，也不把矩阵键盘原理扩写成主线。
 
-### 器材与备用
+### Parts and Fallback（器材与备用方案）
 
 | 器材 | 数量 | 用途 |
 | --- | --- | --- |
@@ -82,7 +82,7 @@ Key Press → Target Key Rule → Correct / Wrong Feedback
 | USB 数据线 | 每组 1 根，每 5 组备用 1–2 根 | 供电、上传、串口观察 |
 | 跳线 | 每组按教师固定接线准备，每班备用 10–20 根 | 连接键盘、LED 和 GND |
 
-### 课堂结构
+### Classroom Structure（课堂结构）
 
 | 阶段 | 时间 | 目的 |
 | --- | --- | --- |
@@ -93,9 +93,9 @@ Key Press → Target Key Rule → Correct / Wrong Feedback
 | 建模与调试 | 20 分钟 | 完成决策表并沿输入、规则、输出检查 |
 | 总结与小挑战 | 10 分钟 | 用自己的话说明一个键怎样变成决定 |
 
-## 课堂实验流程
+## Classroom Lab Flow（课堂实验流程）
 
-### 本节问题
+### This Lesson's Question（本节问题）
 
 今天要回答的问题是：`一个按键怎样经过规则判断变成正确 / 错误决定？`
 
@@ -105,7 +105,7 @@ Key Press → Target Key Rule → Correct / Wrong Feedback
 手指按键 → ESP32 读到字符 → 和目标键比较 → LED 与串口给出反馈
 ```
 
-### 微知识：决定来自比较规则
+### Micro Knowledge（微知识：决定来自比较规则）
 
 它在本节课中的作用：帮助你理解“正确 / 错误”不是键盘自己说的，而是程序比较后给出的结果。
 
@@ -113,7 +113,7 @@ Key Press → Target Key Rule → Correct / Wrong Feedback
 
 本节不展开：矩阵键盘内部扫描、按键去抖动库实现、真实门禁安全、舵机控制。
 
-### 任务一：确认固定输入和反馈
+### Task 1（任务一：确认固定输入和反馈）
 
 今天的系统模型是：
 
@@ -134,7 +134,7 @@ Key Press → Compare with Target Key → Correct / Wrong Feedback
 | 本节只测试单个按键，不输入多位密码 |
 | 本节不接舵机、不接真实门锁、不使用无线或网页 |
 
-### 任务二：先观察按键字符
+### Task 2（任务二：先观察按键字符）
 
 先上传或打开教师提供的按键读取程序。如果教师没有单独发文件，本节直接使用下面这个观察程序。它只打印按键字符，不判断正确 / 错误。
 
@@ -188,7 +188,7 @@ char key = keypad.getKey();
 
 如果按 `5` 却显示别的字符，不急着改代码。先请教师确认键位表和键盘方向是否与本班实物一致。
 
-### 任务三：把一个按键变成正确 / 错误决定
+### Task 3（任务三：把一个按键变成正确 / 错误决定）
 
 现在只做一个规则：
 
@@ -207,7 +207,7 @@ char key = keypad.getKey();
 
 注意：今天不是让系统记住一串密码。每次只看当前这一个按键。
 
-### 任务四：上传单键决策程序
+### Task 4（任务四：上传单键决策程序）
 
 下面程序默认目标键是 `5`。教师可以在课前把它改成其他键。学生本节只允许修改 `targetKey`，不改引脚表。
 
@@ -275,7 +275,7 @@ void loop() {
 
 上传后，按目标键和两个错误键。每次只按一个键，等 LED 反馈结束后再按下一个键。
 
-### 建模
+### Model（建模）
 
 请把今天的模型写成一张表：
 
@@ -294,7 +294,7 @@ Key Press → Target Key Rule → Feedback
 
 本节重点不是“做一个门锁”，而是看见：同一个键盘输入，经过规则比较后，系统才给出正确或错误反馈。
 
-### 调试
+### Debug（调试）
 
 如果反馈没有按预期出现，不直接说“键盘坏了”。按下面顺序检查：
 
@@ -310,7 +310,7 @@ Key Press → Target Key Rule → Feedback
 
 改接线前先断开 USB，并请教师确认。不要为了“更像门锁”临时接舵机、锁扣或外部电源。
 
-### 小挑战
+### Challenge（挑战）
 
 按课堂进度选择一个，不要求全部完成。
 
@@ -320,7 +320,7 @@ Key Press → Target Key Rule → Feedback
 
 挑战只改变目标键或 LED 反馈时长，不新增多位密码、舵机、蜂鸣器、OLED、网页、无线通信或真实门锁结构。
 
-### 总结
+### Summary（总结）
 
 请用自己的话完成三句话：
 
@@ -336,7 +336,7 @@ Key Press → Target Key Rule → Correct / Wrong Feedback
 
 今天不是为了做安全系统。今天只看见一件事：一个按键可以经过规则比较，变成系统的一个决定。
 
-## 评估信号
+## Assessment Signals（评估信号）
 
 本节通过的信号：
 
@@ -347,7 +347,7 @@ Key Press → Target Key Rule → Correct / Wrong Feedback
 - 学生能解释正确 / 错误来自 `key == targetKey`，不是键盘自己决定。
 - 学生遇到异常时能先检查按键字符、目标键规则和 LED 输出链路。
 
-## 不讲什么
+## What Not To Teach（不教学内容）
 
 本节不讲：
 

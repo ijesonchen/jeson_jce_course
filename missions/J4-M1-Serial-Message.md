@@ -1,6 +1,6 @@
-# J4-M1 Serial Message
+# J4-M1 Serial Message（串口消息）
 
-## Mission Identity
+## Mission Identity（任务身份）
 
 `J4-M1 Serial Message` 属于 J4 Communication，是 J4 的最小验证入口。它用一块 ESP32 和 Serial Monitor 让学生先看见消息本身：系统状态可以被写成文本，接收方必须按共同约定解释文本。
 
@@ -10,13 +10,13 @@
 
 本 Mission 不追求多设备连接。Serial Monitor 暂时扮演“接收方观察窗口”，帮助学生把注意力放在消息内容、格式和解释规则上。
 
-## Mission Role in J4
+## Mission Role in Journey（任务在 Journey 中的作用）
 
 J4-M1 承接 J1–J3 中已经出现的 ESP32、状态和输出经验，把单设备内部状态转成可观察消息。它为 J4-M2 的设备到设备通知、J4-M3 的无线消息和 J4-M5 的错误定位提供最小消息格式模型。
 
 本 Mission 新增的唯一主要工程关系是：系统输出不一定是灯光或声音，也可以是一条可被接收方解释的文本消息。
 
-## Experiment Definition
+## Experiment Definition（实验定义）
 
 默认实验是一块 ESP32 按教师预置规则在 Serial Monitor 中打印状态消息。学生观察消息出现的时机、内容和格式，再在限定位置修改一个消息字段，预测接收方是否还能按原约定理解。
 
@@ -30,7 +30,7 @@ J4-M1 承接 J1–J3 中已经出现的 ESP32、状态和输出经验，把单�
 
 默认状态可以来自程序中的预置变量或复用 J1–J3 已验证的按钮 / LED 状态。首个 Lesson 不把新接线、新传感器或无线连接作为主要变量。
 
-## HW Kit / Hardware Contract
+## HW Kit / Hardware Contract（硬件套件 / 硬件契约）
 
 本 Mission 引用 `docs/03-Hardware-Kit.md` 中的 ESP32 微控制器包，可选复用基础元件组。
 
@@ -52,7 +52,7 @@ J4-M1 承接 J1–J3 中已经出现的 ESP32、状态和输出经验，把单�
 
 本 Mission 明确不启用 ESP32 的无线能力、无线通信、Web 页面、Raspberry Pi、云服务、外部网络和完整 Serial API 教学。
 
-## System Model
+## System Model（系统模型）
 
 本 Mission 的主模型是：
 
@@ -66,13 +66,13 @@ System State → Text Message → Receiver Interpretation
 程序中的状态 → Serial.print 输出的文本 → 人或接收方按约定理解
 ```
 
-## Learning Boundaries
+## Learning Boundaries（学习边界）
 
 本 Mission 只处理串口文本消息的表达和解释，不同时推进无线通信、网页控制、多设备协议、复杂接线或网络配置。
 
 串口波特率、缓冲区、底层 UART 原理和完整 ESP32 Serial API 不展开。学生只需要知道：Serial Monitor 是一个能看见消息的窗口，消息格式需要发送方和接收方共同约定。
 
-## Observable Evidence
+## Observable Evidence（可观察证据）
 
 | 证据 | 说明 |
 | --- | --- |
@@ -87,7 +87,7 @@ System State → Text Message → Receiver Interpretation
 | --- | --- | --- | --- |
 | 开启 | `STATE:ON` | 状态开启 | 记录或准备输出开启 |
 
-## Expected Outcomes
+## Expected Outcomes（预期产出）
 
 完成本 Mission 后，学生应能：
 
@@ -97,7 +97,7 @@ System State → Text Message → Receiver Interpretation
 - 在修改消息格式前预测接收方是否还能理解。
 - 用表格表达简单消息约定。
 
-## Assessment Signals
+## Assessment Signals（评估信号）
 
 | 能力 | 可观察表现 | 证据 |
 | --- | --- | --- |
@@ -107,7 +107,7 @@ System State → Text Message → Receiver Interpretation
 | Debug | 消息不出现时能先检查程序是否发送、串口是否打开、格式是否一致 | 检查记录 |
 | Transfer | 能为另一个状态设计相同风格的消息 | 新消息样例 |
 
-## Lesson Decomposition
+## Lesson Decomposition（课时拆解）
 
 如果后续展开完整 Lesson，本 Mission 可拆成三节。v0.5 阶段只保留 Mission 概览，不批量展开 J4 Lesson。
 
@@ -117,13 +117,13 @@ System State → Text Message → Receiver Interpretation
 | L2 Design a Message Format | 消息格式影响解释清晰度 | 消息格式表 | 不讲完整 Serial API，不比较协议 |
 | L3 Predict a Misread Message | 格式不一致导致误解 | 正确 / 错误消息对照表 | 不进入复杂错误处理或网络故障 |
 
-## Learning Flow Skeleton
+## Learning Flow Skeleton（学习流程骨架）
 
-### Question
+### Question（问题）
 
 如果系统不能说话，我们怎样知道它现在是什么状态。
 
-### Predict
+### Predict（预测）
 
 学生在修改前预测：
 
@@ -131,19 +131,19 @@ System State → Text Message → Receiver Interpretation
 - 把 `STATE:ON` 改成 `ON` 后，含义是否还清楚。
 - 少了冒号或拼写变化时，接收方会不会误解。
 
-### Observe
+### Observe（观察）
 
 学生观察 Serial Monitor 是否出现消息、消息出现的时机和消息文本是否符合约定表。
 
-### Experiment
+### Experiment（实验）
 
 每次只改变一个变量：消息内容、发送时机或格式中的一个字段。不要同时改变接线、状态来源、消息格式和观察工具。
 
-### Model
+### Model（建模）
 
 学生至少产出一张消息格式表，表达消息、约定含义和接收方解释。
 
-### Challenge
+### Challenge（挑战）
 
 可选挑战：
 
@@ -151,11 +151,11 @@ System State → Text Message → Receiver Interpretation
 - 为一个数值消息设计固定格式，例如 `LIGHT:430`。
 - 用自己的话说明为什么随意改格式会造成误解。
 
-### Summary
+### Summary（总结）
 
 学生最后应能用自己的话说明：系统状态可以被写成文本消息；消息要被接收方正确理解，必须有共同格式和约定。
 
-## Extensions and Non-goals
+## Extensions and Non-goals（扩展与非目标）
 
 后续可以把同一消息格式迁移到两块设备、无线消息或远程控制。进入这些扩展前，学生应先能解释最小串口消息的发送、内容和解释关系。
 

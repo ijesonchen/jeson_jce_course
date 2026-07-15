@@ -1,6 +1,6 @@
-# J4-M2-L1 One Device Sends, One Device Receives
+# J4-M2-L1 One Device Sends, One Device Receives（一个设备发送，一个设备接收）
 
-## Lesson Brief
+## Lesson Brief（课时简报）
 
 | 项目 | 内容 |
 | --- | --- |
@@ -11,9 +11,9 @@
 | 硬件基线 | 见 `../docs/03-Hardware-Kit.md` |
 | ESP32 Arduino IDE 入门 | 见 `../docs/04-ESP32-Arduino-IDE-Quickstart.md` |
 
-## 实验配置与预配置
+## Experiment Setup and Preconfiguration（实验配置与预配置）
 
-### 教学目标
+### Teaching Goals（教学目标）
 
 完成本节后，学生应能：
 
@@ -23,7 +23,7 @@
 4. 画出 `Device A State → Message → Device B Input → Device B Log`。
 5. 当接收端没有看到消息时，先检查发送端日志、消息内容、连接和接收端日志，而不是先改无线或换硬件。
 
-### 课前准备与备用
+### Pre-class Prep and Fallback（课前准备与备用方案）
 
 - 准备两块 ESP32 DevKit 或课堂统一 ESP32 开发板，并贴上 `Device A / Sender`、`Device B / Receiver` 标签。
 - 教师课前上传发送端程序和接收端程序，确认两块板都能通过 USB 独立供电并打印日志。
@@ -34,7 +34,7 @@
 - 本节不新增无线、网页、云服务、Raspberry Pi、按钮、传感器或接收端 LED。
 - 课堂 PC 只作为上传程序和观察两端日志的工具，不作为本节需要建模的通用计算设备。
 
-### 固定实验配置
+### Fixed Experiment Setup（固定实验配置）
 
 本节使用两块 ESP32 的有线半成品通信装置。学生主要观察、预测、修改发送端消息文字和完成模型图；不独立排复杂接线。
 
@@ -67,7 +67,7 @@ flowchart LR
 | 共地 | A `GND` ↔ B `GND` | 两块板需要共同参考地 |
 | 禁止连接 | `5V` / `VIN` / `3V3` | 不连接两块板的电源脚 |
 
-### 器材与备用
+### Parts and Fallback（器材与备用方案）
 
 | 器材 / 工具 | 数量 | 用途 |
 | --- | --- | --- |
@@ -77,7 +77,7 @@ flowchart LR
 | 课堂 PC / Arduino IDE | 每组或教师演示 1 台 | 上传程序、观察 Serial Monitor |
 | 角色标签纸 | 每组 2 张 | 标记发送端和接收端，减少混淆 |
 
-### 安全与课堂管理
+### Safety and Classroom Management（安全与课堂管理）
 
 - 两块 ESP32 只使用 USB 供电，不使用外部电源或电池盒。
 - 学生不连接或断开 `5V`、`VIN`、`3V3`。
@@ -86,7 +86,7 @@ flowchart LR
 - 每次只改发送端 `messageText` 一处，再重新 Upload 到发送端。
 - 接收端程序在本节保持不变，避免同时改变发送方和接收方。
 
-### 双日志观察协议
+### Dual-log Observation Protocol（双日志观察协议）
 
 本节的证据必须同时包含发送端和接收端。USB Serial Monitor 是观察窗口，不是本节真正的接收设备。
 
@@ -97,7 +97,7 @@ flowchart LR
 
 如果不能同时显示两个窗口，教师按“先 Sender Log，后 Receiver Log”的顺序展示同一条消息证据。学生记录表必须同时写下 `SENT:` 和 `RECEIVED:` 两行；只看到一个窗口时，不进入最终判断。
 
-### 课堂结构
+### Classroom Structure（课堂结构）
 
 | 阶段 | 时间 | 目的 |
 | --- | --- | --- |
@@ -108,15 +108,15 @@ flowchart LR
 | 建模与调试 | 15 分钟 | 画双系统信息流图，建立分段检查顺序 |
 | 总结 | 10 分钟 | 用自己的话说明一个设备的输出如何成为另一个设备的输入 |
 
-## 课堂实验流程
+## Classroom Lab Flow（课堂实验流程）
 
-### 本节问题
+### This Lesson's Question（本节问题）
 
 今天要回答的问题是：`一个设备发出的消息怎样成为另一个设备的输入？`
 
 J4-M1 中，ESP32 把 `STATE:ON` 打印到 Serial Monitor，人来解释这条消息。今天接收方换成另一块 ESP32。Serial Monitor 仍然存在，但它只帮助我们看见两块设备内部发生了什么。
 
-### 固定消息路径
+### Fixed Message Path（固定消息路径）
 
 本节的主模型是：
 
@@ -130,7 +130,7 @@ Device A State → Message → Device B Input → Device B Log
 发送端程序中的状态 → Serial2 发出的文本消息 → 接收端读到的输入 → 接收端打印收到的内容
 ```
 
-### 微知识：设备之间的发送和接收
+### Micro Knowledge（微知识：设备之间的发送和接收）
 
 它在本节课中的作用：帮助你把“串口文字”从人的观察窗口迁移到两个设备之间的消息。
 
@@ -138,7 +138,7 @@ Device A State → Message → Device B Input → Device B Log
 
 本节不展开：UART 数据帧、波特率计算、无线通信、网络协议、设备地址。
 
-### 任务一：给设备贴角色
+### Task 1（任务一：给设备贴角色）
 
 先不要改代码。请在实验台上指出：
 
@@ -152,7 +152,7 @@ Device A State → Message → Device B Input → Device B Log
 
 如果你只说“两个板子都插在电脑上”，还不够。请说清楚哪一块负责发消息，哪一块负责读消息。
 
-### 任务二：观察基准消息
+### Task 2（任务二：观察基准消息）
 
 发送端使用这段程序。教师可以课前上传，学生只需要看懂可以修改的位置。
 
@@ -216,7 +216,7 @@ void loop() {
 
 如果只看到接收端日志，也可以先记录接收端。教师再用投屏或切换端口展示发送端日志。
 
-### 任务三：先预测，再改变发送消息
+### Task 3（任务三：先预测，再改变发送消息）
 
 本节只修改发送端这一行：
 
@@ -239,7 +239,7 @@ String messageText = "STATE:ON";
 - 不改 `rxPin`、`txPin`、`Serial.begin(9600);` 或 `deviceLink.begin(...)`。
 - 不拔插 TX/RX/GND 跳线；如怀疑连接问题，请教师按固定图检查。
 
-### 任务四：把“人看消息”改成“设备收消息”
+### Task 4（任务四：把“人看消息”改成“设备收消息”）
 
 比较 J4-M1 和今天的实验：
 
@@ -253,7 +253,7 @@ String messageText = "STATE:ON";
 - Serial Monitor 还在，为什么我们说接收方已经变成另一块设备？
 - 接收端日志中的 `RECEIVED:STATE:ON` 说明接收端读到了什么输入？
 
-### 建模
+### Model（建模）
 
 请补完整本节的双系统信息流图：
 
@@ -277,7 +277,7 @@ Device A State → Message → Device B Input → Device B Log
 
 今天的关键不是多了一块板子，而是：一个系统的输出消息可以成为另一个系统的输入。
 
-### 调试
+### Debug（调试）
 
 如果接收端没有看到预期消息，按下面顺序检查：
 
@@ -295,7 +295,7 @@ Device A State → Message → Device B Input → Device B Log
 
 不要把本节故障直接叫作“网络坏了”。今天没有无线网络，只有发送端、消息、连接、接收端和解释顺序。
 
-### 小挑战
+### Challenge（挑战）
 
 按课堂进度选择一个，不要求全部完成。
 
@@ -305,7 +305,7 @@ Device A State → Message → Device B Input → Device B Log
 
 挑战仍然只改发送端消息文字，不新增无线、按钮、LED、网页或云服务。
 
-### 总结
+### Summary（总结）
 
 请完成三句话：
 
@@ -321,7 +321,7 @@ Device A State → Message → Device B Input → Device B Log
 
 通信不是把文字显示给人看这么简单。一个设备发出的消息，也可以被另一个设备读到，并成为它接下来行动的输入。
 
-## 评估信号
+## Assessment Signals（评估信号）
 
 本节通过的信号：
 
@@ -333,7 +333,7 @@ Device A State → Message → Device B Input → Device B Log
 - 学生能画出 `Device A State → Message → Device B Input → Device B Log`。
 - 学生在接收端没有消息时能提出至少两个分段检查点。
 
-## 不讲什么
+## What Not To Teach（不教学内容）
 
 本节不讲：
 

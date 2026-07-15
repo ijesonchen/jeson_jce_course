@@ -1,6 +1,6 @@
-# J3-M1-L2 Reverse the Rule
+# J3-M1-L2 Reverse the Rule（反转规则）
 
-## Lesson Brief
+## Lesson Brief（课时简报）
 
 | 项目 | 内容 |
 | --- | --- |
@@ -11,9 +11,9 @@
 | 硬件基线 | 见 `../docs/03-Hardware-Kit.md` |
 | ESP32 Arduino IDE 入门 | 见 `../docs/04-ESP32-Arduino-IDE-Quickstart.md` |
 
-## 实验配置与预配置
+## Experiment Setup and Preconfiguration（实验配置与预配置）
 
-### 教学目标
+### Teaching Goals（教学目标）
 
 完成本节后，学生应能：
 
@@ -23,7 +23,7 @@
 4. 比较原规则和反转规则，解释变化来自规则，不来自硬件接线。
 5. 遇到结果不对时，先检查规则表、代码输出值和上传状态是否一致。
 
-### 课前准备与备用
+### Pre-class Prep and Fallback（课前准备与备用方案）
 
 - 复用 `J3-M1-L1` 的 ESP32 + 按钮 + 外接 LED 半成品电路。
 - 教师提前确认原规则和反转规则都能上传，并且外接 LED 行为相反。
@@ -43,7 +43,7 @@
 | USB 数据线 | 每 5 组备用 1–2 根 |
 | ESP32 开发板 | 每班 1–2 块 |
 
-### 固定实验配置
+### Fixed Experiment Setup（固定实验配置）
 
 | 项目 | 固定选择 |
 | --- | --- |
@@ -59,7 +59,7 @@
 
 本节沿用 L1 的固定接法。学生只比较规则表和代码，不新增传感器、蜂鸣器、舵机、屏幕、无线通信或第二块 ESP32。
 
-### 课堂结构
+### Classroom Structure（课堂结构）
 
 | 阶段 | 时间 | 目的 |
 | --- | --- | --- |
@@ -69,15 +69,15 @@
 | 比较与一致性检查 | 20 分钟 | 对照规则表、代码和实际 LED |
 | 总结与迁移 | 20 分钟 | 用自己的话说明规则表如何决定输出 |
 
-## 课堂实验流程
+## Classroom Lab Flow（课堂实验流程）
 
-### 本节问题
+### This Lesson's Question（本节问题）
 
 今天要回答的问题是：`怎样先用规则表预测系统行为，再让代码服从这张表？`
 
 L1 已经看到条件规则会改变行为。今天不急着改代码，先把规则写成表。表格说按下时应该亮，代码就要写成按下时亮；表格说按下时应该灭，代码就要写成按下时灭。
 
-### 学生确认表
+### Student Confirmation Table（学生确认表）
 
 开始前先确认：
 
@@ -89,11 +89,11 @@ L1 已经看到条件规则会改变行为。今天不急着改代码，先把�
 | 本节只改代码中的输出命令，不换线、不换 GPIO |
 | 如果上节课最后停在反转程序，我已经先恢复原规则 |
 
-### 微知识：输入值和输出命令不是同一件事
+### Micro Knowledge（微知识：输入值和输出命令不是同一件事）
 
 在按钮输入这里，`LOW` 表示按钮被按下，这是因为本节使用 `INPUT_PULLUP` 的固定接法。在 LED 输出这里，`HIGH` 表示让 LED 亮，`LOW` 表示让 LED 灭。同样的词出现在不同位置，含义不同：一个是系统读到的输入值，一个是程序写给 LED 的输出命令。
 
-### 任务一：恢复并确认原规则
+### Task 1（任务一：恢复并确认原规则）
 
 如果你的程序还停在 L1 的反转演示，先恢复原规则。使用 L1 的完整程序，只确认下面这段输出规则是原规则：
 
@@ -131,7 +131,7 @@ void loop() {
 3. 按下 / 松开按钮，只观察外接 LED。
 4. 如果实际结果和表格不一致，先确认程序是不是原规则。
 
-### 任务二：先填反转规则表，再改代码
+### Task 2（任务二：先填反转规则表，再改代码）
 
 反转规则 = 只交换两行 `digitalWrite` 的输出命令。它不是反接 LED，不换按钮线，不换 GPIO。
 
@@ -154,7 +154,7 @@ if (buttonState == LOW) {
 
 上传后再填写“反转后实际看到”。如果你发现预测和实际不同，不要先改线，先检查表格和代码是否一致。
 
-### 任务三：让代码服从表格
+### Task 3（任务三：让代码服从表格）
 
 对照反转表和代码：
 
@@ -169,7 +169,7 @@ if (buttonState == LOW) {
 - LED 接线有没有改变？
 - 如果都没有改变，为什么输出反过来了？
 
-### 建模
+### Model（建模）
 
 请把今天的模型写成中文：
 
@@ -185,7 +185,7 @@ Same Button State → Different Rule Table → Different Output Command → Oppo
 
 本节的重点不是“把灯变成相反”，而是看见：规则表先决定对应关系，代码负责执行这张表。
 
-### 一致性检查
+### Consistency Check（一致性检查）
 
 如果 LED 行为和预测不同，只做短检查，不展开完整故障定位。L3 会专门处理调试。
 
@@ -202,7 +202,7 @@ Same Button State → Different Rule Table → Different Output Command → Oppo
 
 调整跳线前先断开 USB，并请教师确认。
 
-### 小挑战
+### Challenge（挑战）
 
 按课堂进度选择一个：
 
@@ -212,7 +212,7 @@ Same Button State → Different Rule Table → Different Output Command → Oppo
 
 挑战只改变规则含义，不新增硬件，不进入阈值、映射、状态机或按钮去抖。
 
-### 总结
+### Summary（总结）
 
 请完成三句话：
 
@@ -228,7 +228,7 @@ Same Button State → Different Rule Table → Different Output Command → Oppo
 
 当规则表反过来时，代码和系统行为也要跟着反过来。
 
-## 评估信号
+## Assessment Signals（评估信号）
 
 本节通过的信号：
 
@@ -238,7 +238,7 @@ Same Button State → Different Rule Table → Different Output Command → Oppo
 - 学生能解释变化来自规则表和代码输出命令，不来自硬件接线。
 - 学生遇到异常时先检查表格、代码和上传结果。
 
-## 不讲什么
+## What Not To Teach（不教学内容）
 
 本节不讲：
 

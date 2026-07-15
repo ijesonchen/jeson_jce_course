@@ -1,18 +1,18 @@
-# J1-M3 Motion as Output
+# J1-M3 Motion as Output（运动作为输出）
 
-## Mission Identity
+## Mission Identity（任务身份）
 
 `J1-M3 Motion as Output` 是 J1 的后续 Mission brief。它让学生看到：程序规则不仅能让灯亮、声音响，也能让物体产生可观察动作。
 
 本 Mission 使用微型舵机呈现运动输出。舵机不是机械知识单元，而是帮助学生看见“指令 → 动作”的关系。
 
-## Mission Role in Journey
+## Mission Role in Journey（任务在 Journey 中的作用）
 
 J1-M3 承接光和声音 Mission，把输出形式迁移到“可观察动作”。它不引入输入、传感器或自动控制；唯一新增的主要工程关系是：程序中的位置指令可以变成真实物体的位置变化。
 
 这个 Mission 让学生看到输出不一定只是开 / 关，也可以是角度、位置和动作范围。它为后续系统集成中的执行器理解做准备，但在 J1 中只保留“指令到动作”的输出切片。
 
-## Core Question
+## Core Question（核心问题）
 
 程序怎样产生可观察动作。
 
@@ -22,7 +22,7 @@ J1-M3 承接光和声音 Mission，把输出形式迁移到“可观察动作”
 - 改变角度规则后，现实动作怎样变化。
 - 舵机不动、抖动或位置不对时，怎样沿输出链路检查。
 
-## Experiment Definition
+## Experiment Definition（实验定义）
 
 - 最小成功标准：学生能观察到舵机在程序控制下转到至少两个不同位置，并能把程序角度指令和实际位置对应起来。
 - 默认课堂实现路径：使用 ESP32 DevKit、USB 数据线、SG90 或同类微型舵机，在教师预检查的固定供电与连接条件下运行角度示例。
@@ -30,7 +30,7 @@ J1-M3 承接光和声音 Mission，把输出形式迁移到“可观察动作”
 - 核心现象：程序中的角度值改变后，舵机的物理位置随之改变；角度变化太小、供电不稳或连接错误会导致动作不明显、抖动或不动。
 - 最终系统关系：学生应能画出 `Position Command → Servo Angle → Physical Position`，并用角度观察表记录预测和实际结果。
 
-## HW Kit / Hardware Contract
+## HW Kit / Hardware Contract（硬件套件 / 硬件契约）
 
 引用 `docs/03-Hardware-Kit.md` 的采购分组：
 
@@ -67,7 +67,7 @@ J1-M3 承接光和声音 Mission，把输出形式迁移到“可观察动作”
 
 ESP32 和一个微型舵机已经足以暴露“程序指令变成可观察动作”。本 Mission 不引入多个舵机、复杂机械结构、传感器、Raspberry Pi 或无线环境，也不启用 ESP32 的无线能力，因为这些会把注意力转向机械设计、输入或通信。
 
-## System Model
+## System Model（系统模型）
 
 ```text
 Program Rule → Servo → Visible Motion
@@ -79,7 +79,7 @@ Program Rule → Servo → Visible Motion
 Position Command → Servo Angle → Physical Position
 ```
 
-## Learning Boundaries
+## Learning Boundaries（学习边界）
 
 本 Mission 只处理运动作为输出，不同时推进输入、传感器、机械结构或复杂控制。
 
@@ -94,7 +94,7 @@ Position Command → Servo Angle → Physical Position
 - Raspberry Pi
 - 无线通信
 
-## Observable Evidence
+## Observable Evidence（可观察证据）
 
 学生和教师应能直接观察或收集以下证据：
 
@@ -103,11 +103,11 @@ Position Command → Servo Angle → Physical Position
 - 舵机是否抖动、卡住、回不到目标位置或完全不动。
 - 学生完成的指令到运动关系图、角度观察表和运动故障定位图。
 
-## Expected Outcomes
+## Expected Outcomes（预期产出）
 
 本 Mission 结束时，学生应理解运动也是输出：程序中的位置规则可以通过舵机变成真实物体的位置变化。学生不需要理解 PWM 底层、闭环控制、力矩或机械结构。
 
-## Assessment Signals
+## Assessment Signals（评估信号）
 
 完成本 Mission 后，学生应能：
 
@@ -117,7 +117,7 @@ Position Command → Servo Angle → Physical Position
 - 用图或表表达 `Position Command → Servo Angle → Physical Position`。
 - 舵机不动或乱动时，能考虑供电和连接，而不只修改代码。
 
-## Lesson Decomposition
+## Lesson Decomposition（课时拆解）
 
 | Lesson | 唯一核心变量 | 主要模型产物 | 不跨越的边界 |
 | --- | --- | --- | --- |
@@ -133,15 +133,15 @@ Position Command → Servo Angle → Physical Position
 - L2 不新增硬件，只改变角度、位置和等待时间，建立角度到动作记录表。
 - L3 不新增输出形式，专注不动、抖动、线序错误、供电不稳或角度越界时的分段排查。
 
-## Learning Flow Skeleton
+## Learning Flow Skeleton（学习流程骨架）
 
-### Question
+### Question（问题）
 
 从一个可观察问题开始：程序能不能让一个真实物体转到指定位置。
 
 学生先观察舵机从一个角度转到另一个角度，再把动作和程序中的位置指令对应起来。
 
-### Predict
+### Predict（预测）
 
 学生在修改角度前先预测：
 
@@ -149,7 +149,7 @@ Position Command → Servo Angle → Physical Position
 - 如果角度变化很小，动作是否容易看见。
 - 如果角度超出安全范围，可能会出现什么问题。
 
-### Observe
+### Observe（观察）
 
 学生观察可见证据：
 
@@ -157,7 +157,7 @@ Position Command → Servo Angle → Physical Position
 - 转动方向和角度是否符合预期。
 - 舵机是否抖动、卡住或回不到目标位置。
 
-### Experiment
+### Experiment（实验）
 
 每次只改变一个关键变量：
 
@@ -167,7 +167,7 @@ Position Command → Servo Angle → Physical Position
 
 不要同时改变供电、接线、角度规则和机械负载。
 
-### Model
+### Model（建模）
 
 本 Mission 至少产出一张指令到运动关系图：
 
@@ -183,7 +183,7 @@ Program Angle → Servo Position → Visible Motion
 | 90° | 中间 | 是 / 否 |
 | 150° | 右 / 终点 | 是 / 否 |
 
-### Challenge
+### Challenge（挑战）
 
 挑战应迁移运动关系，而不是增加机械复杂度。
 
@@ -193,7 +193,7 @@ Program Angle → Servo Position → Visible Motion
 - 选择三个位置表示“低 / 中 / 高”状态。
 - 用自己的图解释为什么舵机抖动时不能只怪程序。
 
-### Summary
+### Summary（总结）
 
 学生应能用自己的话说明：
 
@@ -202,7 +202,7 @@ Program Angle → Servo Position → Visible Motion
 - 改变角度或等待时间，会改变动作表现。
 - 运动失败时，可以沿规则、连接、供电和设备逐段检查。
 
-## Key Model Artifacts
+## Key Model Artifacts（关键模型产物）
 
 | 模型产物 | 用途 | 最小形式 |
 | --- | --- | --- |
@@ -210,7 +210,7 @@ Program Angle → Servo Position → Visible Motion
 | 角度观察表 | 记录预测和实际位置 | 三列表格 |
 | 运动故障定位图 | 支持排查 | 程序、连接、供电、舵机、负载 |
 
-## Extensions and Non-goals
+## Extensions and Non-goals（扩展与非目标）
 
 本 Mission 暂不讲：
 

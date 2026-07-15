@@ -1,12 +1,12 @@
-# J3-M3 Mapping
+# J3-M3 Mapping（映射）
 
-## Mission Identity
+## Mission Identity（任务身份）
 
 `J3-M3 Mapping` 是 J3 的 Mission brief。它让学生看见：系统不一定只做“开 / 关”判断，也可以把输入范围转换成输出强弱。
 
 本 Mission 的重点是映射关系，不是学习某个输出 API。
 
-## 核心问题
+## Core Question（核心问题）
 
 输入范围怎样映射到输出强弱。
 
@@ -16,13 +16,13 @@
 - 输出也可以有强弱、角度或速度差异。
 - 映射规则决定输入变化如何变成输出变化。
 
-## Mission Role in Journey
+## Mission Role in Journey（任务在 Journey 中的作用）
 
 J3-M2 让学生看到阈值可以把连续输入切成触发 / 不触发两个区间。J3-M3 进一步让学生看到：系统不一定只能做二选一决定，也可以把输入范围转换成输出范围。
 
 本 Mission 为后续状态和稳定性任务提供对照。学生在这里应先能区分“跨过一条线就改变输出”的阈值判断，和“输入高低连续影响输出强弱”的映射关系。
 
-## System Model
+## System Model（系统模型）
 
 ```text
 Input Range → Mapping Rule → Output Level
@@ -34,7 +34,7 @@ Input Range → Mapping Rule → Output Level
 Light Value → Map to Brightness → LED Brightness
 ```
 
-## Experiment Definition
+## Experiment Definition（实验定义）
 
 默认实验是一个连续变化的光线输入控制一个 LED 的亮度。教师提前准备可工作的 ESP32 示例：读取光线值，按固定映射规则把输入范围转换成 LED 亮度范围，并通过串口或记录表展示输入值与输出强弱的对应关系。
 
@@ -48,20 +48,20 @@ Light Value → Map to Brightness → LED Brightness
 
 当前已补齐本 Mission 的三节 Lesson 正文：`J3-M3-L1`、`J3-M3-L2`、`J3-M3-L3`。
 
-## Learning Boundaries
+## Learning Boundaries（学习边界）
 
 本 Mission 只处理单输入到单输出的线性映射直觉，不同时推进多传感器、复杂曲线、控制理论或自动校准。
 
 如果使用舵机，只作为后续可选输出形态。第一轮建议优先用 LED 亮度，降低硬件负担。
 
-## 课堂表达
+## Classroom Wording（课堂表述）
 
 - 映射 = 一边变，另一边跟着变。
 - 输入范围 = 不只一个数字，而是一段从低到高的读数。
 - 输出强弱 = 灯更暗 / 更亮这类能看见的程度变化。
 - 映射方向 = 输入变大时，输出是跟着变大，还是反过来变小。
 
-## HW Kit / Hardware Contract
+## HW Kit / Hardware Contract（硬件套件 / 硬件契约）
 
 本 Mission 引用 `docs/03-Hardware-Kit.md` 中的 ESP32 微控制器包和基础元件组。
 
@@ -101,7 +101,7 @@ Light Value → Map to Brightness → LED Brightness
 
 当前硬件已经足够暴露本 Mission 的工程关系：一个连续输入范围经过映射规则后变成可观察输出强弱。电位器不进入当前最小硬件集合；若后续确实需要，应先更新 `docs/03-Hardware-Kit.md` 并经过 Hardware Review。
 
-## Observable Evidence
+## Observable Evidence（可观察证据）
 
 | 证据 | 说明 |
 | --- | --- |
@@ -110,7 +110,7 @@ Light Value → Map to Brightness → LED Brightness
 | 映射方向对比 | 正向和反向映射是否产生相反输出趋势 |
 | 输入输出表 | 学生能记录输入范围和输出强弱对应关系 |
 
-## Expected Outcomes
+## Expected Outcomes（预期产出）
 
 完成本 Mission 后，学生应能：
 
@@ -120,7 +120,7 @@ Light Value → Map to Brightness → LED Brightness
 - 用三档表格表达输入范围、映射规则和输出强弱。
 - 输出不对时，检查输入范围、映射规则和 PWM 输出引脚。
 
-## Assessment Signals
+## Assessment Signals（评估信号）
 
 | 能力 | 可观察表现 | 证据 |
 | --- | --- | --- |
@@ -130,7 +130,7 @@ Light Value → Map to Brightness → LED Brightness
 | Debug | 能把问题定位到输入范围、映射规则或输出引脚 | 转换故障定位图 |
 | Transfer | 能说明同一映射思想可用于亮度或角度 | 简短说明 |
 
-## Lesson Decomposition
+## Lesson Decomposition（课时拆解）
 
 本 Mission 已展开为三节 Lesson。三节 Lesson 仍保持单输入、单输出、固定映射和分段调试边界。
 
@@ -140,13 +140,13 @@ Light Value → Map to Brightness → LED Brightness
 | J3-M3-L2 Reverse the Mapping | 只改映射方向 | 正向 / 反向对比表 | 不引入状态机、滤波或复杂曲线 |
 | J3-M3-L3 Debug the Strange Brightness | 只检查输入范围、映射、输出中的一段证据 | 转换故障定位图 | 不展开 PWM 底层原理或舵机结构 |
 
-## Learning Flow Skeleton
+## Learning Flow Skeleton（学习流程骨架）
 
-### Question
+### Question（问题）
 
 从一个可观察问题开始：为什么光线不是只让灯亮或灭，而是可以让灯变亮一点或暗一点。
 
-### Predict
+### Predict（预测）
 
 学生在改映射前先预测：
 
@@ -154,7 +154,7 @@ Light Value → Map to Brightness → LED Brightness
 - 如果把映射方向反过来，输出会怎样。
 - 输入变化很小，输出是否也会明显变化。
 
-### Observe
+### Observe（观察）
 
 学生观察：
 
@@ -162,7 +162,7 @@ Light Value → Map to Brightness → LED Brightness
 - LED 亮度是否随输入变化。
 - 映射方向改变后，输出变化是否相反。
 
-### Experiment
+### Experiment（实验）
 
 每次只改变一个关键变量：
 
@@ -172,7 +172,7 @@ Light Value → Map to Brightness → LED Brightness
 
 不要同时更换输出元件、输入元件和映射规则。
 
-### Model
+### Model（建模）
 
 本 Mission 至少产出一张输入输出映射表：
 
@@ -190,7 +190,7 @@ Light Value → Map to Brightness → LED Brightness
 高输入 → 高输出
 ```
 
-### Challenge
+### Challenge（挑战）
 
 挑战应迁移映射规则，而不是增加复杂作品。
 
@@ -200,7 +200,7 @@ Light Value → Map to Brightness → LED Brightness
 - 缩小输出范围，让亮度变化更柔和。
 - 说明“阈值判断”和“映射”有什么不同。
 
-### Summary
+### Summary（总结）
 
 学生应能说明：
 
@@ -209,7 +209,7 @@ Light Value → Map to Brightness → LED Brightness
 - 改变映射方向或范围，会改变系统反应方式。
 - 如果输出不对，可以检查输入范围、映射规则和输出引脚。
 
-## 关键模型产物
+## Key Model Artifacts（关键模型产物）
 
 | 模型产物 | 用途 | 最小形式 |
 | --- | --- | --- |
@@ -218,7 +218,7 @@ Light Value → Map to Brightness → LED Brightness
 | 预测记录 | 支持改规则前预测 | 简短表格 |
 | 转换故障定位图 | 支持调试 | 输入范围、映射、输出 |
 
-## Extensions and Non-goals
+## Extensions and Non-goals（扩展与非目标）
 
 本 Mission 暂不讲：
 

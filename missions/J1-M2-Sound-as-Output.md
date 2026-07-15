@@ -1,6 +1,6 @@
-# J1-M2 Sound as Output
+# J1-M2 Sound as Output（声音作为输出）
 
-## Mission Identity
+## Mission Identity（任务身份）
 
 `J1-M2 Sound as Output` 是 J1 的后续 Mission brief。它让学生看到：输出不只可以被看见，也可以被听见。
 
@@ -10,13 +10,13 @@
 Program Rule → ESP32 GPIO → Output Device → Real World Change
 ```
 
-## Mission Role in Journey
+## Mission Role in Journey（任务在 Journey 中的作用）
 
 J1-M2 承接 J1-M1 的输出链路，把输出形式从“可见的光”迁移到“可听的声音”。它不增加新的硬件层级，也不引入输入或自动判断；唯一新增的主要工程关系是：输出可以用时间长度、间隔和重复节奏表达不同状态。
 
 这个 Mission 为后续运动和显示输出铺路：同一个 `Program Rule → Output Device → Real World Change` 模型可以换成不同设备，但学生仍然需要先预测、再观察、最后用图或表说明规则和输出之间的关系。
 
-## Core Question
+## Core Question（核心问题）
 
 系统怎样用声音表达状态。
 
@@ -26,7 +26,7 @@ J1-M2 承接 J1-M1 的输出链路，把输出形式从“可见的光”迁移�
 - 短音、长音和重复节奏怎样表达不同状态。
 - 没有声音时，问题可能出在规则、连接、设备还是供电。
 
-## Experiment Definition
+## Experiment Definition（实验定义）
 
 - 最小成功标准：学生能听到蜂鸣器在程序控制下响、停或按固定节奏短响，并能把不同声音模式和预设状态对应起来。
 - 默认课堂实现路径：使用 ESP32 DevKit、USB 供电、有源蜂鸣器或有源蜂鸣器模块，在教师预检查的固定连接上运行短音 / 间歇音示例。
@@ -34,7 +34,7 @@ J1-M2 承接 J1-M1 的输出链路，把输出形式从“可见的光”迁移�
 - 核心现象：程序中时间或状态标签改变后，学生能直接听到声音模式变化。
 - 最终系统关系：学生应能用状态到声音映射表表达 `System State → Sound Pattern → Meaning`，并能用箭头图表达 `Program Rule → ESP32 GPIO → Buzzer → Audible Sound`。
 
-## HW Kit / Hardware Contract
+## HW Kit / Hardware Contract（硬件套件 / 硬件契约）
 
 引用 `docs/03-Hardware-Kit.md` 的采购分组：
 
@@ -69,7 +69,7 @@ J1-M2 承接 J1-M1 的输出链路，把输出形式从“可见的光”迁移�
 
 ESP32 和有源蜂鸣器已经足以暴露“程序规则变成可听输出”。本 Mission 不引入传感器、舵机、外接屏幕、Raspberry Pi 或无线环境，也不启用 ESP32 的无线能力，因为这些会把注意力从声音模式转移到输入、运动、显示或通信。
 
-## System Model
+## System Model（系统模型）
 
 ```text
 Program Rule → ESP32 GPIO → Buzzer → Audible Sound
@@ -81,7 +81,7 @@ Program Rule → ESP32 GPIO → Buzzer → Audible Sound
 System State → Sound Pattern → Meaning
 ```
 
-## Learning Boundaries
+## Learning Boundaries（学习边界）
 
 本 Mission 只处理声音作为输出，不同时推进输入、传感器、通信或复杂转换。
 
@@ -96,7 +96,7 @@ System State → Sound Pattern → Meaning
 - Raspberry Pi
 - 无线通信
 
-## Observable Evidence
+## Observable Evidence（可观察证据）
 
 学生和教师应能直接观察或收集以下证据：
 
@@ -105,11 +105,11 @@ System State → Sound Pattern → Meaning
 - 修改时长或间隔后，声音模式是否按预测变化。
 - 学生完成的状态到声音映射表、声音输出链路图和静音故障定位图。
 
-## Expected Outcomes
+## Expected Outcomes（预期产出）
 
 本 Mission 结束时，学生应理解声音也是输出：程序不仅能让设备“响不响”，还可以通过声音模式帮助人理解系统状态。学生不需要理解声波、音乐或 PWM 底层机制。
 
-## Assessment Signals
+## Assessment Signals（评估信号）
 
 完成本 Mission 后，学生应能：
 
@@ -119,7 +119,7 @@ System State → Sound Pattern → Meaning
 - 用表格表达状态和声音之间的对应关系。
 - 蜂鸣器不响时，能先检查规则、连接和设备，而不是只说“坏了”。
 
-## Lesson Decomposition
+## Lesson Decomposition（课时拆解）
 
 | Lesson | 唯一核心变量 | 主要模型产物 | 不跨越的边界 |
 | --- | --- | --- | --- |
@@ -135,15 +135,15 @@ System State → Sound Pattern → Meaning
 - L2 不新增硬件，只改变声音时长、间隔或重复方式，建立状态到声音映射表。
 - L3 不新增输出形式，专注静音、接反、音量异常或程序未运行时的分段排查。
 
-## Learning Flow Skeleton
+## Learning Flow Skeleton（学习流程骨架）
 
-### Question
+### Question（问题）
 
 从一个可观察问题开始：如果系统不能用灯提示，它还能怎样提醒人。
 
 学生先听到蜂鸣器响起，再比较不同声音模式带来的含义差异。
 
-### Predict
+### Predict（预测）
 
 学生在修改声音前先预测：
 
@@ -151,7 +151,7 @@ System State → Sound Pattern → Meaning
 - 如果每次只响很短一声，听起来像什么状态。
 - 如果把间隔变长，提示会变得更急还是更慢。
 
-### Observe
+### Observe（观察）
 
 学生观察可听见证据：
 
@@ -159,7 +159,7 @@ System State → Sound Pattern → Meaning
 - 声音是短音、长音还是重复节奏。
 - 程序修改后，声音模式是否按预测改变。
 
-### Experiment
+### Experiment（实验）
 
 每次只改变一个关键变量：
 
@@ -169,7 +169,7 @@ System State → Sound Pattern → Meaning
 
 不要同时改变接线、蜂鸣器类型、程序规则和供电方式。
 
-### Model
+### Model（建模）
 
 本 Mission 至少产出一张状态到声音映射表：
 
@@ -187,7 +187,7 @@ System State → Sound Pattern → Meaning
 Program Rule → ESP32 GPIO 18 → Buzzer On / Off → Sound Pattern → Listener Notice
 ```
 
-### Challenge
+### Challenge（挑战）
 
 挑战应迁移声音模式，而不是增加更多器材。
 
@@ -197,7 +197,7 @@ Program Rule → ESP32 GPIO 18 → Buzzer On / Off → Sound Pattern → Listene
 - 设计一种“需要检查”的重复提示音。
 - 说明为什么太长、太频繁的声音会让人难以理解。
 
-### Summary
+### Summary（总结）
 
 学生应能用自己的话说明：
 
@@ -206,7 +206,7 @@ Program Rule → ESP32 GPIO 18 → Buzzer On / Off → Sound Pattern → Listene
 - 声音模式可以表达状态。
 - 如果没有声音，可以沿输出链路分段检查。
 
-## Key Model Artifacts
+## Key Model Artifacts（关键模型产物）
 
 | 模型产物 | 用途 | 最小形式 |
 | --- | --- | --- |
@@ -214,7 +214,7 @@ Program Rule → ESP32 GPIO 18 → Buzzer On / Off → Sound Pattern → Listene
 | 声音输出链路图 | 表达规则如何变成声音 | 箭头图 |
 | 静音故障定位图 | 支持排查 | 程序、连接、蜂鸣器、供电 |
 
-## Extensions and Non-goals
+## Extensions and Non-goals（扩展与非目标）
 
 本 Mission 暂不讲：
 

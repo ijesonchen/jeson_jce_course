@@ -1,6 +1,6 @@
-# J4-M3 Wireless Signal
+# J4-M3 Wireless Signal（无线信号）
 
-## Mission Identity
+## Mission Identity（任务身份）
 
 `J4-M3 Wireless Signal` 属于 J4 Communication。它用两块 ESP32 之间的一条简单无线消息，让学生看到：两个设备没有直接数据线时，发送端的状态仍然可以通过消息被接收端知道。
 
@@ -10,13 +10,13 @@
 
 本 Mission 的核心不是学习 Wi-Fi API，而是观察连接方式从有线变成无线后，通信模型中新增了连接状态这一检查段。
 
-## Mission Role in J4
+## Mission Role in Journey（任务在 Journey 中的作用）
 
 J4-M1 先用串口文本让学生理解消息格式。J4-M2 让学生看到一个设备的输出可以成为另一个设备的输入。J4-M3 在这个基础上只改变连接方式：设备之间不再依赖直接线缆，而是通过无线连接传递消息。
 
 本 Mission 为 J4-M4 的远程控制和 J4-M5 的通信错误定位做准备。学生在这里应先稳定理解发送端、消息、连接状态、接收端和解释规则之间的关系。
 
-## Experiment Definition
+## Experiment Definition（实验定义）
 
 默认实验是一组发送端 ESP32 和接收端 ESP32。教师提前准备同一套点对点本地无线消息示例程序：发送端把一个预置状态值写成消息，接收端收到后在串口显示对应反应。
 
@@ -32,7 +32,7 @@ J4-M1 先用串口文本让学生理解消息格式。J4-M2 让学生看到一�
 
 学生的最小参与方式是读取两端日志，在记录表中标出“发送端状态 / 消息 / 连接状态 / 接收端反应”，并在每次改变前写下预测。Mission 不并列展开 ESP-NOW、UDP、HTTP、MQTT 或其他方案，避免把课堂主线变成网络技术比较。
 
-## HW Kit / Hardware Contract
+## HW Kit / Hardware Contract（硬件套件 / 硬件契约）
 
 本 Mission 引用 `docs/03-Hardware-Kit.md` 中的 ESP32 微控制器包和少量基础元件组。
 
@@ -77,7 +77,7 @@ J4-M1 先用串口文本让学生理解消息格式。J4-M2 让学生看到一�
 - 多设备组网
 - 复杂网络诊断
 
-## System Model
+## System Model（系统模型）
 
 本 Mission 的主模型是：
 
@@ -91,13 +91,13 @@ Sender State → Wireless Message → Receiver Read → Receiver Behavior
 发送端 → 消息内容 → 连接状态 → 接收端 → 解释规则
 ```
 
-## Learning Boundaries
+## Learning Boundaries（学习边界）
 
 本 Mission 只处理一个发送端和一个接收端之间的简单无线消息。教师可以选择最少配置的通信方式，但课堂表达始终聚焦消息、连接状态和接收端解释。
 
 本 Mission 不讲完整 Wi-Fi 网络配置、TCP/IP 分层、路由、加密、HTTP 细节、MQTT 机制、云平台和生产级可靠性。学生可以知道“这里用了无线连接”，但不需要掌握无线协议内部如何工作。
 
-## Observable Evidence
+## Observable Evidence（可观察证据）
 
 学生和教师可以观察这些证据：
 
@@ -115,7 +115,7 @@ Sender State → Wireless Message → Receiver Read → Receiver Behavior
 | --- | --- | --- | --- | --- |
 | `STATE:ON` | `STATE:ON` | 正常 | 收到 `STATE:ON` |  |
 
-## Expected Outcomes
+## Expected Outcomes（预期产出）
 
 完成本 Mission 后，学生应能：
 
@@ -125,7 +125,7 @@ Sender State → Wireless Message → Receiver Read → Receiver Behavior
 - 当接收端没有反应时，把连接状态作为一个检查段。
 - 比较串口消息和无线消息：消息约定相同，连接方式不同。
 
-## Assessment Signals
+## Assessment Signals（评估信号）
 
 | 能力 | 可观察表现 | 证据 |
 | --- | --- | --- |
@@ -135,7 +135,7 @@ Sender State → Wireless Message → Receiver Read → Receiver Behavior
 | Debug | 能把问题定位到发送、消息、连接、接收或解释规则 | 连接状态检查图 |
 | Transfer | 能说明串口消息和无线消息的相同点和不同点 | 对比表 |
 
-## Lesson Decomposition
+## Lesson Decomposition（课时拆解）
 
 本 Mission 已展开为三节 Lesson。三节 Lesson 仍保持教师预配置无线示例、学生不配网、不选择协议、不进入网络教程的边界。
 
@@ -145,13 +145,13 @@ Sender State → Wireless Message → Receiver Read → Receiver Behavior
 | L2 Change the Wireless Message | 消息内容改变接收端解释 | 消息格式表 | 不新增第三块设备，不切换通信方案 |
 | L3 Debug the Missing Wireless Message | 通信失败时新增连接状态检查段 | 通信故障定位图 | 不讲路由、加密、云服务或生产级诊断 |
 
-## Learning Flow Skeleton
+## Learning Flow Skeleton（学习流程骨架）
 
-### Question
+### Question（问题）
 
 从一个可观察问题开始：两块设备没有连在一起，为什么一块设备的状态变化能让另一块设备知道。
 
-### Predict
+### Predict（预测）
 
 学生在修改前先预测：
 
@@ -159,7 +159,7 @@ Sender State → Wireless Message → Receiver Read → Receiver Behavior
 - 如果无线连接断开，接收端会不会收到新消息。
 - 如果接收端期待 `STATE:ON`，但发送端发 `STATUS:ON`，会不会正确解释。这里的 `STATUS:ON` 是格式不一致的反例，只在消息格式或调试活动中使用。
 
-### Observe
+### Observe（观察）
 
 学生观察可见证据：
 
@@ -168,7 +168,7 @@ Sender State → Wireless Message → Receiver Read → Receiver Behavior
 - 接收端输出或状态是否跟消息一致。
 - 断开或恢复连接时，消息表现是否变化。
 
-### Experiment
+### Experiment（实验）
 
 每节 Lesson 只选择一个关键变量：
 
@@ -178,7 +178,7 @@ Sender State → Wireless Message → Receiver Read → Receiver Behavior
 
 不要同时改变无线配置、代码、接线和消息格式。
 
-### Model
+### Model（建模）
 
 学生至少产出一张发送端和接收端模型，并标出可检查位置。最低模板是：
 
@@ -188,7 +188,7 @@ Sender State → Wireless Message → Receiver Read → Receiver Behavior
 
 每一段只填写一条可观察证据，例如“发送端日志显示已发送”或“接收端日志没有新消息”。
 
-### Challenge
+### Challenge（挑战）
 
 挑战应迁移无线消息模型，而不是堆叠网络功能。
 
@@ -198,11 +198,11 @@ Sender State → Wireless Message → Receiver Read → Receiver Behavior
 - 在图上标出连接断开时问题发生在哪一段。
 - 比较串口消息和无线消息：消息约定哪里相同，连接方式哪里不同。
 
-### Summary
+### Summary（总结）
 
 学生最后应能用自己的话说明：无线改变的是连接通道，不改变“发送端状态 → 消息 → 接收端解释”的核心；调试时需要额外检查连接状态。
 
-## Extensions and Non-goals
+## Extensions and Non-goals（扩展与非目标）
 
 后续可以把同一模型迁移到远程控制、网页按钮或多设备状态通知。但这些扩展只有在学生已经能解释当前的发送端、消息、连接状态、接收端和解释规则之后再进入。
 

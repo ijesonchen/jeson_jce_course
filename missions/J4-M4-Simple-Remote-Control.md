@@ -1,6 +1,6 @@
-# J4-M4 Simple Remote Control
+# J4-M4 Simple Remote Control（简单远程控制）
 
-## Mission Identity
+## Mission Identity（任务身份）
 
 `J4-M4 Simple Remote Control` 属于 J4 Communication。它让学生看到远程输入可以影响本地输出：远处的动作不是直接点亮设备，而是先被表达成控制消息，再由本地设备接收、解释并执行。
 
@@ -10,13 +10,13 @@
 
 本 Mission 把 J2 的输入、J3 的规则和 J4 的消息连接起来，但仍然只围绕一个端到端通信链路展开。
 
-## Mission Role in J4
+## Mission Role in Journey（任务在 Journey 中的作用）
 
 J4-M1 建立消息格式，J4-M2 建立设备到设备信息流，J4-M3 建立无线发送和接收模型。J4-M4 在这些基础上增加“远程动作作为输入入口”这一关系。
 
 本 Mission 为 J4-M5 的错误定位提供更完整的链路：远程入口、控制消息、连接、本地接收、解释规则和输出行为。
 
-## Experiment Definition
+## Experiment Definition（实验定义）
 
 默认实验是一块 ESP32 作为本地接收端和输出端，教师预配置一个本地网页按钮作为唯一默认远程控制入口。学生按下网页按钮后，本地 ESP32 收到一条控制消息，并让 LED 或板载可见输出按约定改变。
 
@@ -30,7 +30,7 @@ J4-M1 建立消息格式，J4-M2 建立设备到设备信息流，J4-M3 建立�
 
 默认控制入口固定为教师预配置的本地网页按钮，通过课堂电脑或教师指定浏览器设备访问。另一块 ESP32 按钮端、手机 App 或其他入口只作为 Extensions，不进入 v0.5 默认硬件契约。课堂不比较多种 Web 技术，也不让学生处理复杂配网。
 
-## HW Kit / Hardware Contract
+## HW Kit / Hardware Contract（硬件套件 / 硬件契约）
 
 本 Mission 引用 `docs/03-Hardware-Kit.md` 中的 ESP32 微控制器包，并可引用基础元件组作为本地可见输出。
 
@@ -53,7 +53,7 @@ J4-M1 建立消息格式，J4-M2 建立设备到设备信息流，J4-M3 建立�
 
 本 Mission 明确不引入 Raspberry Pi、云端部署、用户登录和权限系统、手机 App 开发、多设备群控、复杂 UI 和生产级网络安全。
 
-## System Model
+## System Model（系统模型）
 
 本 Mission 的主模型是：
 
@@ -67,13 +67,13 @@ Remote Action → Control Message → Local Device Input → Local Output
 远程入口 → 控制消息 → 连接状态 → ESP32 接收 → 解释规则 → LED 输出
 ```
 
-## Learning Boundaries
+## Learning Boundaries（学习边界）
 
 本 Mission 只处理一个远程动作控制一个本地输出。v0.5 默认入口固定为教师预配置的本地网页按钮；手机浏览器、另一块 ESP32 按钮端或其他入口不成为默认课堂主线。
 
 本 Mission 不讲复杂 Web 开发、HTTP 细节、账号系统、权限、安全认证、云平台、多用户控制或公网访问。学生只需要看懂远程动作如何被表达成消息，以及本地设备如何解释消息。
 
-## Observable Evidence
+## Observable Evidence（可观察证据）
 
 | 证据 | 说明 |
 | --- | --- |
@@ -89,7 +89,7 @@ Remote Action → Control Message → Local Device Input → Local Output
 | --- | --- | --- | --- | --- |
 | 按 ON | `LED:ON` | 收到 `LED:ON` | LED 亮 |  |
 
-## Expected Outcomes
+## Expected Outcomes（预期产出）
 
 完成本 Mission 后，学生应能：
 
@@ -99,7 +99,7 @@ Remote Action → Control Message → Local Device Input → Local Output
 - 在改变控制消息前预测本地输出是否会变化。
 - 当远程控制失败时，分段检查远程入口、消息、连接、本地接收和输出。
 
-## Assessment Signals
+## Assessment Signals（评估信号）
 
 | 能力 | 可观察表现 | 证据 |
 | --- | --- | --- |
@@ -109,7 +109,7 @@ Remote Action → Control Message → Local Device Input → Local Output
 | Debug | 能沿远程入口、消息、连接、本地接收、输出分段检查 | 可观察证据表 |
 | Transfer | 能把同一链路迁移到另一种本地输出 | 改造说明 |
 
-## Lesson Decomposition
+## Lesson Decomposition（课时拆解）
 
 本 Mission 已展开为三节 Lesson。三节 Lesson 仍保持教师预配置本地网页按钮入口、学生不开发网页、不配置网络、不进入生产级安全的边界。
 
@@ -119,13 +119,13 @@ Remote Action → Control Message → Local Device Input → Local Output
 | L2 Local Device Interprets Control | 本地解释规则决定输出 | 端到端链路图 | 不同时改变入口、连接和接线 |
 | L3 Trace a Failed Remote Control | 远程控制失败时分段检查 | 可观察证据表 | 不讲安全认证、云日志或生产级诊断 |
 
-## Learning Flow Skeleton
+## Learning Flow Skeleton（学习流程骨架）
 
-### Question
+### Question（问题）
 
 我在远处按一下按钮，本地设备为什么会亮灯或改变状态。
 
-### Predict
+### Predict（预测）
 
 学生在控制前预测：
 
@@ -133,15 +133,15 @@ Remote Action → Control Message → Local Device Input → Local Output
 - 本地设备收到 `LED:ON` 后应怎样反应。
 - 如果本地设备收到不认识的消息，会不会改变输出。
 
-### Observe
+### Observe（观察）
 
 学生观察远程入口是否产生动作、本地设备是否收到消息、本地输出是否按约定改变。
 
-### Experiment
+### Experiment（实验）
 
 每次只改变一个关键变量：远程发送的消息、本地解释规则或本地输出状态。不要同时改变网页入口、无线连接、本地接线和解释规则。
 
-### Model
+### Model（建模）
 
 学生至少产出一张端到端链路图：
 
@@ -149,7 +149,7 @@ Remote Action → Control Message → Local Device Input → Local Output
 Remote Button → Control Message → ESP32 Receive → Rule → LED Output
 ```
 
-### Challenge
+### Challenge（挑战）
 
 可选挑战：
 
@@ -157,11 +157,11 @@ Remote Button → Control Message → ESP32 Receive → Rule → LED Output
 - 标出链路中每一段的可观察证据。
 - 解释“网页按钮不是直接点亮 LED，而是发出消息”。
 
-### Summary
+### Summary（总结）
 
 学生最后应能用自己的话说明：远程按钮动作先变成控制消息，再被本地 ESP32 接收和解释，最后才改变本地输出。
 
-## Extensions and Non-goals
+## Extensions and Non-goals（扩展与非目标）
 
 后续可以把远程控制模型迁移到更多输出、状态显示、另一块 ESP32 按钮端、手机浏览器入口或小型系统集成。但扩展应发生在学生已经能解释当前端到端链路之后。
 

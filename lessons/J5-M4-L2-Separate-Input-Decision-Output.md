@@ -1,6 +1,6 @@
-# J5-M4-L2 Separate Input, Decision, Output
+# J5-M4-L2 Separate Input, Decision, Output（分开输入、决定和输出）
 
-## Lesson Brief
+## Lesson Brief（课时简报）
 
 | 项目 | 内容 |
 | --- | --- |
@@ -13,9 +13,9 @@
 
 本节沿用 L1 的硬件和 Serial Monitor。学生只重排或重命名一个显示字段，不新增网页、网络或多个传感器。
 
-## 课堂实验流程
+## Classroom Lab Flow（课堂实验流程）
 
-### 本节问题
+### This Lesson's Question（本节问题）
 
 今天要回答的问题是：`把输入、判断和输出混在一起显示，为什么容易误解？`
 
@@ -25,7 +25,7 @@
 Input Column | Decision Column | Output Column
 ```
 
-### 任务一：比较两种显示
+### Task 1（任务一：比较两种显示）
 
 乱序显示：
 
@@ -44,7 +44,7 @@ INPUT input=ACTIVE | DECISION state=NEEDS_ATTENTION | OUTPUT led=ON | count=18
 | 乱序显示 | 是 / 否 | 是 / 否 | 是 / 否 |
 | 三栏显示 | 是 / 否 | 是 / 否 | 是 / 否 |
 
-### 任务二：上传三栏显示程序
+### Task 2（任务二：上传三栏显示程序）
 
 ```cpp
 const int inputPin = 27;
@@ -76,7 +76,7 @@ void loop() {
 }
 ```
 
-### 任务三：只改一个显示标签
+### Task 3（任务三：只改一个显示标签）
 
 选择一个标签改得更清楚，例如把 `state=NEEDS_ATTENTION` 改成 `decision=ATTENTION`。不要同时改规则、输入接法和输出硬件。
 
@@ -84,7 +84,7 @@ void loop() {
 | --- | --- | --- |
 |  |  |  |
 
-### 建模
+### Model（建模）
 
 完成三栏字段来源表。
 
@@ -94,12 +94,12 @@ void loop() {
 | Decision |  |  |  |
 | Output |  |  |  |
 
-## 评估信号
+## Assessment Signals（评估信号）
 
 - 学生能把字段放入输入、判断、输出三栏。
 - 学生能说明显示结构会影响人的理解速度。
 - 学生能只修改一个标签或字段顺序，不改变系统行为。
 
-## 不讲什么
+## What Not To Teach（不教学内容）
 
 本节不讲复杂 UI 布局、CSS、网页前端、数据库、网络协议、Raspberry Pi 或生产级仪表盘。

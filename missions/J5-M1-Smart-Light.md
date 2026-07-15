@@ -1,6 +1,6 @@
-# J5-M1 Smart Light
+# J5-M1 Smart Light（智能灯）
 
-## Mission Identity
+## Mission Identity（任务身份）
 
 `J5-M1 Smart Light` 属于 J5 System，是 J5 的验证入口。它用 ESP32、光线输入和 LED 输出组成一个最小闭环，让学生看到系统可以根据环境变化自动调整输出。
 
@@ -10,7 +10,7 @@
 
 本 Mission 不追求“真正可商用的智能灯”。它只要求学生看见并解释：环境光进入系统，阈值规则产生决定，LED 输出改变可见状态，并形成下一轮反馈。
 
-## Summary
+## Summary（总结）
 
 - 默认路径：教师预检查的 ESP32 + 固定光线输入 + 固定 LED 输出。
 - 课前必查：板卡端口、LED 方向、限流电阻、GND、光线传感器读数方向和默认阈值。
@@ -18,13 +18,13 @@
 - 最大风险：把 L3 误写成重新调输入、阈值和输出的综合复习课。
 - Challenge 倾向：解释反馈、定位闭环中哪一段误导预测，少做新增功能。
 
-## Mission Role in Journey
+## Mission Role in Journey（任务在 Journey 中的作用）
 
 J5-M1 承接 J1 的输出、J2 的输入和 J3 的阈值规则，把它们第一次组织成完整闭环。它是 J5 后续报警、远端监看、仪表盘和最终项目的共同基线。
 
 本 Mission 新增的唯一主要工程关系是：输出结果不只是结束动作，还会改变人对环境的观察，并成为反馈的一部分。
 
-## Experiment Definition
+## Experiment Definition（实验定义）
 
 默认实验是一套教师预检查的 ESP32 智能灯：光线传感器读取环境亮度，程序用一个阈值决定 LED 亮灭，学生通过遮挡传感器和调整阈值观察触发时机。
 
@@ -38,7 +38,7 @@ J5-M1 承接 J1 的输出、J2 的输入和 J3 的阈值规则，把它们第一
 
 首轮实现不同时更换传感器、改变接线、加入无线通信或切换平台。传感器读数方向由教师课前确认，Lesson 中再固定具体引脚和接线步骤。
 
-## HW Kit / Hardware Contract
+## HW Kit / Hardware Contract（硬件套件 / 硬件契约）
 
 本 Mission 引用 `docs/03-Hardware-Kit.md` 中的 ESP32 微控制器包和基础元件组。
 
@@ -62,7 +62,7 @@ J5-M1 承接 J1 的输出、J2 的输入和 J3 的阈值规则，把它们第一
 
 本 Mission 明确不引入无线通信、远端显示、Raspberry Pi、机器学习、云服务和复杂照明控制算法。
 
-## System Model
+## System Model（系统模型）
 
 本 Mission 的主模型是：
 
@@ -76,13 +76,13 @@ Ambient Light → Light Sensor → Threshold Rule → LED Output → Visible Fee
 环境变暗 → 输入值变化 → 规则判断“要亮” → LED 亮 → 人看见状态变化
 ```
 
-## Learning Boundaries
+## Learning Boundaries（学习边界）
 
 本 Mission 只处理一个输入、一个阈值规则和一个可见输出。它不讲光敏电阻内部物理机制、完整 ADC 原理、PWM 调光、自动控制理论或商业智能照明。
 
 学生需要理解的是系统关系，而不是记住完整 Arduino API。阈值可以用一个简单数字表达，传感器读数只解释到足以支持预测和记录。
 
-## Observable Evidence
+## Observable Evidence（可观察证据）
 
 | 证据 | 说明 |
 | --- | --- |
@@ -98,7 +98,7 @@ Ambient Light → Light Sensor → Threshold Rule → LED Output → Visible Fee
 | --- | --- | --- | --- | --- |
 | 明亮 / 变暗 |  |  | 亮 / 灭 |  |
 
-## Expected Outcomes
+## Expected Outcomes（预期产出）
 
 完成本 Mission 后，学生应能：
 
@@ -108,7 +108,7 @@ Ambient Light → Light Sensor → Threshold Rule → LED Output → Visible Fee
 - 用图表达 `Real World → Information → Input → Transform → Output → Feedback → Real World`。
 - 当灯不按预期亮灭时，先检查输入、规则、输出和环境反馈，而不是只说“程序坏了”。
 
-## Assessment Signals
+## Assessment Signals（评估信号）
 
 | 能力 | 可观察表现 | 证据 |
 | --- | --- | --- |
@@ -118,7 +118,7 @@ Ambient Light → Light Sensor → Threshold Rule → LED Output → Visible Fee
 | Debug | 灯不亮时能分段检查传感器、规则和 LED | 检查记录 |
 | Transfer | 能说明同一模型可迁移到“自动提醒”类系统 | 改造说明 |
 
-## Lesson Decomposition
+## Lesson Decomposition（课时拆解）
 
 如果后续展开完整 Lesson，本 Mission 可拆成三节。当前文档只保留 Mission 概览，不写 Raspberry Pi 或具体课堂正文。
 
@@ -128,33 +128,33 @@ Ambient Light → Light Sensor → Threshold Rule → LED Output → Visible Fee
 | L2 Decide with a Threshold | 阈值如何决定 LED 亮灭 | 阈值规则表 | 不新增无线通信、蜂鸣器或调光算法 |
 | L3 Close the Feedback Loop | LED 输出结果如何成为下一次观察和预测的反馈 | 闭环系统图 | 固定输入和阈值，不重新调传感器、阈值或输出规则 |
 
-## Learning Flow Skeleton
+## Learning Flow Skeleton（学习流程骨架）
 
-### Question
+### Question（问题）
 
 为什么有些灯会在环境变暗时自动亮起。
 
-### Predict
+### Predict（预测）
 
 学生在遮挡传感器或调整阈值前预测：读数会怎样变，LED 会更早还是更晚亮。进入 L3 时，输入和阈值保持不变，学生只预测 LED 亮灭这个输出会怎样帮助人判断系统状态。
 
-### Observe
+### Observe（观察）
 
 学生观察传感器读数、LED 亮灭、阈值改变前后的触发时机，以及遮挡解除后系统是否回到预期状态。
 
-### Experiment
+### Experiment（实验）
 
 每次只改变一个变量：L1 只改变环境光，L2 只改变阈值，L3 不再改输入和阈值，只观察 LED 输出如何成为反馈证据。不要同时换传感器、改接线和加入通信。
 
-### Model
+### Model（建模）
 
 学生至少产出一张闭环系统图，并用表格记录环境状态、读数、阈值和 LED 行为。
 
-### Challenge
+### Challenge（挑战）
 
 可选挑战优先选择删减、解释或定位类任务：删除一个不必要的显示项并说明系统是否仍清楚，用系统图解释为什么灯可能反复亮灭，或定位“读数、阈值、LED、反馈”中哪一段让预测失败。不要把挑战写成新增闪烁模式或升级平台。
 
-## Extensions and Non-goals
+## Extensions and Non-goals（扩展与非目标）
 
 后续可以把同一闭环迁移到报警、远端监看或仪表盘。进入这些扩展前，学生应先能解释本 Mission 的输入、阈值、输出和反馈。
 

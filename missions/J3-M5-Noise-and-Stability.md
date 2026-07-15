@@ -1,12 +1,12 @@
-# J3-M5 Noise and Stability
+# J3-M5 Noise and Stability（噪声与稳定）
 
-## Mission Identity
+## Mission Identity（任务身份）
 
 `J3-M5 Noise and Stability` 是 J3 的 Mission brief。它让学生看见：真实输入常常会跳动，系统需要用简单规则让反应更稳定。
 
 本 Mission 承接阈值和传感器数值，但重点不是做复杂算法，而是理解“不稳定输入会影响输出决定”。
 
-## 核心问题
+## Core Question（核心问题）
 
 系统怎样处理不稳定输入，避免输出乱跳。
 
@@ -16,13 +16,13 @@
 - 如果直接用单一阈值，输出可能频繁切换。
 - 简单稳定规则可以让系统反应更可靠。
 
-## Mission Role in Journey
+## Mission Role in Journey（任务在 Journey 中的作用）
 
 J3-M2 让学生理解阈值判断，J3-M4 让学生理解状态和过去记录会影响下一次反应。J3-M5 把这两条经验合在一个更真实的问题中：当输入值不稳定时，系统不能只看一次读数就轻易改变输出。
 
 本 Mission 是 J3 的收束样例。它不引入新硬件层级，而是帮助学生把转换理解从“规则能工作”推进到“规则在真实世界的波动中是否可靠”。
 
-## System Model
+## System Model（系统模型）
 
 ```text
 Raw Input → Stability Rule → Stable Decision → Output Behavior
@@ -34,7 +34,7 @@ Raw Input → Stability Rule → Stable Decision → Output Behavior
 Light Values → 3-Time Confirmation → LED Behavior
 ```
 
-## Experiment Definition
+## Experiment Definition（实验定义）
 
 默认实验是一个光线输入靠近阈值时，LED 可能频繁亮灭；加入一种简单稳定规则后，输出变得更少乱跳。教师提前准备可工作的 ESP32 示例，能够在串口显示原始值、直接判断结果和稳定判断结果。
 
@@ -48,20 +48,20 @@ Light Values → 3-Time Confirmation → LED Behavior
 
 当前已补齐本 Mission 的三节 Lesson 正文：`J3-M5-L1`、`J3-M5-L2`、`J3-M5-L3`。
 
-## Learning Boundaries
+## Learning Boundaries（学习边界）
 
 本 Mission 只引入一种简单稳定策略：连续 3 次确认。不要同时讲简单平均、窗口平均、留出触发间隔或多种滤波算法。
 
 学生不需要学习信号处理、统计学或控制理论。只要能解释“原始值会抖，处理后的决定更稳定”，就达成本 Mission 目标。
 
-## 课堂表达
+## Classroom Wording（课堂表述）
 
 - 原始值 = 传感器刚读到的数字，可能会跳。
 - 稳定规则 = 不被一次跳动骗到的规则。
 - 连续 3 次确认 = 同样的判断连续出现 3 次，系统才相信它。
 - 稳定决定 = 经过确认后才拿来控制输出的决定。
 
-## HW Kit / Hardware Contract
+## HW Kit / Hardware Contract（硬件套件 / 硬件契约）
 
 本 Mission 引用 `docs/03-Hardware-Kit.md` 中的 ESP32 微控制器包和基础元件组。
 
@@ -99,7 +99,7 @@ Light Values → 3-Time Confirmation → LED Behavior
 
 当前硬件已经足够暴露本 Mission 的工程关系：真实输入可能波动，系统通过一种稳定规则把原始值变成更可靠的决定。串口是观察工具，不作为本 Mission 的新课程主线。
 
-## Observable Evidence
+## Observable Evidence（可观察证据）
 
 | 证据 | 说明 |
 | --- | --- |
@@ -108,7 +108,7 @@ Light Values → 3-Time Confirmation → LED Behavior
 | 稳定判断结果 | 学生能看到加入一种稳定规则后输出更少乱跳 |
 | 取舍记录 | 学生能记录稳定性提高后反应可能稍慢 |
 
-## Expected Outcomes
+## Expected Outcomes（预期产出）
 
 完成本 Mission 后，学生应能：
 
@@ -118,7 +118,7 @@ Light Values → 3-Time Confirmation → LED Behavior
 - 用对比表表达直接判断和稳定判断的差异。
 - 说明稳定和灵敏之间可能存在取舍。
 
-## Assessment Signals
+## Assessment Signals（评估信号）
 
 | 能力 | 可观察表现 | 证据 |
 | --- | --- | --- |
@@ -128,7 +128,7 @@ Light Values → 3-Time Confirmation → LED Behavior
 | Debug | 能判断问题在输入波动、稳定规则还是输出 | 对比表或故障图 |
 | Reflect | 能说明更稳定可能意味着更迟钝 | 取舍说明 |
 
-## Lesson Decomposition
+## Lesson Decomposition（课时拆解）
 
 本 Mission 已展开为三节 Lesson。三节 Lesson 仍只使用连续 3 次确认这一种稳定策略，不进入平均值、滤波、统计或控制理论。
 
@@ -138,13 +138,13 @@ Light Values → 3-Time Confirmation → LED Behavior
 | J3-M5-L2 Add One Stability Rule | 连续 3 次确认改变最终决定 | 直接判断 / 稳定判断对比表 | 不同时讲平均值、窗口或其他稳定策略 |
 | J3-M5-L3 Balance Stable and Fast | 固定连续 3 次确认带来稳定和迟钝取舍 | 取舍说明 | 不改变确认次数，不引入复杂数据记录、控制理论或多传感器 |
 
-## Learning Flow Skeleton
+## Learning Flow Skeleton（学习流程骨架）
 
-### Question
+### Question（问题）
 
 从一个可观察问题开始：为什么光线差不多没变，系统却一会儿亮、一会儿灭。
 
-### Predict
+### Predict（预测）
 
 学生在加入稳定规则前先预测：
 
@@ -152,7 +152,7 @@ Light Values → 3-Time Confirmation → LED Behavior
 - 如果要求连续 3 次都满足条件，输出会更稳定还是更迟钝。
 - 如果只看一次读数，可能出现什么误判。
 
-### Observe
+### Observe（观察）
 
 学生观察：
 
@@ -160,7 +160,7 @@ Light Values → 3-Time Confirmation → LED Behavior
 - 直接判断时输出是否频繁变化。
 - 加入一种稳定规则后，输出是否更少乱跳。
 
-### Experiment
+### Experiment（实验）
 
 每次只改变一个关键变量：
 
@@ -170,7 +170,7 @@ Light Values → 3-Time Confirmation → LED Behavior
 
 不要同时改变传感器、阈值、输出元件、确认次数和稳定策略。
 
-### Model
+### Model（建模）
 
 本 Mission 至少产出一张原始值与处理值对比表：
 
@@ -186,7 +186,7 @@ Light Values → 3-Time Confirmation → LED Behavior
 Raw Sensor Value → 3-Time Confirmation → Stable Decision → LED
 ```
 
-### Challenge
+### Challenge（挑战）
 
 挑战应迁移稳定思想，而不是增加复杂算法。
 
@@ -196,7 +196,7 @@ Raw Sensor Value → 3-Time Confirmation → Stable Decision → LED
 - 对比直接判断和连续 3 次确认之间的差别。
 - 用自己的话说明为什么真实传感器值不一定完全稳定。
 
-### Summary
+### Summary（总结）
 
 学生应能说明：
 
@@ -205,7 +205,7 @@ Raw Sensor Value → 3-Time Confirmation → Stable Decision → LED
 - 稳定规则让系统不被单次跳动轻易影响。
 - 稳定性和反应速度之间可能有取舍。
 
-## 关键模型产物
+## Key Model Artifacts（关键模型产物）
 
 | 模型产物 | 用途 | 最小形式 |
 | --- | --- | --- |
@@ -214,7 +214,7 @@ Raw Sensor Value → 3-Time Confirmation → Stable Decision → LED
 | 预测记录 | 支持规则调整前预测 | 简短表格 |
 | 取舍说明 | 表达稳定与灵敏的关系 | 2–3 句话 |
 
-## Extensions and Non-goals
+## Extensions and Non-goals（扩展与非目标）
 
 本 Mission 暂不讲：
 

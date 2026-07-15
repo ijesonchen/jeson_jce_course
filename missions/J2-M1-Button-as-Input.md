@@ -1,18 +1,18 @@
-# J2-M1 Button as Input
+# J2-M1 Button as Input（按钮作为输入）
 
-## Mission Identity
+## Mission Identity（任务身份）
 
 `J2-M1 Button as Input` 属于 J2 Input，是 J2 的 Stage 2 单点验证 Mission。它回答的核心工程问题是：程序怎样读到人的按钮动作。
 
 本 Mission 的最小角色是让学生第一次稳定看见“真实动作 → 输入设备 → 输入信号 → 程序读取”。按钮不是器材知识点，LED 也不是作品目标；按钮负责暴露输入关系，LED 只作为判断程序是否读到输入的观察证据。
 
-## Mission Role in Journey
+## Mission Role in Journey（任务在 Journey 中的作用）
 
 J1 已经让学生知道程序可以通过 LED 改变真实世界。J2-M1 把方向反过来：真实世界中的按下和松开先进入系统，程序再读取这个变化。
 
 它为 J2-M2 和 J2-M3 铺路：后续的光线和距离输入会从离散状态扩展到连续或近似连续读数，但它们都复用同一个输入链路模型。J2-M1 新增的唯一主要工程关系是“人的动作可以变成程序可读的输入状态”。
 
-## Experiment Definition
+## Experiment Definition（实验定义）
 
 - 最小成功标准：学生按下和松开按钮时，程序读到的输入状态发生可观察变化，并能通过 LED 或串口证据确认这种变化。
 - 默认课堂实现路径：教师使用 ESP32 DevKit、Breadboard、轻触按键或滑动开关、固定按钮接法和一个 LED 反馈示例；学生围绕同一固定配置进行预测、观察、记录和局部检查。
@@ -20,7 +20,7 @@ J1 已经让学生知道程序可以通过 LED 改变真实世界。J2-M1 把方
 - 核心现象：同一程序和同一接线下，按钮状态变化会让 LED 反馈或串口读数改变；如果 GND、输入引脚或按钮连接不一致，程序可能读不到预期状态。
 - 最终系统关系：学生能用图或表表达 `Button Action → Button / Connection → ESP32 Pin → Program Read`，并能说明 LED 只是观察程序读取结果的反馈。
 
-## HW Kit / Hardware Contract
+## HW Kit / Hardware Contract（硬件套件 / 硬件契约）
 
 本 Mission 引用 `docs/03-Hardware-Kit.md` 中的基础元件组和 ESP32 微控制器包。
 
@@ -50,7 +50,7 @@ J1 已经让学生知道程序可以通过 LED 改变真实世界。J2-M1 把方
 
 当前硬件已经足够暴露本 Mission 的工程关系：按钮给出最清楚的离散真实动作，ESP32 能读取输入，LED 能让读数结果可见。Mission 明确不引入光敏电阻、距离传感器、蜂鸣器、舵机、屏幕、第二块 ESP32、Raspberry Pi、ESP32 无线能力或多传感器输入。
 
-## System Model
+## System Model（系统模型）
 
 主模型：
 
@@ -66,13 +66,13 @@ Button Action → Button / Connection → ESP32 Pin → Program Read → LED Fee
 
 其中 `LED Feedback` 只是观察证据，不改变本 Mission 的主线。学生需要区分“按钮是输入设备”和“LED 是输出反馈”。
 
-## Learning Boundaries
+## Learning Boundaries（学习边界）
 
 本 Mission 只处理按钮作为输入，不同时推进光线、距离、声音、多传感器或复杂自动控制。
 
 可以短暂解释按钮接通 / 断开、GND、引脚和程序读取之间的关系，但不系统讲按钮内部结构、完整上拉 / 下拉电路、去抖、状态机、Arduino API 全量用法或复杂条件分支。`if` 语句只作为已有编程经验的最小使用，不作为本 Mission 的主要新变量。
 
-## Observable Evidence
+## Observable Evidence（可观察证据）
 
 学生和教师应能观察到：
 
@@ -81,7 +81,7 @@ Button Action → Button / Connection → ESP32 Pin → Program Read → LED Fee
 - 输入引脚、GND 或按钮连接不一致时，反馈不再符合预测。
 - 同一按钮动作在记录表中对应稳定的程序读数或反馈状态。
 
-## Expected Outcomes
+## Expected Outcomes（预期产出）
 
 完成本 Mission 后，学生应能：
 
@@ -91,7 +91,7 @@ Button Action → Button / Connection → ESP32 Pin → Program Read → LED Fee
 4. 用图表达 `Button Action → ESP32 Pin → Program Read`。
 5. 当按钮没有效果时，先沿输入链路检查按钮、连接、GND、引脚和程序读取，再检查反馈输出。
 
-## Assessment Signals
+## Assessment Signals（评估信号）
 
 | 能力 | 可观察表现 | 证据 |
 | --- | --- | --- |
@@ -101,7 +101,7 @@ Button Action → Button / Connection → ESP32 Pin → Program Read → LED Fee
 | Debug | 能按输入链路逐段检查 | 输入故障定位图 |
 | Transfer | 能把“按钮是输入”迁移到开关等离散输入 | 简短类比说明 |
 
-## Lesson Decomposition
+## Lesson Decomposition（课时拆解）
 
 | Lesson | 唯一核心变量 | 主要模型产物 | 不跨越的边界 |
 | --- | --- | --- | --- |
@@ -111,25 +111,25 @@ Button Action → Button / Connection → ESP32 Pin → Program Read → LED Fee
 
 三节 Lesson 共同构成从“读到一次状态”到“记录输入事件”再到“定位输入故障”的连续链路。每节课都应默认 90 分钟内完成一个小闭环，并保留清晰的模型产物。
 
-## Learning Flow Skeleton
+## Learning Flow Skeleton（学习流程骨架）
 
-### Question
+### Question（问题）
 
 我按下按钮，程序怎么知道。
 
-### Predict
+### Predict（预测）
 
 学生先预测按钮松开、按下、GND 断开或读错引脚时，程序读数和 LED 反馈会怎样变化。
 
-### Observe
+### Observe（观察）
 
 学生观察按钮动作、LED 反馈、串口读数或教师展示的输入状态，确认真实动作是否进入程序。
 
-### Experiment
+### Experiment（实验）
 
 每次只改变一个变量：按钮状态、输入引脚检查、GND 路径检查或 LED 显示规则。不要同时改变按钮接线、LED 接线、程序引脚和供电。
 
-### Model
+### Model（建模）
 
 学生产出输入链路图：
 
@@ -143,15 +143,15 @@ Button Action → Button / Connection → ESP32 Pin → Program Read → LED Fee
 程序读取 → LED 反馈
 ```
 
-### Challenge
+### Challenge（挑战）
 
 挑战只迁移同一输入模型，例如让按钮按下时 LED 熄灭、松开时 LED 亮起，或用记录表说明两种按钮状态对应的读数。不要加入传感器、蜂鸣器、舵机、屏幕或通信。
 
-### Summary
+### Summary（总结）
 
 学生用自己的话说明：按钮是输入设备；按下或松开改变程序读到的输入信号；LED 只是帮助我们看到程序是否读到了输入；如果程序没有反应，可以沿输入链路逐段检查。
 
-## Extensions and Non-goals
+## Extensions and Non-goals（扩展与非目标）
 
 可延伸但不进入本 Mission 主线的方向：
 

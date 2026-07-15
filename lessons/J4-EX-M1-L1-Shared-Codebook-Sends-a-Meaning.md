@@ -1,6 +1,6 @@
-# J4-EX-M1-L1 Shared Codebook Sends a Meaning
+# J4-EX-M1-L1 Shared Codebook Sends a Meaning（共享码本发送含义）
 
-## Lesson Brief
+## Lesson Brief（课时简报）
 
 | 项目 | 内容 |
 | --- | --- |
@@ -13,9 +13,9 @@
 
 本节是 `J4-EX-M1 Secret Emoji Messenger` 的首节探索课。它复用 J4-M2 的两块 ESP32 有线半成品通信路径，但不把重点放在 UART、无线或协议比较上。学生只关注一件事：发送端和接收端必须共享同一张码本，接收端才会把短消息解释成同一个意思。
 
-## 实验配置与预配置
+## Experiment Setup and Preconfiguration（实验配置与预配置）
 
-### 教学目标
+### Teaching Goals（教学目标）
 
 完成本节后，学生应能：
 
@@ -25,7 +25,7 @@
 4. 用表格表达 `Shared Codebook → Message → Receiver Interpretation`。
 5. 当解释不符合预期时，先检查共享码本、发送日志、接收日志和解释表，不改通信协议、供电方式或引脚。
 
-### 课前准备与备用
+### Pre-class Prep and Fallback（课前准备与备用方案）
 
 - 准备两块 ESP32 DevKit 或课堂统一 ESP32 开发板，并贴上 `Sender`、`Receiver` 标签。
 - 教师课前上传发送端和接收端程序，确认两块 ESP32 都能通过 USB 独立供电并打印日志。
@@ -37,7 +37,7 @@
 - 本节不新增矩阵键盘、OLED、蜂鸣器、LED、按钮、传感器、网页、无线、云服务或 Raspberry Pi。
 - 课堂 PC 只作为 Arduino IDE 上传和 Serial Monitor 观察工具，不作为学生需要建模的通用计算设备。
 
-### 固定实验配置
+### Fixed Experiment Setup（固定实验配置）
 
 本节使用两块 ESP32 的 UART 有线半成品消息路径。学生主要选择或修改 4 条短消息，预测接收端解释，并观察两端日志。
 
@@ -75,7 +75,7 @@ flowchart LR
 | 共地 | Sender `GND` ↔ Receiver `GND` | 两块板需要共同参考地 |
 | 禁止连接 | `5V` / `VIN` / `3V3` | 不连接两块板的电源脚 |
 
-### 器材与备用
+### Parts and Fallback（器材与备用方案）
 
 | 器材 / 工具 | 数量 | 用途 |
 | --- | --- | --- |
@@ -86,7 +86,7 @@ flowchart LR
 | 共享码本卡 | 每组 1 张 | 记录 4 条短消息和对应含义 |
 | 角色标签纸 | 每组 2 张 | 标记发送端和接收端，减少混淆 |
 
-### 安全与课堂管理
+### Safety and Classroom Management（安全与课堂管理）
 
 - 两块 ESP32 只使用 USB 供电，不使用外部电源、电池盒或电源模块。
 - 学生不连接或断开 `5V`、`VIN`、`3V3`。
@@ -95,7 +95,7 @@ flowchart LR
 - 每次只改变共享码本相关内容：选择哪一条消息，或在教师许可下修改 4 条短消息及对应含义。
 - 不把本节扩展成 ESP-NOW、Wi-Fi、蓝牙、Web、App、云服务或通信协议比较。
 
-### 课堂结构
+### Classroom Structure（课堂结构）
 
 | 阶段 | 时间 | 目的 |
 | --- | --- | --- |
@@ -106,9 +106,9 @@ flowchart LR
 | 建模与调试 | 15 分钟 | 完成共享码本模型和分段检查表 |
 | 总结与小挑战 | 10 分钟 | 用自己的话说明共享码本为什么重要 |
 
-## 课堂实验流程
+## Classroom Lab Flow（课堂实验流程）
 
-### 本节问题
+### This Lesson's Question（本节问题）
 
 今天要回答的问题是：`双方怎样用同一张码本把短消息解释成同一个意思？`
 
@@ -118,7 +118,7 @@ flowchart LR
 Shared Codebook → Sender Message → Receiver Lookup → Meaning Log
 ```
 
-### 微知识：共享码本
+### Micro Knowledge（微知识：共享码本）
 
 共享码本是一张双方都同意使用的表。表里写着每条短消息代表什么含义。发送端发出短消息，接收端收到短消息后查同一张表，再打印解释。
 
@@ -126,7 +126,7 @@ Shared Codebook → Sender Message → Receiver Lookup → Meaning Log
 
 本节不展开：加密、密码学、完整通信协议、UART 数据帧、无线配对、网络配置、自动纠错或消息安全。
 
-### 任务一：认识共享码本
+### Task 1（任务一：认识共享码本）
 
 先看默认码本。每一行都有一条短消息和一个约定含义：
 
@@ -148,7 +148,7 @@ Shared Codebook → Sender Message → Receiver Lookup → Meaning Log
 
 不要把 `HAPPY` 直接当成机器“理解了开心”。机器只是按表查到对应解释。
 
-### 任务二：观察一条基准消息
+### Task 2（任务二：观察一条基准消息）
 
 发送端使用这段程序。教师可以课前上传，学生只需要看懂 `messageBook` 和 `chosenIndex`。
 
@@ -256,7 +256,7 @@ MEANING:I am happy
 | 接收端解释是否是 `MEANING:I am happy` |  |
 | 这条解释来自消息本身，还是来自共享码本 |  |
 
-### 任务三：先预测，再选择 4 条短消息
+### Task 3（任务三：先预测，再选择 4 条短消息）
 
 本节默认只修改发送端这一行：
 
@@ -283,7 +283,7 @@ int chosenIndex = 0;
 
 如果发送端和接收端日志都显示同一条消息，但接收端解释和你预测不同，先回到共享码本查对应行。
 
-### 任务四：设计或修改一张 4 行码本
+### Task 4（任务四：设计或修改一张 4 行码本）
 
 这是可选任务，不进入默认必做流程；如果时间不足，直接跳到建模。若课堂进度允许，教师可以让每组先在纸上设计一张新的 4 行码本。仍然保持 `TYPE:VALUE` 形式，仍然只有 4 条短消息。
 
@@ -306,7 +306,7 @@ int chosenIndex = 0;
 
 本节的修改仍然只是共享码本，不是更换通信协议。
 
-### 建模
+### Model（建模）
 
 请把今天的模型写成一张表：
 
@@ -326,7 +326,7 @@ Shared Codebook → Message → Receiver Interpretation
 
 本节的重点不是“ESP32 会聊天”，而是看见：消息含义来自发送方和接收方的共同约定。
 
-### 调试
+### Debug（调试）
 
 如果接收端解释没有按预测出现，不直接说“通信坏了”。按下面顺序检查：
 
@@ -345,7 +345,7 @@ Shared Codebook → Message → Receiver Interpretation
 
 不要用“换成无线”“换一个引脚”“重新配网”解决本节问题。今天的问题只沿共享码本、消息选择、发送日志、接收日志和解释表检查。
 
-### 小挑战
+### Challenge（挑战）
 
 按课堂进度选择一个，不要求全部完成。
 
@@ -355,13 +355,13 @@ Shared Codebook → Message → Receiver Interpretation
 
 挑战仍然只围绕共享码本和消息约定，不新增矩阵键盘、OLED、蜂鸣器、LED、网页、无线、云服务或第三块设备。
 
-### 教师 fallback 或扩展说明
+### Teacher Fallback or Extension Notes（教师 fallback 或扩展说明）
 
 如果教师因课堂布线条件改用 ESP-NOW 或其他已经验证的无线样例，本节学生任务不变：仍然只处理 4 条短消息和共享码本。无线只替代教师预配置的通信通道，不进入学生默认任务，不比较协议，不配网。
 
 默认学生材料仍以两块 ESP32 + USB 供电 + Serial Monitor + 教师预配置 UART 有线半成品消息为准。
 
-### 总结
+### Summary（总结）
 
 请用自己的话完成三句话：
 
@@ -377,7 +377,7 @@ Shared Codebook → Sender Message → Receiver Lookup → Meaning Log
 
 今天不是为了学习某个通信协议，也不是为了做真正安全的加密通信。今天只看见一件事：发送端和接收端共享同一张码本时，一条短消息才会变成双方都能理解的含义。
 
-## 评估信号
+## Assessment Signals（评估信号）
 
 本节通过的信号：
 
@@ -388,7 +388,7 @@ Shared Codebook → Sender Message → Receiver Lookup → Meaning Log
 - 学生能完成 4 行共享码本表。
 - 学生遇到解释异常时能先检查码本一致性、发送日志和接收日志，而不是改协议、供电或引脚。
 
-## 不讲什么
+## What Not To Teach（不教学内容）
 
 本节不讲：
 

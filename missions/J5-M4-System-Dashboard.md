@@ -1,6 +1,6 @@
-# J5-M4 System Dashboard
+# J5-M4 System Dashboard（系统仪表盘）
 
-## Mission Identity
+## Mission Identity（任务身份）
 
 `J5-M4 System Dashboard` 属于 J5 System。它让学生把系统运行状态组织成可读界面，理解完整系统不仅要做事，还要让人知道它正在读什么、怎样判断、输出什么、哪里可能出错。
 
@@ -10,7 +10,7 @@
 
 本 Mission 的重点不是做漂亮界面，而是把系统状态表达清楚。
 
-## Summary
+## Summary（总结）
 
 - v0.5 默认路径：ESP32 + 已验证按钮输入 + Serial Monitor 文本仪表盘；不使用网页状态页作为默认路径。
 - 课前必查：ESP32 端口、串口波特率、按钮接法、默认字段顺序、稳定更新样例和断开串口时的失败表现。
@@ -18,13 +18,13 @@
 - 最大风险：把仪表盘写成前端页面、网络配置或多字段数据结构课。
 - Challenge 倾向：删减字段、解释字段来源、定位显示过期 / 错误来自哪一段。
 
-## Mission Role in Journey
+## Mission Role in Journey（任务在 Journey 中的作用）
 
 J5-M4 承接 J5-M3 的观察端状态消息，并把“一个状态值”扩展成“输入、处理、输出、故障提示”的结构化显示。它为 J5-M5 的最终项目说明和调试计划提供表达格式。
 
 本 Mission 新增的唯一主要工程关系是：显示界面本身也是系统输出，它帮助人理解和调试系统。
 
-## Experiment Definition
+## Experiment Definition（实验定义）
 
 默认实验是在 ESP32 的 Serial Monitor 中显示一个小系统的文本仪表盘：原始输入、处理后的状态、输出状态和一个简单错误 / 更新时间提示。学生比较“只看输出”和“看串口仪表盘”时调试难度的差别。
 
@@ -38,7 +38,7 @@ J5-M4 承接 J5-M3 的观察端状态消息，并把“一个状态值”扩展�
 
 v0.5 默认只使用 Serial Monitor 文本仪表盘作为观察界面。本地网页状态页、Wi-Fi、本地 AP、浏览器地址和网页字段不进入默认路径，只能在 Extensions 中作为单独扩展说明。
 
-## HW Kit / Hardware Contract
+## HW Kit / Hardware Contract（硬件套件 / 硬件契约）
 
 本 Mission 引用 `docs/03-Hardware-Kit.md` 中的 ESP32 微控制器包，并可复用基础元件组中的单一输入器件。
 
@@ -61,7 +61,7 @@ v0.5 默认只使用 Serial Monitor 文本仪表盘作为观察界面。本地�
 
 本 Mission 明确不引入网页默认实现、Wi-Fi 配网、复杂前端框架、数据库存储、用户权限、公网部署、Linux 命令大全、机器学习界面或 Raspberry Pi、Linux 服务或相关课堂正文。
 
-## System Model
+## System Model（系统模型）
 
 本 Mission 的主模型是：
 
@@ -75,13 +75,13 @@ System Inputs → Processing State → Dashboard Display → Human Debug / Decis
 输入值 → 处理状态 → 显示字段 → 人判断系统是否正常
 ```
 
-## Learning Boundaries
+## Learning Boundaries（学习边界）
 
 本 Mission 只处理少量串口文本状态字段的组织和解释，不讲 UI 设计体系、前端框架、数据可视化平台、Linux 服务部署或生产级监控。
 
 学生需要理解的是：仪表盘是系统输出的一种，它可以帮助人调试；如果显示项错误、过期或缺失，人可能误解系统行为。
 
-## Observable Evidence
+## Observable Evidence（可观察证据）
 
 | 证据 | 说明 |
 | --- | --- |
@@ -97,7 +97,7 @@ System Inputs → Processing State → Dashboard Display → Human Debug / Decis
 | --- | --- | --- | --- |
 | Input Value | 输入设备 | 系统读到的原始值 |  |
 
-## Expected Outcomes
+## Expected Outcomes（预期产出）
 
 完成本 Mission 后，学生应能：
 
@@ -107,7 +107,7 @@ System Inputs → Processing State → Dashboard Display → Human Debug / Decis
 - 在显示异常时，尝试判断是输入、处理、更新还是人的解释出了问题。
 - 说明仪表盘是系统反馈的一部分，而不是系统本身。
 
-## Assessment Signals
+## Assessment Signals（评估信号）
 
 | 能力 | 可观察表现 | 证据 |
 | --- | --- | --- |
@@ -117,7 +117,7 @@ System Inputs → Processing State → Dashboard Display → Human Debug / Decis
 | Debug | 能根据显示异常定位输入、处理、显示或解释问题 | 故障定位图 |
 | Transfer | 能把同一显示结构用于报警或最终项目 | 仪表盘草图 |
 
-## Lesson Decomposition
+## Lesson Decomposition（课时拆解）
 
 本 Mission 已展开为三节 Lesson。三节 Lesson 仍保持 Serial Monitor 文本仪表盘默认路径，不进入 Raspberry Pi、Linux 服务、网页或相关课堂正文。
 
@@ -127,33 +127,33 @@ System Inputs → Processing State → Dashboard Display → Human Debug / Decis
 | L2 Separate Input, Decision, Output | 显示结构如何影响理解 | 输入 / 判断 / 输出三栏模型 | 不新增多个传感器或前端框架 |
 | L3 Debug a Misleading Display | 显示过期或错误时检查哪一段 | 显示故障定位图 | 不讲 Linux 服务、数据库或生产监控 |
 
-## Learning Flow Skeleton
+## Learning Flow Skeleton（学习流程骨架）
 
-### Question
+### Question（问题）
 
 如果一个系统已经开始自动运行，人怎样知道它现在是否正常。
 
-### Predict
+### Predict（预测）
 
 学生在调整串口显示内容前预测：只显示最终输出会漏掉什么，同时显示输入、判断和输出会怎样帮助调试，显示项过期会造成什么误判。
 
-### Observe
+### Observe（观察）
 
 学生观察输入值、当前规则判断结果、输出设备状态，以及串口文本仪表盘是否有过时、缺失或不一致的信息。
 
-### Experiment
+### Experiment（实验）
 
 每次只改变一个变量：增加一个状态显示项、改变显示标签或单位、对比原始值和处理后的状态。不要同时改网页、网络、前端布局或多个字段结构。
 
-### Model
+### Model（建模）
 
 学生至少产出一张输入到显示模型和一张仪表盘字段表，说明每个显示项来自哪里、帮助判断什么。
 
-### Challenge
+### Challenge（挑战）
 
 可选挑战优先选择删减、解释或定位类任务：删除一个不必要字段并说明系统是否仍可调试，解释每个字段来自系统哪一段，或定位一次显示过期 / 错误来自输入、处理、输出还是显示更新。不要把挑战写成新增网页或更多字段。
 
-## Extensions and Non-goals
+## Extensions and Non-goals（扩展与非目标）
 
 后续可以把仪表盘字段用于 Final Project 的项目说明和调试计划，也可以在扩展中迁移为教师预配置的本地网页状态页。网页扩展必须另写课堂网络 / 本地 AP、访问设备、预配置地址、断网预案和学生不配网边界。Raspberry Pi 可以作为人工确认后的完整系统扩展，但当前 Mission 不展开其 Lesson 正文。
 

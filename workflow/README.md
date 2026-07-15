@@ -1,4 +1,4 @@
-# Workflow Overview
+# Workflow Overview（工作流概览）
 
 本目录保存课程协作与发布流程。Open Pilot 公开快照只公开轻量 workflow：
 
@@ -7,7 +7,7 @@
 - Markdown-primary：课程正文、状态说明、review summary 以 Markdown 为主。
 - Issue-first contribution：公开 GitHub PR 是 proposal；被接受的改动先导回内部 source repo，经过 review/check 后再通过公开快照发布。
 
-## Public Workflow Files
+## Public Workflow Files（公开工作流文件）
 
 | 文件 | 公开定位 |
 | --- | --- |
@@ -18,7 +18,7 @@
 | `workflow/checks/docs-check.py` | 内部和公开快照的 Markdown / 路径基线检查 |
 | `workflow/public-export-manifest.txt` | 公开快照允许导出的路径白名单 |
 
-## Internal-Only Workflow Files
+## Internal-Only Workflow Files（内部专用工作流文件）
 
 以下内容用于内部维护，不进入公开快照：
 

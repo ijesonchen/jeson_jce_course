@@ -1,18 +1,18 @@
-# J1-M1 Light as Output
+# J1-M1 Light as Output（灯作为输出）
 
-## Mission Identity
+## Mission Identity（任务身份）
 
 `J1-M1 Light as Output` 是 J1 的 Stage 1 单点验证 Mission。它用最少硬件帮助学生建立一个直觉：程序规则可以通过输出设备改变真实世界。
 
 本 Mission 不追求器材丰富，也不把 LED、面包板或 ESP32 当成知识点目录。LED 是最小可见输出，Breadboard 让连接路径可见，ESP32 让程序规则进入物理世界。
 
-## Mission Role in Journey
+## Mission Role in Journey（任务在 Journey 中的作用）
 
 J1-M1 是 J1 的验证入口，承接 Journey 对“输出（Output）”的最小定义：先让学生看到一个设备能让真实世界发生可见变化，再让程序规则进入这条输出链路。它相比纯粹的电路观察新增的唯一主要工程关系是“程序规则控制输出设备”。
 
 J1-M1 为后续声音、运动和显示 Mission 建立共同语言：任何输出都可以被问成“谁给出规则、哪个设备执行、现实世界发生了什么变化”。后续 Mission 可以替换输出设备，但不应推翻这条输出链路。
 
-## Core Question
+## Core Question（核心问题）
 
 程序怎样让一盏灯发生变化。
 
@@ -22,7 +22,7 @@ J1-M1 为后续声音、运动和显示 Mission 建立共同语言：任何输�
 - 连接、方向和开关怎样影响灯的输出。
 - 程序规则怎样代替手动开关，让灯亮、灭或闪烁。
 
-## Experiment Definition
+## Experiment Definition（实验定义）
 
 - 最小成功标准：学生能观察到 LED 在固定连接下被 ESP32 程序控制亮起、熄灭或闪烁，并能说出 LED 是输出设备。
 - 默认课堂实现路径：先用教师控制的无程序连接或开关演示“连接路径 → LED → 可见光”，再使用 ESP32 DevKit、LED 和限流电阻完成程序控制 LED 的最小实验。
@@ -30,7 +30,7 @@ J1-M1 为后续声音、运动和显示 Mission 建立共同语言：任何输�
 - 核心现象：同一盏 LED 的亮、灭、闪烁可以由连接状态或程序规则改变；程序上传后，学生能直接看到现实世界中的光发生变化。
 - 最终系统关系：学生应能画出或说出 `Program Rule → ESP32 GPIO → LED → Visible Light`，并能把它和 `Switch → LED → Visible Light` 作简单对比。
 
-## HW Kit / Hardware Contract
+## HW Kit / Hardware Contract（硬件套件 / 硬件契约）
 
 引用 `docs/03-Hardware-Kit.md` 的采购分组：
 
@@ -69,7 +69,7 @@ J1-M1 为后续声音、运动和显示 Mission 建立共同语言：任何输�
 
 Breadboard、LED 和电阻足以暴露连接路径、方向和可见输出；ESP32 足以暴露“程序规则控制输出设备”。本 Mission 不需要蜂鸣器、舵机、屏幕、第二块 ESP32、Raspberry Pi 或无线环境，因为它们不会让“光作为输出”的核心关系更清楚。
 
-## System Model
+## System Model（系统模型）
 
 ```text
 Program Rule → Output Device → Real World Change
@@ -83,7 +83,7 @@ Connection Path → LED → Visible Light
 
 这个前置模型不替代 J1 的主模型。它只帮助学生先看见输出路径、元件方向和开关控制。Mission 的完成标准以 `Program Rule → ESP32 GPIO → LED → Visible Light` 为准，代表性 Lesson 必须过渡到程序控制，让学生看到程序规则如何进入输出链路。
 
-## Learning Boundaries
+## Learning Boundaries（学习边界）
 
 本 Mission 只处理光作为输出，不同时推进声音、运动或显示。
 
@@ -101,7 +101,7 @@ Connection Path → LED → Visible Light
 - Raspberry Pi
 - ESP32 无线能力
 
-## Observable Evidence
+## Observable Evidence（可观察证据）
 
 学生和教师应能直接观察或收集以下证据：
 
@@ -110,11 +110,11 @@ Connection Path → LED → Visible Light
 - 程序修改输出状态或时间后，LED 是否按预测变化。
 - 学生完成的输出链路图、直接控制与程序控制对比图、预测记录和故障定位图。
 
-## Expected Outcomes
+## Expected Outcomes（预期产出）
 
 本 Mission 结束时，学生不需要掌握 Arduino API 或电子学理论，但应形成稳定说法：程序不是只在屏幕里运行，它可以通过 ESP32 引脚控制 LED，让真实世界出现可见变化。
 
-## Assessment Signals
+## Assessment Signals（评估信号）
 
 完成本 Mission 后，学生应能：
 
@@ -126,7 +126,7 @@ Connection Path → LED → Visible Light
 - 用图表达 `Program Rule → ESP32 GPIO → LED → Visible Light`。
 - 当 LED 不亮时，能先检查输出路径和设备，再检查程序规则。
 
-## Lesson Decomposition
+## Lesson Decomposition（课时拆解）
 
 | Lesson | 唯一核心变量 | 主要模型产物 | 不跨越的边界 |
 | --- | --- | --- | --- |
@@ -142,7 +142,7 @@ Connection Path → LED → Visible Light
 - L2 不新增硬件，只改变时间和模式，让学生观察程序规则改变如何改变输出表现。
 - L3 不新增输出形式，专注把“灯不亮”拆成程序、连接、设备和可观察结果的检查路径。
 
-## J1-M1-L1 的预期边界
+## J1-M1-L1 Expected Boundary（预期边界）
 
 `J1-M1-L1 Make Light Visible` 应默认按 90 分钟设计。它可以包含一个无程序电路前置观察，但该观察默认由教师演示或使用半成品完成；学生核心必须落到 ESP32 程序规则控制一盏已经正确连接并经教师检查的 LED。
 
@@ -150,15 +150,15 @@ Connection Path → LED → Visible Light
 
 Stage 1 默认假设教师已预先配置 Arduino IDE、开发板驱动、Board / Port、示例工程和一套可工作的 LED 接线。学生在 L1 中主要关注输出链路和程序规则，不应同时承担环境配置、完整接线、LED 方向探索、多种外设和完整调试流程。如果环境配置或接线负担过重，必须由教师预配置或拆分到前置活动。
 
-## Learning Flow Skeleton
+## Learning Flow Skeleton（学习流程骨架）
 
-### Question
+### Question（问题）
 
 从一个可观察问题开始：为什么这盏灯会亮，谁在控制它。
 
 学生先看到教师演示或半成品中的 LED 亮起，再观察开关怎样改变连接路径。随后再看到程序上传后，灯不再由手按开关控制，而由程序规则控制。
 
-### Predict
+### Predict（预测）
 
 学生在每次改变前先预测：
 
@@ -168,7 +168,7 @@ Stage 1 默认假设教师已预先配置 Arduino IDE、开发板驱动、Board 
 
 预测可以是口头表达、简单表格或箭头图。
 
-### Observe
+### Observe（观察）
 
 学生观察可见证据：
 
@@ -179,7 +179,7 @@ Stage 1 默认假设教师已预先配置 Arduino IDE、开发板驱动、Board 
 
 串口或上传日志只作为教师排查辅助，不作为学生在本 Mission 中必须掌握的输出形式。
 
-### Experiment
+### Experiment（实验）
 
 每次只改变一个关键变量：
 
@@ -191,7 +191,7 @@ Stage 1 默认假设教师已预先配置 Arduino IDE、开发板驱动、Board 
 
 LED 方向实验适合作为教师演示或调试情境，不作为所有学生必须独立完成的核心步骤。
 
-### Model
+### Model（建模）
 
 本 Mission 至少产出一张输出链路图：
 
@@ -206,7 +206,7 @@ Switch → LED → Visible Light
 Program Rule → ESP32 GPIO → LED → Visible Light
 ```
 
-### Challenge
+### Challenge（挑战）
 
 挑战应迁移输出模式，而不是增加复杂硬件。
 
@@ -219,7 +219,7 @@ Program Rule → ESP32 GPIO → LED → Visible Light
 
 不要在本 Mission 的第一轮样例中加入蜂鸣器、舵机、屏幕或传感器。
 
-### Summary
+### Summary（总结）
 
 学生应能用自己的话说明：
 
@@ -228,7 +228,7 @@ Program Rule → ESP32 GPIO → LED → Visible Light
 - 程序可以通过 ESP32 控制 LED。
 - 如果灯不亮，可以沿输出链路逐段检查。
 
-## Key Model Artifacts
+## Key Model Artifacts（关键模型产物）
 
 | 模型产物 | 用途 | 最小形式 |
 | --- | --- | --- |
@@ -243,7 +243,7 @@ Program Rule → ESP32 GPIO → LED → Visible Light
 可见输出 → 连接路径 → LED 方向与电阻 → 供电/接地 → ESP32 GPIO 与程序
 ```
 
-## Extensions and Non-goals
+## Extensions and Non-goals（扩展与非目标）
 
 本 Mission 暂不讲：
 

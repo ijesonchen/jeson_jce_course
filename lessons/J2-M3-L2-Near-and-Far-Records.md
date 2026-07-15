@@ -1,6 +1,6 @@
-# J2-M3-L2 Near and Far Records
+# J2-M3-L2 Near and Far Records（记录近和远）
 
-## Lesson Brief
+## Lesson Brief（课时简报）
 
 | 项目 | 内容 |
 | --- | --- |
@@ -11,9 +11,9 @@
 | 硬件基线 | 见 `../docs/03-Hardware-Kit.md` |
 | ESP32 Arduino IDE 入门 | 见 `../docs/04-ESP32-Arduino-IDE-Quickstart.md` |
 
-## 实验配置与预配置
+## Experiment Setup and Preconfiguration（实验配置与预配置）
 
-### 教学目标
+### Teaching Goals（教学目标）
 
 完成本节后，学生应能：
 
@@ -23,7 +23,7 @@
 4. 用表格表达 `Object Position → Distance Reading → Near / Far Record`。
 5. 说明读数可以帮助系统比较近和远，但不等于系统真的理解空间。
 
-### 课前准备与备用
+### Pre-class Prep and Fallback（课前准备与备用方案）
 
 - 复用 `J2-M3-L1` 的 ESP32 + 课堂统一测距模块固定配置。
 - 确认 `VCC → 教师预制 5V`、`GND → GND`、`Trig → GPIO 5`、`Echo → 教师预制分压/转换 → GPIO 19`、USB 供电和 Serial Monitor `9600` 都可用。
@@ -34,7 +34,7 @@
 
 本节沿用课堂统一测距模块，不比较不同模块，不引入小车、避障项目、滤波、平均值或复杂公式。记录的目标是看见近和远的趋势，而不是追求精密测量。
 
-### 实验配置
+### Experiment Setup（实验配置）
 
 | 项目 | 固定选择 |
 | --- | --- |
@@ -52,7 +52,7 @@ ESP32 上的 GPIO 5 / GPIO 19 在 `DIGITAL` 区，5V / GND 在 `POWER` 区。HC-
 
 如果课堂空间导致远处读数不稳定，教师只把它作为“测距输入有可用范围”的观察，不在本节引入稳定算法或传感器校准。
 
-### 器材与备用
+### Parts and Fallback（器材与备用方案）
 
 | 器材 | 数量 | 用途 |
 | --- | --- | --- |
@@ -64,7 +64,7 @@ ESP32 上的 GPIO 5 / GPIO 19 在 `DIGITAL` 区，5V / GND 在 `POWER` 区。HC-
 | 位置标记纸条或胶带 | 每组 3 个位置 | 标出近、中、远 |
 | 备用 ESP32 板 | 1–2 块 | 处理开发板故障 |
 
-### 课堂结构
+### Classroom Structure（课堂结构）
 
 | 阶段 | 时间 | 目的 |
 | --- | --- | --- |
@@ -75,15 +75,15 @@ ESP32 上的 GPIO 5 / GPIO 19 在 `DIGITAL` 区，5V / GND 在 `POWER` 区。HC-
 | 建模与讨论 | 20 分钟 | 整理近远记录表和趋势说明 |
 | 总结与小挑战 | 10 分钟 | 把记录方法迁移到新位置 |
 
-## 课堂实验流程
+## Classroom Lab Flow（课堂实验流程）
 
-### 本节问题
+### This Lesson's Question（本节问题）
 
 今天要回答的问题是：`近处和远处怎样形成可比较的距离记录？`
 
 上一节课里，我们看到物体靠近或远离时，Serial Monitor 的数字会变化。今天不换传感器，不换接法，只多做一件事：把近处、中间、远处的读数记录下来，看看这些记录怎样帮助我们比较距离。
 
-### 先区分两件事
+### First Separate Two Things（先区分两件事）
 
 | 观察内容 | 例子 | 本节怎么用 |
 | --- | --- | --- |
@@ -93,7 +93,7 @@ ESP32 上的 GPIO 5 / GPIO 19 在 `DIGITAL` 区，5V / GND 在 `POWER` 区。HC-
 
 工程系统不直接知道“近处”这个词。它先得到读数，再由人或后续规则解释这些数字。
 
-### 微知识：位置记录
+### Micro Knowledge（微知识：位置记录）
 
 它在本节课中的作用：帮助你把几个距离读数组织成可以比较的表格。
 
@@ -101,7 +101,7 @@ ESP32 上的 GPIO 5 / GPIO 19 在 `DIGITAL` 区，5V / GND 在 `POWER` 区。HC-
 
 本节不展开：精密测量、误差理论、平均值算法、滤波、自动避障规则。
 
-### 任务一：复现距离读数
+### Task 1（任务一：复现距离读数）
 
 确认输入链路仍然是：
 
@@ -150,7 +150,7 @@ void loop() {
 
 教师确认接线后，再连接 USB、上传程序、打开 Serial Monitor，并确认速率是 `9600`。如果能看到数字连续出现，就可以开始记录。中途需要改线时，先断开 USB，再请教师确认新的接线。
 
-### 输入检查表
+### Input Checklist（输入检查表）
 
 | 检查项 | 是 / 否 |
 | --- | --- |
@@ -163,7 +163,7 @@ void loop() {
 | 传感器正面对准测试物体 |
 | 本节只改变物体位置，不改变模块、引脚或供电；不接 3.3V，不外接电源 |
 
-### 任务二：先预测近中远顺序
+### Task 2（任务二：先预测近中远顺序）
 
 开始记录前，用 3–5 分钟先写预测。想一想：近处、中间、远处的读数应该怎样排列？
 
@@ -175,7 +175,7 @@ void loop() {
 
 如果你不确定，可以先写一句：`我猜物体越远，读数越 ________。`
 
-### 任务三：记录三个固定位置
+### Task 3（任务三：记录三个固定位置）
 
 每次把测试物体放到标记位置，让它正面对准传感器，保持 2 秒。每个位置先抄下连续看到的 3 个读数，可以是数字，也可以是 `NO_READING`。再从这些证据中选一个“记录读数”；不计算平均值。
 
@@ -189,7 +189,7 @@ void loop() {
 
 示例：如果近处连续看到 `18、19、18`，通常仍表示同一附近的位置，可以选择 `18` 或 `19` 作为记录读数，并说明它们都在同一附近。如果看到 `18、83、NO_READING`，不要把 `83` 当成代表读数；先检查摆放、角度或距离，再重新记录证据。
 
-### 任务四：写出趋势说明
+### Task 4（任务四：写出趋势说明）
 
 根据你的表格，完成下面这段话：
 
@@ -202,7 +202,7 @@ void loop() {
 
 只比较同一套固定装置下的不同位置，不比较不同组的模块好坏。
 
-### 建模
+### Model（建模）
 
 请画出本节模型：
 
@@ -219,7 +219,7 @@ Object Position → Distance Sensor → Distance Reading → Near / Far Record
 | 程序读数 | Serial Monitor 显示距离数字或 `NO_READING` |
 | 模型表达 | 用记录表比较近和远 |
 
-### 为什么记录要写位置
+### Why（为什么记录要写位置）
 
 只看到一个数字时，我们不知道它来自哪个真实位置。把位置和读数放在一起，才能判断趋势。
 
@@ -233,7 +233,7 @@ Object Position → Distance Sensor → Distance Reading → Near / Far Record
 
 本节不是为了测量到完全精确的厘米数。我们要学会把真实位置和程序读数配对记录。
 
-### 调试
+### Debug（调试）
 
 如果记录看起来奇怪，按下面顺序检查：
 
@@ -247,7 +247,7 @@ Object Position → Distance Sensor → Distance Reading → Near / Far Record
 
 改接线前先断开 USB。接好后请教师确认，再重新连接 USB、上传程序、打开 Serial Monitor。
 
-### 小挑战
+### Challenge（挑战）
 
 按课堂进度选择一个，不要求全部完成。
 
@@ -257,7 +257,7 @@ Object Position → Distance Sensor → Distance Reading → Near / Far Record
 
 挑战只改变物体位置和记录方式，不新增避障规则、小车、输出项目或自动控制。
 
-### 总结
+### Summary（总结）
 
 请用自己的话完成三句话：
 
@@ -273,7 +273,7 @@ Object Position → Distance Sensor → Distance Reading → Near / Far Record
 
 今天不是为了让系统自动避障。今天要学会把真实世界中的近和远，记录成可以比较的输入读数。
 
-## 评估信号
+## Assessment Signals（评估信号）
 
 本节通过的信号：
 
@@ -283,7 +283,7 @@ Object Position → Distance Sensor → Distance Reading → Near / Far Record
 - 学生能说明物体越远，读数通常越大。
 - 学生能画出 `Object Position → Distance Sensor → Distance Reading → Near / Far Record`。
 
-## 不讲什么
+## What Not To Teach（不教学内容）
 
 本节不讲：
 

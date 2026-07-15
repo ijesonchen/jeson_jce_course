@@ -1,6 +1,6 @@
-# J2-M3-L1 Distance Becomes a Reading
+# J2-M3-L1 Distance Becomes a Reading（距离变成读数）
 
-## Lesson Brief
+## Lesson Brief（课时简报）
 
 | 项目 | 内容 |
 | --- | --- |
@@ -11,9 +11,9 @@
 | 硬件基线 | 见 `../docs/03-Hardware-Kit.md` |
 | ESP32 Arduino IDE 入门 | 见 `../docs/04-ESP32-Arduino-IDE-Quickstart.md` |
 
-## 实验配置与预配置
+## Experiment Setup and Preconfiguration（实验配置与预配置）
 
-### 教学目标
+### Teaching Goals（教学目标）
 
 完成本节后，学生应能：
 
@@ -23,7 +23,7 @@
 4. 用表格记录近、中、远三个位置的距离读数。
 5. 画出 `Distance Change → Distance Sensor → Input Reading → Program Read`。
 
-### 课前准备与备用
+### Pre-class Prep and Fallback（课前准备与备用方案）
 
 - 确认 Arduino IDE、开发板驱动、上传程序和 Serial Monitor（串口监视器，也就是本课的数字观察窗口）可用。
 - 准备一套可工作的 ESP32 + 距离输入演示系统。
@@ -35,7 +35,7 @@
 
 本节不比较不同测距模块，不讨论模块内部物理细节，不要求学生推导换算公式。读数只作为距离输入的观察证据。禁止把 HC-SR04 Echo 直接接 ESP32 GPIO；Echo 必须经教师预制分压或电平转换。
 
-### 实验配置
+### Experiment Setup（实验配置）
 
 | 项目 | 固定选择 |
 | --- | --- |
@@ -50,7 +50,7 @@
 
 测距模块正面有两个圆形开口。课堂中把两个圆形开口朝向测试物体。ESP32 上的 GPIO 5 / GPIO 19 在 `DIGITAL` 区，5V / GND 在 `POWER` 区。HC-SR04 针脚以模块印字为准：`VCC`、`Trig` / `TRIG`、`Echo` / `ECHO`、`GND`；模块方向变化时左右顺序会变，不能按线色或左右顺序猜。学生不改变供电方式，不绕过教师预制的 Echo 分压/转换，不外接电池或电源模块。
 
-### 器材与备用
+### Parts and Fallback（器材与备用方案）
 
 | 器材 | 数量 | 用途 |
 | --- | --- | --- |
@@ -61,7 +61,7 @@
 | 纸板、书本或盒子 | 每组 1 个 | 稳定改变距离 |
 | 备用 ESP32 板 | 1–2 块 | 处理开发板故障 |
 
-### 课堂结构
+### Classroom Structure（课堂结构）
 
 | 阶段 | 时间 | 目的 |
 | --- | --- | --- |
@@ -72,15 +72,15 @@
 | 建模与表达 | 15 分钟 | 完成距离读数表和输入链路图 |
 | 总结与小挑战 | 10 分钟 | 用自己的话解释“距离变成读数” |
 
-## 课堂实验流程
+## Classroom Lab Flow（课堂实验流程）
 
-### 本节问题
+### This Lesson's Question（本节问题）
 
 今天要回答的问题是：`距离怎样变成程序可以读到的数字？`
 
 程序不会真的像眼睛一样看见物体远近。它只能通过一个输入设备读到一个数字。我们要观察：当纸板、书本或盒子靠近和远离测距模块时，Serial Monitor 里的数字怎样变化。
 
-### 微知识：距离读数
+### Micro Knowledge（微知识：距离读数）
 
 它在本节课中的作用：帮助你把“近”和“远”看成程序可以读取的输入值。
 
@@ -88,7 +88,7 @@
 
 本节不展开：超声波完整物理原理、模块内部协议、复杂计时公式、传感器校准。
 
-### 任务一：认识固定输入链路
+### Task 1（任务一：认识固定输入链路）
 
 本节使用固定连接：
 
@@ -111,7 +111,7 @@ Distance Change → Distance Sensor → Input Reading → Program Read
 
 请先圈出这条链路里的输入设备：____。
 
-### 输入检查表
+### Input Checklist（输入检查表）
 
 | 检查项 | 是 / 否 |
 | --- | --- |
@@ -126,7 +126,7 @@ Distance Change → Distance Sensor → Input Reading → Program Read
 | Serial Monitor 速率是 `9600` |
 | 不使用外接电池、电源模块、小车或避障结构 |
 
-### 任务二：上传最小程序
+### Task 2（任务二：上传最小程序）
 
 今天先只看一个距离读数。程序里有这一行：
 
@@ -170,7 +170,7 @@ void loop() {
 
 上传后，打开 Serial Monitor，并确认速率是 `9600`。你应该能看到一串不断更新的数字，或者在没有可信读数时看到 `NO_READING`（本次没有可信距离读数）。
 
-### 任务三：先预测，再移动物体
+### Task 3（任务三：先预测，再移动物体）
 
 开始移动物体前，先写预测。默认位置可以用：近处约 10–15 cm，中间约 30 cm，远处约 50–80 cm。不要贴到传感器前，也不要超过教师标好的最远可读位置。每次把纸板、书本或盒子正面对准传感器，保持 2 秒，再记录读数。
 
@@ -186,7 +186,7 @@ void loop() {
 
 读数有一点点跳动是正常的。例如物体不动时看到 `18、19、18、20`，通常仍表示同一附近的位置。可是如果看到 `18、83、NO_READING、19`，不要把 `83` 当成代表读数；先检查物体摆放、角度或距离是否合适。
 
-### 任务四：写出本节固定趋势
+### Task 4（任务四：写出本节固定趋势）
 
 根据你的实验结果，完成下面这句话：
 
@@ -197,7 +197,7 @@ void loop() {
 
 如果你的结果和同伴不同，先不要比较“哪个模块更好”。请回到固定配置，检查你们是否使用同一接法、同一引脚、同一观察窗口和相近的测试物体角度。
 
-### 建模
+### Model（建模）
 
 请画出本节模型：
 
@@ -214,7 +214,7 @@ Distance Change → Distance Sensor → Input Reading → Program Read
 | 输入读数 |  |
 | 程序读取 |  |
 
-### 调试
+### Debug（调试）
 
 如果数字没有按预期变化，不直接说“传感器坏了”。按下面顺序检查：
 
@@ -228,7 +228,7 @@ Distance Change → Distance Sensor → Input Reading → Program Read
 
 改接线前先断开 USB。接好后请教师确认，再重新连接 USB。
 
-### 小挑战
+### Challenge（挑战）
 
 按课堂进度选择一个，不要求全部完成。
 
@@ -238,7 +238,7 @@ Distance Change → Distance Sensor → Input Reading → Program Read
 
 挑战只改变物体距离，不新增小车、避障、蜂鸣器、舵机、屏幕、无线通信或新传感器。
 
-### 总结
+### Summary（总结）
 
 请用自己的话完成三句话：
 
@@ -254,7 +254,7 @@ Distance Change → Distance Sensor → Input Reading → Program Read
 
 今天不是为了学会某个测距模块，也不是为了理解完整公式。今天只看见一件事：物体的远近可以通过输入设备变成程序能读取的数字。
 
-## 评估信号
+## Assessment Signals（评估信号）
 
 本节通过的信号：
 
@@ -264,7 +264,7 @@ Distance Change → Distance Sensor → Input Reading → Program Read
 - 学生能完成近、中、远三种位置的读数记录。
 - 学生能画出 `Distance Change → Distance Sensor → Input Reading → Program Read`。
 
-## 不讲什么
+## What Not To Teach（不教学内容）
 
 本节不讲：
 

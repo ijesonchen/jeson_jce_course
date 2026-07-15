@@ -1,12 +1,12 @@
-# J3-M1 If This Then That
+# J3-M1 If This Then That（如果这样就那样）
 
-## Mission Identity
+## Mission Identity（任务身份）
 
 `J3-M1 If This Then That` 是 J3 的代表性 Mission。它用按钮和 LED 建立一个最小转换直觉：系统读到输入后，程序规则决定输出怎样反应。
 
 本 Mission 不追求复杂作品。按钮只是最小输入，LED 只是最小输出，ESP32 让输入、规则和输出连成一个可观察系统。
 
-## 核心问题
+## Core Question（核心问题）
 
 条件规则怎样改变系统反应。
 
@@ -16,13 +16,13 @@
 - 程序怎样用 `if` 规则判断按钮状态。
 - 改变规则后，LED 行为为什么会改变。
 
-## Mission Role in Journey
+## Mission Role in Journey（任务在 Journey 中的作用）
 
 J3-M1 是 J3 的入口和 v0.5 代表性样例。它承接 J2 中“系统能读到按钮输入”的经验，并加入一个新的中间环节：同一个输入要经过条件规则，才会变成输出行为。
 
 本 Mission 为后续阈值、映射、状态和稳定性任务建立最小语言。学生先看懂 `Input State → If Rule → Output Behavior`，后续再把 `If Rule` 换成阈值、映射规则、状态转换或稳定规则。
 
-## System Model
+## System Model（系统模型）
 
 ```text
 Input State → If Rule → Output Behavior
@@ -36,7 +36,7 @@ Button State → ESP32 Rule → LED Behavior
 
 学生不需要先掌握完整条件语法。只要能解释“如果按钮按下，就让灯亮；如果规则反过来，灯的反应也会反过来”，就达成本 Mission 的核心目标。
 
-## Experiment Definition
+## Experiment Definition（实验定义）
 
 默认实验是一套按钮 + LED 的最小系统。教师提前准备可工作的 ESP32 示例：程序读取按钮状态，并用一条条件规则决定外接 LED 亮或灭。学生先观察第一条规则，再用规则表预测反转后的对应关系，最后只交换 `if / else` 中的输出结果，验证同一个按钮动作在两条规则下的不同反应。
 
@@ -50,20 +50,20 @@ Button State → ESP32 Rule → LED Behavior
 
 本 Mission 已有代表性 Lesson：`../lessons/J3-M1-L1-Rule-Changes-Behavior.md`。Human 已授权启动剩余 Lesson 协作后，当前继续补充 `../lessons/J3-M1-L2-Reverse-the-Rule.md`；后续 Lesson 仍按单节 review-revise 推进。
 
-## Learning Boundaries
+## Learning Boundaries（学习边界）
 
 本 Mission 只处理最简单的条件规则，不同时推进阈值、映射、状态机或复杂传感器。
 
 本 Mission 不系统讲布尔代数、完整 `if / else` 语法、函数封装、去抖动、上拉电阻原理或 MCU 架构。按钮接法、输入读取和 LED 输出只解释到支持当前模型。
 
-## 课堂表达
+## Classroom Wording（课堂表述）
 
 - 条件规则 = “如果这样，就那样”的决定。
 - 输入状态 = 系统现在读到的情况，例如按钮按下或松开。
 - 输出行为 = 系统做给我们看的反应，例如灯亮或灯灭。
 - 转换 = 中间规则把输入变成输出反应。
 
-## HW Kit / Hardware Contract
+## HW Kit / Hardware Contract（硬件套件 / 硬件契约）
 
 本 Mission 引用 `docs/03-Hardware-Kit.md` 中的 ESP32 微控制器包和基础元件组。
 
@@ -103,7 +103,7 @@ Button State → ESP32 Rule → LED Behavior
 
 当前硬件已经足够暴露本 Mission 的工程关系：输入状态经过条件规则后改变可见输出。Mission 不引入传感器、蜂鸣器、舵机、第二块 ESP32 或 Raspberry Pi，避免把首个 Transform 样例变成器材扩展。
 
-## Observable Evidence
+## Observable Evidence（可观察证据）
 
 | 证据 | 说明 |
 | --- | --- |
@@ -112,7 +112,7 @@ Button State → ESP32 Rule → LED Behavior
 | 规则修改前后对比 | 同一个按钮动作是否产生不同输出 |
 | 条件规则图 | 学生是否能表达输入、规则和输出三段关系 |
 
-## Expected Outcomes
+## Expected Outcomes（预期产出）
 
 完成本 Mission 后，学生应能：
 
@@ -122,7 +122,7 @@ Button State → ESP32 Rule → LED Behavior
 - 用图或表表达 `Button State → If Rule → LED Behavior`。
 - 当 LED 反应不对时，尝试分段检查输入、规则和输出。
 
-## Assessment Signals
+## Assessment Signals（评估信号）
 
 | 能力 | 可观察表现 | 证据 |
 | --- | --- | --- |
@@ -132,7 +132,7 @@ Button State → ESP32 Rule → LED Behavior
 | Debug | 能把问题定位到输入、规则或输出 | 转换故障定位图 |
 | Transfer | 能设计另一条简单条件规则 | 小挑战说明 |
 
-## Lesson Decomposition
+## Lesson Decomposition（课时拆解）
 
 | Lesson | 唯一核心变量 | 主要模型产物 | 不跨越的边界 |
 | --- | --- | --- | --- |
@@ -142,7 +142,7 @@ Button State → ESP32 Rule → LED Behavior
 
 `J3-M1-L1 Rule Changes Behavior` 已完成。当前按 Human 授权的剩余 Lesson 协作继续推进 `J3-M1-L2 Reverse the Rule`；`J3-M1-L3 Debug the Decision` 需在 L2 通过 review 后再展开。
 
-## J3-M1-L1 的预期边界
+## J3-M1-L1 Expected Boundary（预期边界）
 
 `J3-M1-L1 Rule Changes Behavior` 应默认按 90 分钟设计。
 
@@ -150,15 +150,15 @@ Button State → ESP32 Rule → LED Behavior
 
 学生应复用已经见过的 LED 输出直觉和按钮输入直觉。若学生还不能稳定完成按钮读取或 LED 输出，教师应使用预搭建电路或半成品，避免把接线、输入、输出和条件规则全部变成新负担。
 
-## Learning Flow Skeleton
+## Learning Flow Skeleton（学习流程骨架）
 
-### Question
+### Question（问题）
 
 从一个可观察问题开始：同一个按钮，为什么有时按下灯亮，有时按下灯灭。
 
 学生先看到按钮控制 LED，再看到教师改变程序规则后，LED 的反应发生变化。
 
-### Predict
+### Predict（预测）
 
 学生在每次改规则前先预测：
 
@@ -168,7 +168,7 @@ Button State → ESP32 Rule → LED Behavior
 
 预测可以是口头表达、两列表格或简单箭头图。
 
-### Observe
+### Observe（观察）
 
 学生观察可见证据：
 
@@ -178,7 +178,7 @@ Button State → ESP32 Rule → LED Behavior
 
 串口只作为教师排查辅助，不作为本 Mission 的学生核心输出。
 
-### Experiment
+### Experiment（实验）
 
 每次只改变一个关键变量：
 
@@ -188,7 +188,7 @@ Button State → ESP32 Rule → LED Behavior
 
 不要在同一次实验中同时改变按钮接线、LED 接线和程序规则。
 
-### Model
+### Model（建模）
 
 本 Mission 至少产出一张条件规则图：
 
@@ -204,7 +204,7 @@ Button Not Pressed → Else Rule → LED Off
 | 按钮按下 | 如果按下就亮 | LED 亮 |
 | 按钮松开 | 否则熄灭 | LED 灭 |
 
-### Challenge
+### Challenge（挑战）
 
 挑战应迁移规则，而不是增加复杂硬件。
 
@@ -216,7 +216,7 @@ Button Not Pressed → Else Rule → LED Off
 
 不要在本 Mission 的第一轮样例中加入传感器、蜂鸣器、舵机、屏幕或无线通信。
 
-### Summary
+### Summary（总结）
 
 学生应能用自己的话说明：
 
@@ -225,7 +225,7 @@ Button Not Pressed → Else Rule → LED Off
 - 改变规则后，同一个输入可以产生不同反应。
 - 如果反应不对，可以分别检查输入、规则和输出。
 
-## 关键模型产物
+## Key Model Artifacts（关键模型产物）
 
 | 模型产物 | 用途 | 最小形式 |
 | --- | --- | --- |
@@ -234,7 +234,7 @@ Button Not Pressed → Else Rule → LED Off
 | 转换故障定位图 | 支持调试 | 输入、规则、输出 |
 | 预测记录 | 让学生先表达模型 | 两列表格 |
 
-## Extensions and Non-goals
+## Extensions and Non-goals（扩展与非目标）
 
 本 Mission 暂不讲：
 

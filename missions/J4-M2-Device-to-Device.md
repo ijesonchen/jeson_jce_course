@@ -1,6 +1,6 @@
-# J4-M2 Device to Device
+# J4-M2 Device to Device（设备到设备）
 
-## Mission Identity
+## Mission Identity（任务身份）
 
 `J4-M2 Device to Device` 属于 J4 Communication。它让学生从“人在串口窗口里看消息”推进到“一个设备通知另一个设备”，观察一个系统的输出怎样成为另一个系统的输入。
 
@@ -10,13 +10,13 @@
 
 本 Mission 的核心不是做复杂作品，而是建立双系统信息流：发送端产生消息，接收端读取消息，并按约定改变自己的行为。
 
-## Mission Role in J4
+## Mission Role in Journey（任务在 Journey 中的作用）
 
 J4-M1 已经让学生看到文本消息和格式约定。J4-M2 保留消息约定这个变量，把接收方从 Serial Monitor 换成另一个控制板。
 
 本 Mission 为 J4-M3 的无线连接做准备：在进入无线前，学生先理解有线或半成品连接下的发送端、消息、接收端和解释规则。
 
-## Experiment Definition
+## Experiment Definition（实验定义）
 
 默认实验是两块 ESP32 的有线半成品演示。教师提前固定 TX/RX 交叉线与 GND，并准备一块发送端和一块接收端：发送端按预置状态发出 `STATE:ON` / `STATE:OFF`，接收端收到后在串口或 LED 上显示对应反应。
 
@@ -30,7 +30,7 @@ J4-M1 已经让学生看到文本消息和格式约定。J4-M2 保留消息约�
 
 默认课堂不并列展开有线、无线和网络方案。本 Mission 使用两块 ESP32 的有线半成品通信，只观察发送端、消息、接收端和解释规则；J4-M3 再迁移到无线消息。
 
-## HW Kit / Hardware Contract
+## HW Kit / Hardware Contract（硬件套件 / 硬件契约）
 
 本 Mission 引用 `docs/03-Hardware-Kit.md` 中的 ESP32 微控制器包，可选复用基础元件组。
 
@@ -55,7 +55,7 @@ J4-M1 已经让学生看到文本消息和格式约定。J4-M2 保留消息约�
 
 本 Mission 明确不引入 Raspberry Pi、云服务、多设备网络、复杂地址系统、生产级可靠传输机制和复杂握手。
 
-## System Model
+## System Model（系统模型）
 
 本 Mission 的主模型是：
 
@@ -69,13 +69,13 @@ Device A State → Message → Device B Input → Device B Behavior
 发送端状态 → 发送消息 → 接收端读到消息 → 接收端按规则反应
 ```
 
-## Learning Boundaries
+## Learning Boundaries（学习边界）
 
 本 Mission 只处理一个发送端和一个接收端之间的一条简单消息。重点是“一个设备的输出成为另一个设备的输入”，不是多设备广播、寻址、复杂握手、可靠传输或网络协议。
 
 教师可以用串口日志帮助学生看见中间消息，但串口日志只是观察证据，不替代双设备关系本身。
 
-## Observable Evidence
+## Observable Evidence（可观察证据）
 
 | 证据 | 说明 |
 | --- | --- |
@@ -90,7 +90,7 @@ Device A State → Message → Device B Input → Device B Behavior
 | --- | --- | --- | --- |
 | 开启 | `STATE:ON` | `STATE:ON` | LED 亮或串口记录开启 |
 
-## Expected Outcomes
+## Expected Outcomes（预期产出）
 
 完成本 Mission 后，学生应能：
 
@@ -100,7 +100,7 @@ Device A State → Message → Device B Input → Device B Behavior
 - 用双系统信息流图表达 `Device A → Message → Device B`。
 - 当接收端没有反应时，尝试分段检查发送、消息、连接和解释规则。
 
-## Assessment Signals
+## Assessment Signals（评估信号）
 
 | 能力 | 可观察表现 | 证据 |
 | --- | --- | --- |
@@ -110,7 +110,7 @@ Device A State → Message → Device B Input → Device B Behavior
 | Debug | 能检查发送端、消息、连接、接收端和解释规则 | 检查表 |
 | Transfer | 能说明 Serial Monitor 观察和设备接收的相同点与不同点 | 对比说明 |
 
-## Lesson Decomposition
+## Lesson Decomposition（课时拆解）
 
 Human 追加授权后，本 Mission 已按下面拆解展开完整 Lesson 正文：`J4-M2-L1`、`J4-M2-L2`、`J4-M2-L3`。
 
@@ -120,13 +120,13 @@ Human 追加授权后，本 Mission 已按下面拆解展开完整 Lesson 正文
 | L2 Match Message to Behavior | 接收端解释规则改变行为 | 发送 / 接收对照表 | 不同时修改两端程序和接线 |
 | L3 Locate a Missing Device Message | 接收端无反应时分段检查 | 格式一致性检查表 | 不进入可靠传输、寻址或协议细节 |
 
-## Learning Flow Skeleton
+## Learning Flow Skeleton（学习流程骨架）
 
-### Question
+### Question（问题）
 
 一块板子知道状态变化，另一块板子怎样知道。
 
-### Predict
+### Predict（预测）
 
 学生在发送前预测：
 
@@ -134,15 +134,15 @@ Human 追加授权后，本 Mission 已按下面拆解展开完整 Lesson 正文
 - 接收端收到 `STATE:ON` 后应产生什么行为。
 - 如果接收端期待 `LED:ON`，但发送端发 `STATE:ON`，会发生什么。
 
-### Observe
+### Observe（观察）
 
 学生观察发送端是否产生消息、接收端是否收到消息、接收端输出是否与消息含义一致。
 
-### Experiment
+### Experiment（实验）
 
 每次只改变一个关键变量：发送端消息内容、接收端解释规则或发送时机。不要同时改变两个设备的接线、程序和消息格式。
 
-### Model
+### Model（建模）
 
 学生至少产出一张双系统信息流图：
 
@@ -150,7 +150,7 @@ Human 追加授权后，本 Mission 已按下面拆解展开完整 Lesson 正文
 Device A State → Message → Device B Program Read → Device B Behavior
 ```
 
-### Challenge
+### Challenge（挑战）
 
 可选挑战：
 
@@ -158,11 +158,11 @@ Device A State → Message → Device B Program Read → Device B Behavior
 - 让接收端把同一消息改成不同输出行为，并解释是解释规则变了。
 - 画出消息格式不一致时，误解发生在哪一段。
 
-### Summary
+### Summary（总结）
 
 学生最后应能用自己的话说明：一个设备的输出消息可以成为另一个设备的输入；两端必须共享同一套消息约定，接收端才能按规则反应。
 
-## Extensions and Non-goals
+## Extensions and Non-goals（扩展与非目标）
 
 后续可以把同一双系统模型迁移到 ESP32 无线消息。迁移前，学生应能先解释有线或半成品装置中的发送、消息、接收和解释关系。
 
